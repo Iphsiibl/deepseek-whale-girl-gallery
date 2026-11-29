@@ -66,9 +66,21 @@ def run(no_js: bool, port: int) -> int:
         for _ in range(60):
             page.evaluate("() => window.scrollBy(0, window.innerHeight * 0.9)")
             page.wait_for_timeout(120)
-        page.wait_for_timeout(1500)
         page.evaluate("() => window.scrollTo(0, 0)")
         page.wait_for_timeout(600)
+        # 等图片真的加载完（慢跑器上固定等待不够），最多 40s；超时则由下面的统计指出差额
+        try:
+            page.wait_for_function(
+                """() => {
+                    const imgs = [...document.querySelectorAll('.grid img')];
+                    const deferred = i => { const d = i.closest('details.series'); return !!(d && !d.open); };
+                    const expected = imgs.filter(i => !deferred(i)).length;
+                    return imgs.filter(i => i.naturalWidth > 0).length >= expected;
+                }""",
+                timeout=40000,
+            )
+        except Exception:
+            pass
 
         # ---------------------------------------------------- 图片是否真的加载
         stats = page.evaluate(
@@ -721,7 +733,8 @@ def run(no_js: bool, port: int) -> int:
     if problems:
         print(f"发现 {len(problems)} 个问题：")
         for problem in problems:
-            print(f"  ✗ {problem}")
+            # ::error:: 前缀会被 GitHub 收成注解，在提交页/CI 上直接可见
+            print(f"::error::{problem}")
         return 1
     print("浏览器端验证全部通过 ✓")
     return 0
