@@ -344,8 +344,9 @@
   html[data-theme="light"] .dot[data-t="sheet"]{background:#a16207}
   html[data-theme="light"] .dot[data-t="scene"]{background:#047857}
 
-  /* 吸顶导航：胶囊行 + 可展开筛选区 */
-  .jump{flex-direction:column;align-items:stretch;gap:8px;padding:8px 0 10px;margin:12px 0 2px;
+  /* 吸顶导航：两行布局在 JS 构建完成后启用（body.nav-ready）；
+     无 JS 或加载中保持原始的单行横排胶囊兜底，不挡内容 */
+  body.nav-ready .jump{flex-direction:column;align-items:stretch;gap:8px;padding:8px 0 10px;margin:12px 0 2px;
     background:var(--nav-solid);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .jump-row{display:flex;gap:6px;align-items:center;min-width:0}
   .pillscroll{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0;flex:1}
@@ -484,7 +485,7 @@
     .grid-solo{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
     .cap{padding:7px 9px 8px;font-size:12px}
     .cap b{min-height:0;-webkit-line-clamp:1;font-size:12px}
-    .jump{padding:6px 0 8px}
+    body.nav-ready .jump{padding:6px 0 8px}
     .jump-row{flex-wrap:nowrap}
     .pillscroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
     .pillscroll::-webkit-scrollbar{display:none}
@@ -6219,6 +6220,7 @@
      无 JS 时：只有来源分区（系列是原生 <details open>，可开合），控件不显示。 */
 
   var body = doc.body;
+  body.classList.add("nav-ready");   /* 两行吸顶布局自此启用；加载中/无 JS 保持单行胶囊兜底 */
   var TYPE_LABEL = { character: "立绘与插画", meme: "表情包与梗图", sheet: "设定与参考", scene: "壁纸与场景" };
   var TYPE_KEYS = ["character", "meme", "sheet", "scene"];
   var CT_LABEL = { hand: "手工创作", ai: "AI 生成", mixed: "AI + 手工后期", na: "未说明" };
@@ -6421,6 +6423,7 @@
 
   /* ---------------- 吸顶栏：胶囊行 + 筛选区 ---------------- */
   var jump2 = doc.querySelector(".jump");
+  jump2.innerHTML = "";   /* 拆掉静态兜底胶囊（无 JS 时不运行到这里，兜底仍在） */
   var navRow = el2("div", "jump-row"); navRow.id = "jump-row1"; jump2.appendChild(navRow);
   function navTargets() { return fstate.mode === "source" ? $all("section.part") : $all("#type-view .atype"); }
   function buildNav() {
