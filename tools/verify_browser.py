@@ -309,19 +309,24 @@ def run(no_js: bool, port: int) -> int:
             p2.evaluate(
                 """() => {
                     /* content-visibility:auto 的占位高度会让 scrollIntoView 追不上目标，
-                       校验前先把作者栏整体渲染出来 */
+                       校验前先把作者栏整体渲染出来，并锁定要测的网格 */
                     document.querySelectorAll('.author-row, .solo-wall')
                         .forEach(x => { x.style.contentVisibility = 'visible'; });
                     const g = [...document.querySelectorAll('#p-gallery .grid-author')]
                         .find(x => x.querySelectorAll('img').length);
-                    if (g) g.scrollIntoView({block: 'center'});
+                    if (g) { window.__tierGrid = g; g.scrollIntoView({block: 'center'}); }
                 }"""
             )
-            p2.wait_for_timeout(1500)
+            p2.wait_for_timeout(600)
+            # 等选中的网格至少一张图真正加载出 currentSrc（慢跑器上固定等待会误报）
+            p2.wait_for_function(
+                """() => { const g = window.__tierGrid; return !!g && [...g.querySelectorAll('img')]
+                        .some(i => i.complete && (i.currentSrc || '').match(/-(\\d+)w\\.webp$/)); }""",
+                timeout=20000,
+            )
             tiers = p2.evaluate(
                 """() => {
-                    const g = [...document.querySelectorAll('#p-gallery .grid-author')].find(x => x.querySelectorAll('img').length)
-                        || document.querySelector('#p-gallery .grid-author');
+                    const g = window.__tierGrid;
                     const st = getComputedStyle(g);
                     const cw = parseFloat(st.gridTemplateColumns.split(' ')[0]);
                     const imgs = [...g.querySelectorAll('img')].map(i => {
@@ -469,37 +474,53 @@ def run(no_js: bool, port: int) -> int:
                 )
 
         # ---------------------------------------------------- v2：系列 / 灯箱徽标 / 空状态
-        v2_check = page.evaluate(
-            """async () => {
-                const series = [...document.querySelectorAll('details.series')];
-                const out = {
-                    series: series.length,
-                    allOpen: series.every(d => d.open),
-                    minCards: series.length ? Math.min(...series.map(d => d.querySelectorAll('.card').length)) : 0,
-                    total: document.querySelectorAll('.card').length,
-                };
-                if (series.length) {
-                    series[0].querySelector('.card .shot').click();
-                    await new Promise(r => setTimeout(r, 400));   /* 灯箱同步由 MutationObserver 驱动，等一拍 */
-                    const badges = document.getElementById('lb-badges');
-                    out.badges = badges.hidden ? 0 : badges.children.length;
-                    out.seriesLine = document.getElementById('lb-series').textContent;
-                    out.dl = document.getElementById('lb-dl').getAttribute('href');
-                    out.film = document.getElementById('lb-film').hidden ? 0
-                        : document.querySelectorAll('#lb-film button').length;
-                    document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
-                    await new Promise(r => setTimeout(r, 150));
-                }
-                const inp = document.querySelector('.search input');
-                inp.value = 'zzz不存在的关键词';
-                inp.dispatchEvent(new Event('input', {bubbles: true}));
-                out.emptyShown = !document.getElementById('empty-state').hidden;
-                document.getElementById('empty-clear').click();
-                out.recovered = [...document.querySelectorAll('.card')]
-                    .filter(c => c.style.display !== 'none').length;
-                return out;
-            }"""
-        )
+        has_series = page.evaluate("() => !!document.querySelector('details.series')")
+        if not has_series:
+            problems.append("页面上没有任何系列卡（details.series）")
+        else:
+            page.evaluate(
+                "() => { const s = document.querySelector('details.series');"
+                " s.querySelector('.card .shot').click(); }"
+            )
+            # 灯箱同步由 MutationObserver 驱动，等徽标出现而不是死等固定毫秒
+            page.wait_for_function(
+                "() => { const b = document.getElementById('lb-badges');"
+                " return b && !b.hidden && b.children.length >= 3; }",
+                timeout=8000,
+            )
+            page.wait_for_timeout(200)
+            v2_check = page.evaluate(
+                """() => {
+                    const series = [...document.querySelectorAll('details.series')];
+                    return {
+                        series: series.length,
+                        allOpen: series.every(d => d.open),
+                        minCards: series.length ? Math.min(...series.map(d => d.querySelectorAll('.card').length)) : 0,
+                        total: document.querySelectorAll('.card').length,
+                        badges: document.getElementById('lb-badges').children.length,
+                        seriesLine: document.getElementById('lb-series').textContent,
+                        dl: document.getElementById('lb-dl').getAttribute('href'),
+                        film: document.getElementById('lb-film').hidden ? 0
+                            : document.querySelectorAll('#lb-film button').length,
+                    };
+                }"""
+            )
+            page.evaluate(
+                "() => document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}))"
+            )
+            page.wait_for_timeout(150)
+            inp = page.evaluate(
+                "() => { const i = document.querySelector('.search input');"
+                " i.value = 'zzz不存在的关键词';"
+                " i.dispatchEvent(new Event('input', {bubbles: true}));"
+                " return document.getElementById('empty-state').hidden; }"
+            )
+            v2_check["emptyShown"] = not inp
+            page.evaluate("() => document.getElementById('empty-clear').click()")
+            page.wait_for_timeout(300)
+            v2_check["recovered"] = page.evaluate(
+                "() => [...document.querySelectorAll('.card')].filter(c => c.style.display !== 'none').length"
+            )
         if v2_check["series"] < 15:
             problems.append(f"系列卡只有 {v2_check['series']} 个（预期 ≥15）")
         if not v2_check["allOpen"]:
