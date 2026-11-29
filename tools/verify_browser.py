@@ -504,7 +504,7 @@ def run(no_js: bool, port: int) -> int:
                     const series = [...document.querySelectorAll('details.series')];
                     return {
                         series: series.length,
-                        allClosed: series.every(d => !d.open),
+                        allOpen: series.every(d => d.open),
                         minCards: series.length ? Math.min(...series.map(d => d.querySelectorAll('.card').length)) : 0,
                         total: document.querySelectorAll('.card').length,
                     };
@@ -550,8 +550,8 @@ def run(no_js: bool, port: int) -> int:
             )
         if v2_check["series"] < 15:
             problems.append(f"系列卡只有 {v2_check['series']} 个（预期 ≥15）")
-        if not v2_check["allClosed"]:
-            problems.append("系列卡默认没有全部收起")
+        if not v2_check["allOpen"]:
+            problems.append("系列卡默认没有全部展开")
         if v2_check["minCards"] < 3:
             problems.append(f"有系列卡的件数少于 3（最小 {v2_check['minCards']}）")
         if v2_check["badges"] != 3:
@@ -569,7 +569,7 @@ def run(no_js: bool, port: int) -> int:
                 f"清除筛选后没有恢复全部：{v2_check['recovered']}/{v2_check['total']}"
             )
         notes.append(
-            f"系列 {v2_check['series']} 个（默认收起）；灯箱徽标/系列位置/下载/胶片条正常；"
+            f"系列 {v2_check['series']} 个（默认展开）；灯箱徽标/系列位置/下载/胶片条正常；"
             f"空状态与清除筛选正常（{v2_check['recovered']}/{v2_check['total']}）"
         )
 
@@ -707,14 +707,16 @@ def run(no_js: bool, port: int) -> int:
                 problems.append(f"禁用 JS 后页面里只剩 {visible} 张图（预期 224）")
             else:
                 notes.append(
-                    f"禁用 JS 时页面里仍有 {visible} 张图片（系列默认收起，可用原生 details 展开；截图 no-js.png）"
+                    f"禁用 JS 时页面里仍有 {visible} 张图片（系列默认展开，可用原生 details 收起；截图 no-js.png）"
                 )
             if series_all == 0:
                 problems.append("禁用 JS 后没有任何系列卡（details 未静态生成）")
-            elif series_open != 0:
-                problems.append(f"禁用 JS 时有 {series_open} 个系列是展开的（应默认收起）")
+            elif series_open != series_all:
+                problems.append(
+                    f"禁用 JS 时默认展开的系列 {series_open}/{series_all}（应全部展开）"
+                )
             else:
-                notes.append(f"禁用 JS 时系列卡 {series_all} 个默认收起，可用原生 details 展开")
+                notes.append(f"禁用 JS 时系列卡 {series_all} 个全部默认展开，可用原生 details 收起")
             if not pbar_hidden:
                 problems.append("禁用 JS 时筛选条仍显示（控件无功能时不该显示）")
 
