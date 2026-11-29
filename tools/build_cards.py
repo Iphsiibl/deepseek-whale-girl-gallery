@@ -56,17 +56,16 @@ UNKNOWN_AUTHOR = "作者未知（上游未标注）"
 #: 内容类型（主轴）。判定顺序即优先级。
 TYPE_META: dict[str, tuple[str, str]] = {
     # type: (显示名, 说明)
+    "sheet": ("设定与参考", "三视图与设定集"),
     "character": ("立绘与插画", "单角色插画 / 立绘"),
     "meme": ("表情包与梗图", "梗图与表情包"),
-    "sheet": ("设定与参考", "三视图与设定集"),
     "scene": ("壁纸与场景", "背景与场景"),
 }
-TYPE_ORDER = ("character", "meme", "sheet", "scene")
+#: 全站类型顺序（页面分组、筛选 chips、类型视图、署名墙统一用它）
+TYPE_ORDER = ("sheet", "character", "meme", "scene")
 
 #: 同一投稿 ≥ 多少件才算一个系列
 SERIES_MIN = 3
-#: 「最新投稿」横条取几件（4 张约 +160KB 首屏字节，见契约 §3）
-LATEST_COUNT = 4
 
 #: 创作方式归一化（只改显示，不改数据）
 CT_LABEL = {"hand": "手工创作", "ai": "AI 生成", "mixed": "AI + 手工后期", "na": "未说明"}
@@ -258,11 +257,6 @@ def build_cards(meta: dict, manifest: dict) -> tuple[dict[str, str], list[dict]]
             continue
         s = work.get("_series") or {}
         files = manifest_item["files"]
-        tf = next((f for f in reversed(files) if f["w"] <= 480), files[0])
-        thumb = tf["path"]
-        thumb_w = tf["w"]
-        thumb_h = round(tf["w"] * (work.get("height") or 0) / work["width"]) if work.get("width") else 0
-        thumb_srcset = ", ".join(f'{f["path"]} {f["w"]}w' for f in files)
         issue = work.get("issue")
         cards[work["id"]] = card
         stats.append({
@@ -277,10 +271,6 @@ def build_cards(meta: dict, manifest: dict) -> tuple[dict[str, str], list[dict]]
             "series_idx": s.get("idx", 0),
             "series_n": s.get("n", 0),
             "file": work["file"],
-            "thumb": thumb,
-            "thumb_w": thumb_w,
-            "thumb_h": thumb_h,
-            "thumb_srcset": thumb_srcset,
             "width": work.get("width") or 0,
             "height": work.get("height") or 0,
         })
@@ -315,7 +305,8 @@ def render_author_view(cards: dict, stats: list[dict], by_src: dict) -> str:
         )
 
     out: list[str] = []
-    solo_all: list[tuple[str, str]] = []
+    sections: list[str] = []
+    solo_all: list[tuple[str, str, str]] = []
     for work_type in TYPE_ORDER:
         items = [s for s in stats if s["type"] == work_type]
         if not items:
@@ -379,24 +370,26 @@ def render_author_view(cards: dict, stats: list[dict], by_src: dict) -> str:
             )
             blocks.append("\n".join(parts))
         for a in solo:
-            solo_all.append((a, cards[by_author[a][0]["id"]]))
-        out.append(
+            solo_all.append((work_type, a, cards[by_author[a][0]["id"]]))
+        sections.append(
             f'    <section class="atype" data-type="{esc(work_type)}">\n'
             f'      <h3 class="atype-h"><i class="dot" data-t="{esc(work_type)}"></i>{esc(label)}'
             f'<span class="n">{len(items)} 件 · {len(by_author)} 位创作者</span></h3>\n'
             + "\n".join(blocks)
             + "\n    </section>"
         )
-    # 所有类型的单件作者合并成一面墙（跨类型，按作者名字母序）
+    # 所有类型的单件作者合并成一面墙（跨类型），放在社区分区最前面。
+    # 排序：先按类型（与全站类型顺序一致，立绘与插画在最前），同类型内按作者名。
     if solo_all:
-        solo_all.sort(key=lambda pair: pair[0])
+        solo_all.sort(key=lambda t: (TYPE_ORDER.index(t[0]), t[1]))
         out.append(
             '    <div class="solo-wall">\n'
             f'      <div class="solo-h">其他创作者（各 1 件）· {len(solo_all)} 位</div>\n'
             '      <div class="grid grid-solo">\n'
-            + "\n".join(html for _, html in solo_all)
+            + "\n".join(html for _, _, html in solo_all)
             + "\n      </div>\n    </div>"
         )
+    out.extend(sections)
     return "\n".join(out)
 
 
@@ -407,7 +400,7 @@ def render_section(cards: dict, stats: list[dict], by_src: dict) -> str:
     <h2>五、社区二创<span class="count">{total} 张</span></h2>
     <p class="note">来自<a href="https://github.com/TreapGoGo/deepseek-whale-girl" target="_blank" rel="noreferrer">鲸鱼娘开源资产库</a>的社区画廊，
       共 {total} 件、{authors} 位创作者，逐图署名与出处见每张卡片。同一投稿的多张图折叠为系列卡，
-      可按类型、作者与创作方式筛选；想投稿见<a href="https://github.com/TreapGoGo/deepseek-whale-girl/issues" target="_blank" rel="noreferrer">资产库 Issues ↗</a>。</p>
+      可按类型、作者筛选，也可用搜索框找标题；想投稿见<a href="https://github.com/TreapGoGo/deepseek-whale-girl/issues" target="_blank" rel="noreferrer">资产库 Issues ↗</a>。</p>
     <div class="gallery-views" id="view-author">
 {render_author_view(cards, stats, by_src)}
     </div>
@@ -416,32 +409,6 @@ def render_section(cards: dict, stats: list[dict], by_src: dict) -> str:
 
 LATEST_MARK_BEGIN = "<!-- BEGIN:latest-strip -->"
 LATEST_MARK_END = "<!-- END:latest-strip -->"
-
-
-def render_latest(stats: list[dict]) -> str:
-    """「最新投稿」横条：投稿号最大的几件，非懒加载。"""
-    latest = sorted(
-        [s for s in stats if s["issue"] is not None],
-        key=lambda s: (-s["issue"], s["id"]),
-    )[:LATEST_COUNT]
-    items = []
-    for s in latest:
-        items.append(
-            f'        <a class="latest-item" href="#w-{esc(s["id"])}" data-shot="{esc(s["file"])}"'
-            f' title="{esc(s["title"])}（{esc(s["author"])}）">\n'
-            f'          <img src="{esc(s["thumb"])}" srcset="{esc(s["thumb_srcset"])}" sizes="96px"'
-            f' width="{s["thumb_w"]}" height="{s["thumb_h"]}" alt="{esc(s["title"])}" loading="eager" decoding="async" />\n'
-            f'          <span class="lt">#{s["issue"]} · {esc(s["author"])}</span>\n'
-            f"        </a>"
-        )
-    return (
-        f"{LATEST_MARK_BEGIN}\n"
-        f'    <div class="latest" aria-label="最新投稿">\n'
-        f'      <span class="latest-h">最新投稿</span>\n'
-        + "\n".join(items)
-        + "\n    </div>\n"
-        + LATEST_MARK_END
-    )
 
 
 def main() -> int:
@@ -481,12 +448,10 @@ def main() -> int:
     cards, stats = build_cards(works, manifest)
     by_src = {item["src"]: item for item in manifest["items"]}
     section = render_section(cards, stats, by_src)
-    latest = render_latest(stats)
 
     original = PAGE.read_text(encoding="utf-8")
     document = original
     for mark_b, mark_e, content, what in (
-        (LATEST_MARK_BEGIN, LATEST_MARK_END, latest, "最新投稿"),
         (BEGIN_MARK, END_MARK, section, "社区分区"),
     ):
         if mark_b not in document or mark_e not in document:
@@ -502,7 +467,7 @@ def main() -> int:
         print(f"::error::页面与出处文件不一致（社区 {len(stats)} 件 / 最新投稿 {LATEST_COUNT} 件），请运行 python tools/build_cards.py")
         return 1
     PAGE.write_text(document, encoding="utf-8")
-    print(f"已更新 {PAGE.relative_to(REPO_ROOT)}：社区二创 {len(stats)} 件 · 最新投稿 {min(LATEST_COUNT, len([s for s in stats if s['issue'] is not None]))} 件")
+    print(f"已更新 {PAGE.relative_to(REPO_ROOT)}：社区二创 {len(stats)} 件")
     return 0
 
 
