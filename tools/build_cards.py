@@ -357,7 +357,7 @@ def render_author_view(cards: dict, stats: list[dict], by_src: dict) -> str:
                     members = sorted(series_groups[k], key=issue_num)
                     first = members[0]
                     shelf.append(
-                        f'        <details class="series" open data-series-key="{esc(k)}" data-type="{esc(work_type)}"'
+                        f'        <details class="series" data-series-key="{esc(k)}" data-type="{esc(work_type)}"'
                         f' data-author="{esc(author)}" style="--ac:{author_color(author)}">\n'
                         f"          <summary>\n"
                         f'            <span class="cover">{cover(by_src.get(first["file"]), first)}</span>\n'

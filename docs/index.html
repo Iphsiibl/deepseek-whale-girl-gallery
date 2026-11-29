@@ -318,6 +318,17 @@
   .tag{font-size:11.5px;padding:2px 9px;white-space:nowrap}
   footer .lic{margin:0 0 16px}
 
+  /* 署名卡墙（其他创作者）：固定方格 + 紧凑行距。
+     用 !important 压住任何写进卡片的内联 grid-row-end / aspect-ratio：
+     这面墙一旦被瀑布流接管就会按 1px 行高散架，出现大片空白。 */
+  .solo-wall{content-visibility:visible;contain-intrinsic-size:none}
+  .grid-solo{grid-auto-rows:auto !important;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+  .grid-solo .card{grid-row-end:auto !important}
+  .grid-solo .shot{aspect-ratio:1/1 !important}
+  .grid-solo .shot img{aspect-ratio:1/1 !important;height:100% !important;object-fit:cover}
+  .grid-solo .cap{height:auto !important;padding:5px 7px 7px}
+  .grid-solo .cap em{font-size:10.5px;line-height:1.3}
+
   /* 卡片语言统一：图 + 标题 + 作者；描述与链接进灯箱 */
   .cap > span,.cap .links{display:none}
 
@@ -348,13 +359,6 @@
      无 JS 或加载中保持原始的单行横排胶囊兜底，不挡内容 */
   body.nav-ready .jump{flex-direction:column;align-items:stretch;gap:8px;padding:8px 0 10px;margin:12px 0 2px;
     background:var(--nav-solid);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .jump-row{display:flex;gap:6px;align-items:center;min-width:0}
-  .pillscroll{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0;flex:1}
-  .jump a.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;text-decoration:none;color:var(--muted);
-    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface);transition:.18s var(--ease);white-space:nowrap;cursor:pointer}
-  .jump a.pill .n{font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
-  .jump a.pill:hover,.jump a.pill:focus-visible{color:var(--ink);border-color:var(--accent-line);background:var(--hover)}
-  .jump a.pill.on{background:var(--on);border-color:var(--accent-line);color:var(--ink);font-weight:600}
   .tbtn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;
     border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;white-space:nowrap;flex:none}
   .tbtn:hover{border-color:var(--accent-line);background:var(--hover)}
@@ -383,7 +387,6 @@
   .search input{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:4px 10px 4px 28px;font:inherit;font-size:12px;width:170px;margin-left:auto}
   .search input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .search::before{content:"🔍";position:absolute;left:9px;font-size:11px;opacity:.65;pointer-events:none}
-  .fcount{font-size:12px;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
   .amore-panel{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);padding:12px 14px;border:1px solid var(--line);border-radius:12px;
     background:var(--deep2);box-shadow:var(--shadow);z-index:30;max-height:42vh;overflow:auto}
   .amore-panel.on{display:flex;flex-wrap:wrap;gap:4px}
@@ -469,11 +472,13 @@
     .lb-info{padding:14px 16px 18px}
   }
   @media (max-width:1100px){
-    .pbar{display:none}
-    .pbar.on{display:flex}
+    /* 窄屏只留「筛选 / 浏览方式 / 展开系列」，其余收进「筛选」面板 */
+    .pbar .hide-narrow{display:none !important}
+    .pbar.expanded .hide-narrow{display:flex !important}
+    .prow.authors{display:none}
+    .pbar.expanded .prow.authors{display:flex}
     #ftoggle{display:inline-flex;flex:none}
     .jump-row .sp{display:none}
-    .prow.authors{flex-wrap:wrap;overflow:visible}
     .search{flex:1 1 100%}
     .search input{width:100%;margin-left:0}
   }
@@ -486,7 +491,6 @@
     .cap{padding:7px 9px 8px;font-size:12px}
     .cap b{min-height:0;-webkit-line-clamp:1;font-size:12px}
     body.nav-ready .jump{padding:6px 0 8px}
-    .jump-row{flex-wrap:nowrap}
     .pillscroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
     .pillscroll::-webkit-scrollbar{display:none}
     .series-shelf{gap:10px}
@@ -966,7 +970,7 @@
           <b>紫纹缃核</b><span class="n">16 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/27" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:character:紫纹缃核:27" data-type="character" data-author="紫纹缃核" style="--ac:hsl(64 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:紫纹缃核:27" data-type="character" data-author="紫纹缃核" style="--ac:hsl(64 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-27-02-960w.webp" srcset="thumbs/issue-27-02-480w.webp 480w, thumbs/issue-27-02-960w.webp 960w, thumbs/issue-27-02-1440w.webp 1440w" sizes="(max-width:560px) 45vw, 196px" width="1448" height="1086" alt="鼓励生产和斗争并举保卫大肥鱼" loading="lazy" decoding="async" /></span>
             <span class="n">8 张</span>
@@ -1151,7 +1155,7 @@
       </figure>
           </div>
         </details>
-        <details class="series" open data-series-key="manual:issue:character:紫纹缃核:26" data-type="character" data-author="紫纹缃核" style="--ac:hsl(64 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:紫纹缃核:26" data-type="character" data-author="紫纹缃核" style="--ac:hsl(64 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-26-02-960w.webp" srcset="thumbs/issue-26-02-480w.webp 480w, thumbs/issue-26-02-960w.webp 960w, thumbs/issue-26-02-1254w.webp 1254w" sizes="(max-width:560px) 45vw, 196px" width="1254" height="1254" alt="鼓励生产和武装保卫并举，保卫大肥鱼" loading="lazy" decoding="async" /></span>
             <span class="n">8 张</span>
@@ -1346,7 +1350,7 @@
           <b>AATINF</b><span class="n">10 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/37" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:character:AATINF:37" data-type="character" data-author="AATINF" style="--ac:hsl(154 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:AATINF:37" data-type="character" data-author="AATINF" style="--ac:hsl(154 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-37-01-960w.webp" srcset="thumbs/issue-37-01-480w.webp 480w, thumbs/issue-37-01-960w.webp 960w" sizes="(max-width:560px) 45vw, 196px" width="1024" height="1536" alt="鲸鱼娘二创素材扩展包" loading="lazy" decoding="async" /></span>
             <span class="n">10 张</span>
@@ -1585,7 +1589,7 @@
           <b>夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）</b><span class="n">10 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/46" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46" data-type="character" data-author="夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）" style="--ac:hsl(129 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46" data-type="character" data-author="夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）" style="--ac:hsl(129 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-46-01-960w.webp" srcset="thumbs/issue-46-01-480w.webp 480w, thumbs/issue-46-01-960w.webp 960w" sizes="(max-width:560px) 45vw, 196px" width="1024" height="1024" alt="肥鱼头像" loading="lazy" decoding="async" /></span>
             <span class="n">10 张</span>
@@ -1824,7 +1828,7 @@
           <b>稻草的鱼</b><span class="n">10 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/95" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:character:稻草的鱼:95" data-type="character" data-author="稻草的鱼" style="--ac:hsl(274 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:稻草的鱼:95" data-type="character" data-author="稻草的鱼" style="--ac:hsl(274 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-95-01-360w.webp" srcset="thumbs/issue-95-01-360w.webp 360w" sizes="(max-width:560px) 45vw, 196px" width="360" height="360" alt="鱼 · Q 版日常贴纸" loading="lazy" decoding="async" /></span>
             <span class="n">10 张</span>
@@ -2063,7 +2067,7 @@
           <b>SuzakuinAyaka</b><span class="n">8 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/77" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:character:SuzakuinAyaka:77" data-type="character" data-author="SuzakuinAyaka" style="--ac:hsl(334 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:SuzakuinAyaka:77" data-type="character" data-author="SuzakuinAyaka" style="--ac:hsl(334 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-77-01-960w.webp" srcset="thumbs/issue-77-01-480w.webp 480w, thumbs/issue-77-01-960w.webp 960w, thumbs/issue-77-01-1440w.webp 1440w" sizes="(max-width:560px) 45vw, 196px" width="1446" height="2560" alt="个人 Comfyui 作品选集" loading="lazy" decoding="async" /></span>
             <span class="n">8 张</span>
@@ -2258,7 +2262,7 @@
           <b>SlimeNull</b><span class="n">5 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/80" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:character:SlimeNull:80" data-type="character" data-author="SlimeNull" style="--ac:hsl(270 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:SlimeNull:80" data-type="character" data-author="SlimeNull" style="--ac:hsl(270 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-80-01-454w.webp" srcset="thumbs/issue-80-01-454w.webp 454w" sizes="(max-width:560px) 45vw, 196px" width="454" height="532" alt="大肥鱼桌宠 Chubby Whale" loading="lazy" decoding="async" /></span>
             <span class="n">5 张</span>
@@ -2387,7 +2391,7 @@
           <b>hyq13886640</b><span class="n">5 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/2" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:character:hyq13886640:2" data-type="character" data-author="hyq13886640" style="--ac:hsl(159 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:hyq13886640:2" data-type="character" data-author="hyq13886640" style="--ac:hsl(159 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-02-01-960w.webp" srcset="thumbs/issue-02-01-480w.webp 480w, thumbs/issue-02-01-960w.webp 960w, thumbs/issue-02-01-1400w.webp 1400w" sizes="(max-width:560px) 45vw, 196px" width="1400" height="2048" alt="ComfyUI 鲸鱼娘工作流测试图" loading="lazy" decoding="async" /></span>
             <span class="n">5 张</span>
@@ -2516,7 +2520,7 @@
           <b>辰楹</b><span class="n">5 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/51" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:character:辰楹:51" data-type="character" data-author="辰楹" style="--ac:hsl(103 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:辰楹:51" data-type="character" data-author="辰楹" style="--ac:hsl(103 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-51-01-960w.webp" srcset="thumbs/issue-51-01-480w.webp 480w, thumbs/issue-51-01-960w.webp 960w, thumbs/issue-51-01-1440w.webp 1440w, thumbs/issue-51-01-1760w.webp 1760w" sizes="(max-width:560px) 45vw, 196px" width="1760" height="2400" alt="形象二改自b站up主这个刀子真甜提供的Q版鲸鱼娘深深形象，手持长矛的为部落青壮年，头戴鲸鱼王冠的为部落酋长，佩戴斜挎包的为部落萨满" loading="lazy" decoding="async" /></span>
             <span class="n">3 张</span>
@@ -2644,7 +2648,7 @@
           <b>3949343</b><span class="n">4 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/86" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:character:3949343:86" data-type="character" data-author="3949343" style="--ac:hsl(58 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:3949343:86" data-type="character" data-author="3949343" style="--ac:hsl(58 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-86-01-960w.webp" srcset="thumbs/issue-86-01-480w.webp 480w, thumbs/issue-86-01-960w.webp 960w" sizes="(max-width:560px) 45vw, 196px" width="1024" height="1536" alt="Seedream + Z-Image 双线出图" loading="lazy" decoding="async" /></span>
             <span class="n">4 张</span>
@@ -2846,7 +2850,7 @@
           <b>才不是败犬</b><span class="n">4 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/53" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:character:才不是败犬:53" data-type="character" data-author="才不是败犬" style="--ac:hsl(8 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:才不是败犬:53" data-type="character" data-author="才不是败犬" style="--ac:hsl(8 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-53-01-960w.webp" srcset="thumbs/issue-53-01-480w.webp 480w, thumbs/issue-53-01-960w.webp 960w, thumbs/issue-53-01-1145w.webp 1145w" sizes="(max-width:560px) 45vw, 196px" width="1145" height="1374" alt="Ciallo～" loading="lazy" decoding="async" /></span>
             <span class="n">4 张</span>
@@ -2953,7 +2957,7 @@
           <b>枫羽</b><span class="n">4 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/99" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:character:枫羽:99" data-type="character" data-author="枫羽" style="--ac:hsl(180 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:枫羽:99" data-type="character" data-author="枫羽" style="--ac:hsl(180 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-99-01-960w.webp" srcset="thumbs/issue-99-01-480w.webp 480w, thumbs/issue-99-01-960w.webp 960w, thumbs/issue-99-01-1440w.webp 1440w" sizes="(max-width:560px) 45vw, 196px" width="1535" height="1024" alt="服装二创" loading="lazy" decoding="async" /></span>
             <span class="n">4 张</span>
@@ -3133,7 +3137,7 @@
           <b>SOFD_PX / SpaceOFDust_PX</b><span class="n">3 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/55" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:character:SOFD_PX / SpaceOFDust_PX:55" data-type="character" data-author="SOFD_PX / SpaceOFDust_PX" style="--ac:hsl(287 62% 66%)">
+        <details class="series" data-series-key="manual:issue:character:SOFD_PX / SpaceOFDust_PX:55" data-type="character" data-author="SOFD_PX / SpaceOFDust_PX" style="--ac:hsl(287 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-55-01-960w.webp" srcset="thumbs/issue-55-01-480w.webp 480w, thumbs/issue-55-01-960w.webp 960w, thumbs/issue-55-01-1440w.webp 1440w, thumbs/issue-55-01-1920w.webp 1920w" sizes="(max-width:560px) 45vw, 196px" width="2161" height="3840" alt="这才是真正的男D！" loading="lazy" decoding="async" /></span>
             <span class="n">3 张</span>
@@ -4126,7 +4130,7 @@
           <b>作者未知</b><span class="n">32 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/1" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:stem:meme:作者未知:鲸鱼娘社区二创梗图" data-type="meme" data-author="作者未知" style="--ac:hsl(233 62% 66%)">
+        <details class="series" data-series-key="manual:stem:meme:作者未知:鲸鱼娘社区二创梗图" data-type="meme" data-author="作者未知" style="--ac:hsl(233 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/meme-01-720w.webp" srcset="thumbs/meme-01-480w.webp 480w, thumbs/meme-01-720w.webp 720w" sizes="(max-width:560px) 45vw, 196px" width="720" height="715" alt="鲸鱼娘社区二创梗图" loading="lazy" decoding="async" /></span>
             <span class="n">25 张</span>
@@ -4848,7 +4852,7 @@
           <b>尘间_PX / SpaceOFDust_PX</b><span class="n">4 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/5" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:meme:尘间_PX / SpaceOFDust_PX:4" data-type="meme" data-author="尘间_PX / SpaceOFDust_PX" style="--ac:hsl(164 62% 66%)">
+        <details class="series" data-series-key="manual:issue:meme:尘间_PX / SpaceOFDust_PX:4" data-type="meme" data-author="尘间_PX / SpaceOFDust_PX" style="--ac:hsl(164 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/meme-33-960w.webp" srcset="thumbs/meme-33-480w.webp 480w, thumbs/meme-33-960w.webp 960w, thumbs/meme-33-1440w.webp 1440w, thumbs/meme-33-1920w.webp 1920w" sizes="(max-width:560px) 45vw, 196px" width="3840" height="2160" alt="fufu风格的鲸鱼娘（作者：尘间_PX / SpaceOFDust_PX，投稿 Issue #4）" loading="lazy" decoding="async" /></span>
             <span class="n">3 张</span>
@@ -4954,7 +4958,7 @@
           <b>标准大气吖</b><span class="n">3 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/9" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:meme:标准大气吖:9" data-type="meme" data-author="标准大气吖" style="--ac:hsl(279 62% 66%)">
+        <details class="series" data-series-key="manual:issue:meme:标准大气吖:9" data-type="meme" data-author="标准大气吖" style="--ac:hsl(279 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/meme-38-960w.webp" srcset="thumbs/meme-38-480w.webp 480w, thumbs/meme-38-960w.webp 960w, thumbs/meme-38-1440w.webp 1440w" sizes="(max-width:560px) 45vw, 196px" width="1521" height="2408" alt="马克笔与彩铅绘制的站立蓝色大肥鱼（作者：标准大气吖，投稿 Issue #9）" loading="lazy" decoding="async" /></span>
             <span class="n">3 张</span>
@@ -5069,7 +5073,7 @@
           <b>JerryZRic</b><span class="n">9 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/36" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:sheet:JerryZRic:36" data-type="sheet" data-author="JerryZRic" style="--ac:hsl(35 62% 66%)">
+        <details class="series" data-series-key="manual:issue:sheet:JerryZRic:36" data-type="sheet" data-author="JerryZRic" style="--ac:hsl(35 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-36-01-960w.webp" srcset="thumbs/issue-36-01-480w.webp 480w, thumbs/issue-36-01-960w.webp 960w, thumbs/issue-36-01-1440w.webp 1440w" sizes="(max-width:560px) 45vw, 196px" width="1448" height="1086" alt="大肥鱼和小伙伴们的Q版角色设定图" loading="lazy" decoding="async" /></span>
             <span class="n">9 张</span>
@@ -5286,7 +5290,7 @@
           <b>世界猫 · 上游：ZipZipPipe / 上善无形</b><span class="n">3 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/66" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:sheet:世界猫 · 上游：ZipZipPipe / 上善无形:66" data-type="sheet" data-author="世界猫 · 上游：ZipZipPipe / 上善无形" style="--ac:hsl(64 62% 66%)">
+        <details class="series" data-series-key="manual:issue:sheet:世界猫 · 上游：ZipZipPipe / 上善无形:66" data-type="sheet" data-author="世界猫 · 上游：ZipZipPipe / 上善无形" style="--ac:hsl(64 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-66-01-960w.webp" srcset="thumbs/issue-66-01-480w.webp 480w, thumbs/issue-66-01-960w.webp 960w, thumbs/issue-66-01-1182w.webp 1182w" sizes="(max-width:560px) 45vw, 196px" width="1182" height="665" alt="大肥鱼三视图" loading="lazy" decoding="async" /></span>
             <span class="n">3 张</span>
@@ -5467,7 +5471,7 @@
           <b>nanashi-u</b><span class="n">9 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/82" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:scene:nanashi-u:82" data-type="scene" data-author="nanashi-u" style="--ac:hsl(38 62% 66%)">
+        <details class="series" data-series-key="manual:issue:scene:nanashi-u:82" data-type="scene" data-author="nanashi-u" style="--ac:hsl(38 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-82-01-960w.webp" srcset="thumbs/issue-82-01-480w.webp 480w, thumbs/issue-82-01-960w.webp 960w, thumbs/issue-82-01-1440w.webp 1440w, thumbs/issue-82-01-1920w.webp 1920w" sizes="(max-width:560px) 45vw, 196px" width="2048" height="1152" alt="鲸鱼娘高清壁纸" loading="lazy" decoding="async" /></span>
             <span class="n">9 张</span>
@@ -5684,7 +5688,7 @@
           <b>YAKUYAKX</b><span class="n">3 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/32" target="_blank" rel="noreferrer">投稿 ↗</a>
         </header>
         <div class="series-shelf">
-        <details class="series" open data-series-key="manual:issue:scene:YAKUYAKX:32" data-type="scene" data-author="YAKUYAKX" style="--ac:hsl(20 62% 66%)">
+        <details class="series" data-series-key="manual:issue:scene:YAKUYAKX:32" data-type="scene" data-author="YAKUYAKX" style="--ac:hsl(20 62% 66%)">
           <summary>
             <span class="cover"><img src="thumbs/issue-32-01-960w.webp" srcset="thumbs/issue-32-01-480w.webp 480w, thumbs/issue-32-01-960w.webp 960w, thumbs/issue-32-01-1440w.webp 1440w, thumbs/issue-32-01-1672w.webp 1672w" sizes="(max-width:560px) 45vw, 196px" width="1672" height="941" alt="蓝色大肥鱼胖揍赛博藤壶" loading="lazy" decoding="async" /></span>
             <span class="n">3 张</span>
@@ -6235,7 +6239,7 @@
   var mainEl = doc.getElementById("main");
   var fstate = { mode: "source", type: "", author: "", ct: "", q: "" };
   var myGrids = [];
-  var fcount, totop, seriesToggle, panel, lastQ = "";
+  var totop, seriesToggle, panel, lastQ = "";
 
   /* 检索字段：标题 + 作者 + 系列名 */
   allCards.forEach(function (card) {
@@ -6328,7 +6332,7 @@
   }
   function anyVisible(node) { return $all(".card", node).some(function (c) { return c.style.display !== "none"; }); }
   function countCt(v) { return allCards.filter(function (c) { return (c.getAttribute("data-ct") || "na") === v; }).length; }
-  var fcount, totop, seriesToggle, lastQ = "";
+  var lastQ = "";
   function syncSeriesToggle() {
     if (!seriesToggle) return;
     var anyOpen = $all("details.series").some(function (d) { return d.open && d.style.display !== "none"; });
@@ -6342,7 +6346,7 @@
     $all("details.series").forEach(function (d) {
       var v = anyVisible(d); d.style.display = v ? "" : "none";
       if (v && fstate.q) d.open = true;                    /* 搜索命中自动展开 */
-      else if (wasQ && !fstate.q) d.open = true;           /* 清空搜索回到默认（默认展开） */
+      else if (wasQ && !fstate.q) d.open = false;          /* 清空搜索回到默认（默认收起） */
     });
     lastQ = fstate.q;
     $all(".author-row").forEach(function (r) { r.style.display = anyVisible(r) ? "" : "none"; });
@@ -6353,12 +6357,6 @@
     flatShelf.style.display = anyVisible(flatShelf) ? "" : "none";
 
     var filtering = !!(fstate.type || fstate.author || fstate.ct || fstate.q);
-    if (filtering || fstate.mode !== "source") {
-      fcount.textContent = "显示 " + shown + " / " + allCards.length + " 张";
-    } else {
-      var authors = {}; allCards.forEach(function (c) { authors[c.getAttribute("data-author")] = 1; });
-      fcount.textContent = allCards.length + " 张 · " + Object.keys(authors).length + " 位创作者";
-    }
     body.classList.toggle("show-type", fstate.mode === "flat" || !!fstate.q);
     body.classList.toggle("show-src", fstate.mode !== "source");
     if (emptyState) emptyState.hidden = !(filtering && shown === 0);
@@ -6382,7 +6380,7 @@
     if (mode === "type") enterType();
     if (mode === "flat") enterFlat();
     $all(".fseg [data-mode]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === mode); });
-    buildNav(); syncChips(); apply(true); spy(); syncSeriesToggle();
+    syncChips(); apply(true); spy(); syncSeriesToggle();
   }
   function setFilter(kind, value) {
     fstate[kind] = value; syncChips(); apply(true); spy(); syncSeriesToggle();
@@ -6421,49 +6419,10 @@
     requestAnimationFrame(function () { layoutMine(myGrids); });
   }
 
-  /* ---------------- 吸顶栏：胶囊行 + 筛选区 ---------------- */
+  /* ---------------- 吸顶栏：筛选区（分区胶囊行已按用户要求移除） ---------------- */
   var jump2 = doc.querySelector(".jump");
   jump2.innerHTML = "";   /* 拆掉静态兜底胶囊（无 JS 时不运行到这里，兜底仍在） */
-  var navRow = el2("div", "jump-row"); navRow.id = "jump-row1"; jump2.appendChild(navRow);
-  function navTargets() { return fstate.mode === "source" ? $all("section.part") : $all("#type-view .atype"); }
-  function buildNav() {
-    navRow.innerHTML = "";
-    var sc = el2("div", "pillscroll"); navRow.appendChild(sc);
-    if (fstate.mode === "flat") {
-      sc.appendChild(el2("a", "pill on", ""));
-      sc.lastChild.appendChild(doc.createTextNode("全部"));
-      sc.lastChild.appendChild(el2("span", "n", String(allCards.length)));
-      sc.lastChild.href = "#"; sc.lastChild.addEventListener("click", function (e) { e.preventDefault(); setFilter("type", ""); });
-      TYPE_KEYS.forEach(function (t) {
-        var a = el2("a", "pill"); a.href = "#"; a.setAttribute("data-type", t);
-        a.appendChild(doc.createTextNode(TYPE_LABEL[t]));
-        a.appendChild(el2("span", "n", String(allCards.filter(function (c) { return c.getAttribute("data-type") === t; }).length)));
-        a.addEventListener("click", function (e) { e.preventDefault(); setFilter("type", fstate.type === t ? "" : t); });
-        sc.appendChild(a);
-      });
-    } else {
-      navTargets().forEach(function (s) {
-        var a = el2("a", "pill"); a.href = "#" + s.id; a.setAttribute("data-target", s.id);
-        var label = s.id;
-        if (fstate.mode === "source") {
-          var h = s.querySelector("h2");
-          label = h && h.firstChild ? (h.firstChild.nodeValue || "").replace(/^[一二三四五]、/, "").replace(/（.*$/, "") : s.id;
-        } else label = TYPE_LABEL[s.getAttribute("data-type")];
-        a.appendChild(doc.createTextNode(label));
-        a.appendChild(el2("span", "n", String($all(".card", s).length)));
-        a.addEventListener("click", function (e) { e.preventDefault(); s.scrollIntoView({ block: "start", behavior: "smooth" }); });
-        sc.appendChild(a);
-      });
-    }
-    var ft = el2("button", "tbtn", "筛选"); ft.type = "button"; ft.id = "ftoggle"; ft.style.flex = "none";
-    navRow.appendChild(ft);
-    ft.addEventListener("click", function () { pbar.classList.toggle("on"); ft.classList.toggle("on", pbar.classList.contains("on")); });
-  }
   function spy() {
-    var cur = null;
-    navTargets().forEach(function (s) { if (s.style.display !== "none" && s.getBoundingClientRect().top < 180) cur = s.id; });
-    $all("#jump-row1 a.pill[data-target]").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-target") === cur); });
-    $all("#jump-row1 a.pill[data-type]").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-type") === fstate.type); });
     totop.classList.toggle("on", window.scrollY > window.innerHeight * 0.8);
     doc.documentElement.style.scrollPaddingTop = (jump2.offsetHeight + 10) + "px";
   }
@@ -6490,25 +6449,31 @@
       seg.appendChild(b);
     });
     gMode.appendChild(seg);
-    prow1.appendChild(el2("span", "sep"));
-    var gType = grp("类型"); prow1.appendChild(gType);
+    /* 窄屏只留「筛选 / 浏览方式 / 展开系列」，其余收进「筛选」面板 */
+    var ft = el2("button", "tbtn", "筛选"); ft.type = "button"; ft.id = "ftoggle"; ft.style.flex = "none";
+    ft.addEventListener("click", function () {
+      pbar.classList.toggle("expanded");
+      ft.classList.toggle("on", pbar.classList.contains("expanded"));
+    });
+    prow1.insertBefore(ft, gMode);
+    var sep1 = el2("span", "sep hide-narrow"); prow1.appendChild(sep1);
+    var gType = grp("类型"); gType.classList.add("hide-narrow"); prow1.appendChild(gType);
     chip(gType, "type", "", "全部", allCards.length);
     TYPE_KEYS.forEach(function (t) {
       chip(gType, "type", t, TYPE_LABEL[t], allCards.filter(function (c) { return c.getAttribute("data-type") === t; }).length, t);
     });
-    prow1.appendChild(el2("span", "sep"));
-    var gCt = grp("创作"); prow1.appendChild(gCt);
+    var sep2 = el2("span", "sep hide-narrow"); prow1.appendChild(sep2);
+    var gCt = grp("创作"); gCt.classList.add("hide-narrow"); prow1.appendChild(gCt);
     chip(gCt, "ct", "", "全部"); chip(gCt, "ct", "hand", "手工", countCt("hand"));
     chip(gCt, "ct", "ai", "AI", countCt("ai")); chip(gCt, "ct", "na", "未说明", countCt("na"));
-    var se = el2("label", "search"), inp = el2("input"); inp.type = "search"; inp.placeholder = "搜索标题 / 作者 / 系列";
+    var se = el2("label", "search hide-narrow"), inp = el2("input"); inp.type = "search"; inp.placeholder = "搜索标题 / 作者 / 系列";
     se.appendChild(inp); prow1.appendChild(se);
     inp.addEventListener("input", function () {
       fstate.q = inp.value.trim().toLowerCase();
       if (panel) panel.classList.remove("on");
       apply(!!fstate.q);
     });
-    fcount = el2("span", "fcount"); prow1.appendChild(fcount);
-    seriesToggle = el2("button", "tbtn", "收起系列"); seriesToggle.type = "button"; seriesToggle.style.marginLeft = "auto";
+    seriesToggle = el2("button", "tbtn", "展开系列"); seriesToggle.type = "button"; seriesToggle.style.marginLeft = "auto";
     seriesToggle.addEventListener("click", function () {
       var anyOpen = $all("details.series").some(function (d) { return d.open && d.style.display !== "none"; });
       $all("details.series").forEach(function (d) { if (d.style.display !== "none") d.open = !anyOpen; });
@@ -6585,7 +6550,7 @@
     if (rt2) clearTimeout(rt2);
     rt2 = setTimeout(function () { layoutMine(myGrids); spy(); }, 160);
   });
-  buildNav(); syncChips(); apply(false); spy(); syncSeriesToggle();
+  syncChips(); apply(false); spy(); syncSeriesToggle();
   window.addEventListener("load", function () { setTimeout(function () { layoutMine(myGrids); spy(); }, 250); });
 
   /* ---------------------------------------------------------- 灯箱 */

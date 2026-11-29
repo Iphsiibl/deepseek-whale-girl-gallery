@@ -74,17 +74,25 @@ def run(no_js: bool, port: int) -> int:
         stats = page.evaluate(
             """() => {
                 const imgs = [...document.querySelectorAll('.grid img')];
+                /* 收起的系列里的图不渲染、不加载，属于「按需加载」而不是加载失败 */
+                const deferred = i => { const d = i.closest('details.series'); return !!(d && !d.open); };
                 return {
                     total: imgs.length,
                     loaded: imgs.filter(i => i.naturalWidth > 0).length,
-                    broken: imgs.filter(i => i.complete && i.naturalWidth === 0).map(i => i.getAttribute('src')),
-                    currentSrcs: imgs.map(i => i.currentSrc.split('/').pop()),
+                    deferred: imgs.filter(deferred).length,
+                    broken: imgs.filter(i => i.complete && i.naturalWidth === 0 && !deferred(i))
+                        .map(i => i.getAttribute('src')),
+                    currentSrcs: imgs.map(i => (i.currentSrc || '').split('/').pop()),
                 };
             }"""
         )
-        notes.append(f"图片 {stats['loaded']}/{stats['total']} 张加载成功")
-        if stats["loaded"] != stats["total"]:
-            problems.append(f"有 {stats['total'] - stats['loaded']} 张图没加载成功: {stats['broken']}")
+        expected = stats["total"] - stats["deferred"]
+        notes.append(
+            f"图片已加载 {stats['loaded']} 张（应收 {expected} 张"
+            + (f"，另有 {stats['deferred']} 张在收起的系列里，展开时才加载）" if stats["deferred"] else "）")
+        )
+        if stats["loaded"] < expected:
+            problems.append(f"有 {expected - stats['loaded']} 张图没加载成功: {stats['broken']}")
 
         # 选中的档位（验证 srcset 是否按 DPR 正确挑选）
         used = sorted({s for s in stats["currentSrcs"] if s})
@@ -478,8 +486,21 @@ def run(no_js: bool, port: int) -> int:
         if not has_series:
             problems.append("页面上没有任何系列卡（details.series）")
         else:
+            # 先确认「默认收起」，再展开第一个系列去测灯箱
+            v2_state = page.evaluate(
+                """() => {
+                    const series = [...document.querySelectorAll('details.series')];
+                    return {
+                        series: series.length,
+                        allClosed: series.every(d => !d.open),
+                        minCards: series.length ? Math.min(...series.map(d => d.querySelectorAll('.card').length)) : 0,
+                        total: document.querySelectorAll('.card').length,
+                    };
+                }"""
+            )
             page.evaluate(
                 "() => { const s = document.querySelector('details.series');"
+                " s.open = true;                           /* 展开后才能点到里面的卡片 */"
                 " s.querySelector('.card .shot').click(); }"
             )
             # 灯箱同步由 MutationObserver 驱动，等徽标出现而不是死等固定毫秒
@@ -490,21 +511,15 @@ def run(no_js: bool, port: int) -> int:
             )
             page.wait_for_timeout(200)
             v2_check = page.evaluate(
-                """() => {
-                    const series = [...document.querySelectorAll('details.series')];
-                    return {
-                        series: series.length,
-                        allOpen: series.every(d => d.open),
-                        minCards: series.length ? Math.min(...series.map(d => d.querySelectorAll('.card').length)) : 0,
-                        total: document.querySelectorAll('.card').length,
-                        badges: document.getElementById('lb-badges').children.length,
-                        seriesLine: document.getElementById('lb-series').textContent,
-                        dl: document.getElementById('lb-dl').getAttribute('href'),
-                        film: document.getElementById('lb-film').hidden ? 0
-                            : document.querySelectorAll('#lb-film button').length,
-                    };
-                }"""
+                """() => ({
+                    badges: document.getElementById('lb-badges').children.length,
+                    seriesLine: document.getElementById('lb-series').textContent,
+                    dl: document.getElementById('lb-dl').getAttribute('href'),
+                    film: document.getElementById('lb-film').hidden ? 0
+                        : document.querySelectorAll('#lb-film button').length,
+                })"""
             )
+            v2_check.update(v2_state)
             page.evaluate(
                 "() => document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}))"
             )
@@ -523,8 +538,8 @@ def run(no_js: bool, port: int) -> int:
             )
         if v2_check["series"] < 15:
             problems.append(f"系列卡只有 {v2_check['series']} 个（预期 ≥15）")
-        if not v2_check["allOpen"]:
-            problems.append("系列卡默认没有全部展开")
+        if not v2_check["allClosed"]:
+            problems.append("系列卡默认没有全部收起")
         if v2_check["minCards"] < 3:
             problems.append(f"有系列卡的件数少于 3（最小 {v2_check['minCards']}）")
         if v2_check["badges"] != 3:
@@ -542,7 +557,7 @@ def run(no_js: bool, port: int) -> int:
                 f"清除筛选后没有恢复全部：{v2_check['recovered']}/{v2_check['total']}"
             )
         notes.append(
-            f"系列 {v2_check['series']} 个（默认展开）；灯箱徽标/系列位置/下载/胶片条正常；"
+            f"系列 {v2_check['series']} 个（默认收起）；灯箱徽标/系列位置/下载/胶片条正常；"
             f"空状态与清除筛选正常（{v2_check['recovered']}/{v2_check['total']}）"
         )
 
@@ -677,17 +692,17 @@ def run(no_js: bool, port: int) -> int:
             p3.screenshot(path=str(SHOTS / "no-js.png"), full_page=False)
             ctx3.close()
             if visible < 224:
-                problems.append(f"禁用 JS 后只有 {visible} 张图可见（预期 224，降级失败）")
+                problems.append(f"禁用 JS 后页面里只剩 {visible} 张图（预期 224）")
             else:
-                notes.append(f"禁用 JS 时仍渲染 {visible} 张图片（截图 no-js.png）")
+                notes.append(
+                    f"禁用 JS 时页面里仍有 {visible} 张图片（系列默认收起，可用原生 details 展开；截图 no-js.png）"
+                )
             if series_all == 0:
                 problems.append("禁用 JS 后没有任何系列卡（details 未静态生成）")
-            elif series_open != series_all:
-                problems.append(
-                    f"禁用 JS 后默认展开的系列 {series_open}/{series_all}（应全部展开）"
-                )
+            elif series_open != 0:
+                problems.append(f"禁用 JS 时有 {series_open} 个系列是展开的（应默认收起）")
             else:
-                notes.append(f"禁用 JS 时系列卡 {series_all} 个全部默认展开，可原生开合")
+                notes.append(f"禁用 JS 时系列卡 {series_all} 个默认收起，可用原生 details 展开")
             if not pbar_hidden:
                 problems.append("禁用 JS 时筛选条仍显示（控件无功能时不该显示）")
 
