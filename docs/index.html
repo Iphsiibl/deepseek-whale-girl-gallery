@@ -322,7 +322,7 @@
      用 !important 压住任何写进卡片的内联 grid-row-end / aspect-ratio：
      这面墙一旦被瀑布流接管就会按 1px 行高散架，出现大片空白。 */
   .solo-wall{content-visibility:visible;contain-intrinsic-size:none}
-  .grid-solo{grid-auto-rows:auto !important;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+  .grid-solo{grid-auto-rows:auto !important;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
   .grid-solo .card{grid-row-end:auto !important}
   .grid-solo .shot{aspect-ratio:1/1 !important}
   .grid-solo .shot img{aspect-ratio:1/1 !important;height:100% !important;object-fit:cover}
@@ -483,6 +483,7 @@
   }
   @media (max-width:1100px){
     /* 窄屏只留「筛选 / 浏览方式 / 展开系列」，其余收进「筛选」面板 */
+    .grid-solo{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
     .pbar .hide-narrow{display:none !important}
     .pbar.expanded .hide-narrow{display:flex !important}
     .prow.authors{display:none}
@@ -497,7 +498,7 @@
     html[data-theme="light"]{--nav-solid:rgba(233,240,249,.96)}
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .grid.masonry{gap:0 10px}
-    .grid-solo{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+    .grid-solo{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     .cap{padding:7px 9px 8px;font-size:12px}
     .cap b{min-height:0;-webkit-line-clamp:1;font-size:12px}
     body.nav-ready .jump{padding:6px 0 8px}
@@ -3535,605 +3536,6 @@
       </figure>
         </div>
       </div>
-      <div class="solo-wall" data-type="character">
-        <div class="solo-h">其他创作者（各 1 件）· 27 位</div>
-        <div class="grid grid-solo">
-        <figure class="card" id="w-issue-100-01" data-type="character" data-author="2293716689" data-solo="1" style="--ac:hsl(314 62% 66%)"
-           data-ct="ai" data-src="社区 #100"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-100-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-100-01-1254w.webp" data-orig="community/issue-100-01.webp"
-           data-title="又是类魂" data-desc="ai" data-author="2293716689"
-           data-size="1254×1254" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/100"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/100" data-license="CC BY-NC-SA 4.0"
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-100-01-960w.webp"
-               srcset="thumbs/issue-100-01-480w.webp 480w, thumbs/issue-100-01-960w.webp 960w, thumbs/issue-100-01-1254w.webp 1254w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1254" height="1254" alt="又是类魂（作者：2293716689）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #100</i>
-        </a>
-        <figcaption class="cap">
-          <b>又是类魂</b><em class="by" data-author-click="2293716689" title="按作者筛选">2293716689</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-30-01" data-type="character" data-author="CHT-1192" data-solo="1" style="--ac:hsl(89 62% 66%)"
-           data-ct="ai" data-src="社区 #30"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-30-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-30-01-1440w.webp" data-orig="community/issue-30-01.webp"
-           data-title="手写x86解释器" data-desc="使用了生成式 AI 或 AI 辅助" data-author="CHT-1192"
-           data-size="1536×1516" data-source="本人原创"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/30" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-30-01-960w.webp"
-               srcset="thumbs/issue-30-01-480w.webp 480w, thumbs/issue-30-01-960w.webp 960w, thumbs/issue-30-01-1440w.webp 1440w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1536" height="1516" alt="手写x86解释器（作者：CHT-1192）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #30</i>
-        </a>
-        <figcaption class="cap">
-          <b>手写x86解释器</b><em class="by" data-author-click="CHT-1192" title="按作者筛选">CHT-1192</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-16-01" data-type="character" data-author="Flygeon" data-solo="1" style="--ac:hsl(93 62% 66%)"
-           data-ct="ai" data-src="社区 #16"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-16-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-16-01-1254w.webp" data-orig="community/issue-16-01.webp"
-           data-title="Grokbot 风鲸鱼娘头像" data-desc="使用了生成式 AI 或 AI 辅助" data-author="Flygeon"
-           data-size="1254×1254" data-source="https://chatgpt.com/share/6abbfd75-f17c-83e9-b2a1-81bcd9517078"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/16" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-16-01-960w.webp"
-               srcset="thumbs/issue-16-01-480w.webp 480w, thumbs/issue-16-01-960w.webp 960w, thumbs/issue-16-01-1254w.webp 1254w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1254" height="1254" alt="Grokbot 风鲸鱼娘头像（作者：Flygeon）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #16</i>
-        </a>
-        <figcaption class="cap">
-          <b>Grokbot 风鲸鱼娘头像</b><em class="by" data-author-click="Flygeon" title="按作者筛选">Flygeon</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-25-01" data-type="character" data-author="Gaming-L233" data-solo="1" style="--ac:hsl(22 62% 66%)"
-           data-ct="ai" data-src="社区 #25"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-25-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-25-01-960w.webp" data-orig="community/issue-25-01.webp"
-           data-title="鲸鱼娘飞过了沧海" data-desc="使用了生成式 AI 或 AI 辅助" data-author="Gaming-L233"
-           data-size="1024×1536" data-source="本人原创/对话式成图"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/25" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-25-01-960w.webp"
-               srcset="thumbs/issue-25-01-480w.webp 480w, thumbs/issue-25-01-960w.webp 960w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1024" height="1536" alt="鲸鱼娘飞过了沧海（作者：Gaming-L233）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #25</i>
-        </a>
-        <figcaption class="cap">
-          <b>鲸鱼娘飞过了沧海</b><em class="by" data-author-click="Gaming-L233" title="按作者筛选">Gaming-L233</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-73-01" data-type="character" data-author="Pfolg" data-solo="1" style="--ac:hsl(37 62% 66%)"
-           data-ct="ai" data-src="社区 #73"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-73-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-73-01-960w.webp" data-orig="community/issue-73-01.webp"
-           data-title="这个问题我无法回答，咱们换个话题聊聊吧" data-desc="使用了生成式 AI 或 AI 辅助" data-author="Pfolg"
-           data-size="1024×1024" data-source="本人原创"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/73" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-73-01-960w.webp"
-               srcset="thumbs/issue-73-01-480w.webp 480w, thumbs/issue-73-01-960w.webp 960w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1024" height="1024" alt="这个问题我无法回答，咱们换个话题聊聊吧（作者：Pfolg）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #73</i>
-        </a>
-        <figcaption class="cap">
-          <b>这个问题我无法回答，咱们换个话题聊聊吧</b><em class="by" data-author-click="Pfolg" title="按作者筛选">Pfolg</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-98-01" data-type="character" data-author="Wy0341" data-solo="1" style="--ac:hsl(196 62% 66%)"
-           data-ct="ai" data-src="社区 #98"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-98-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-98-01-1680w.webp" data-orig="community/issue-98-01.webp"
-           data-title="绷带小鲸鱼" data-desc="ai" data-author="Wy0341"
-           data-size="1680×1680" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/98"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/98" data-license="CC BY-NC-SA 4.0"
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-98-01-960w.webp"
-               srcset="thumbs/issue-98-01-480w.webp 480w, thumbs/issue-98-01-960w.webp 960w, thumbs/issue-98-01-1440w.webp 1440w, thumbs/issue-98-01-1680w.webp 1680w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1680" height="1680" alt="绷带小鲸鱼（作者：Wy0341）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #98</i>
-        </a>
-        <figcaption class="cap">
-          <b>绷带小鲸鱼</b><em class="by" data-author-click="Wy0341" title="按作者筛选">Wy0341</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-31-01" data-type="character" data-author="beautymonkey1437" data-solo="1" style="--ac:hsl(270 62% 66%)"
-           data-ct="mixed" data-src="社区 #31"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-31-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-31-01-1360w.webp" data-orig="community/issue-31-01.webp"
-           data-title="DSH？DeepSeek Hentai？" data-desc="AI 生成组件 + 手工 PS" data-author="beautymonkey1437"
-           data-size="1360×1496" data-source="作者在原投稿评论补图；AI 生成组件与手工 PS 的混合创作"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/31" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-31-01-960w.webp"
-               srcset="thumbs/issue-31-01-480w.webp 480w, thumbs/issue-31-01-960w.webp 960w, thumbs/issue-31-01-1360w.webp 1360w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1360" height="1496" alt="DSH？DeepSeek Hentai？（作者：beautymonkey1437）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #31</i>
-        </a>
-        <figcaption class="cap">
-          <b>DSH？DeepSeek Hentai？</b><em class="by" data-author-click="beautymonkey1437" title="按作者筛选">beautymonkey1437</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-38-01" data-type="character" data-author="byd小桃" data-solo="1" style="--ac:hsl(62 62% 66%)"
-           data-ct="hand" data-src="社区 #38"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-38-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-38-01-1920w.webp" data-orig="community/issue-38-01.webp"
-           data-title="戴着夏普仑帽的大肥鱼" data-desc="纯人工创作（手绘、手写、手工制作等）" data-author="byd小桃"
-           data-size="2500×3350" data-source="本人原创"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/38" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="true">
-          <img src="thumbs/issue-38-01-960w.webp"
-               srcset="thumbs/issue-38-01-480w.webp 480w, thumbs/issue-38-01-960w.webp 960w, thumbs/issue-38-01-1440w.webp 1440w, thumbs/issue-38-01-1920w.webp 1920w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="2500" height="3350" alt="戴着夏普仑帽的大肥鱼（作者：byd小桃）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #38</i>
-        </a>
-        <figcaption class="cap">
-          <b>戴着夏普仑帽的大肥鱼</b><em class="by" data-author-click="byd小桃" title="按作者筛选">byd小桃</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-54-01" data-type="character" data-author="fxds_AI" data-solo="1" style="--ac:hsl(180 62% 66%)"
-           data-ct="ai" data-src="社区 #54"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-54-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-54-01-1736w.webp" data-orig="community/issue-54-01.webp"
-           data-title="可爱的鲸鱼娘" data-desc="使用了生成式 AI 或 AI 辅助" data-author="fxds_AI"
-           data-size="1736×2264" data-source="https://x.com/fxds_AI/status/2087536875104096556"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/54" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-54-01-960w.webp"
-               srcset="thumbs/issue-54-01-480w.webp 480w, thumbs/issue-54-01-960w.webp 960w, thumbs/issue-54-01-1440w.webp 1440w, thumbs/issue-54-01-1736w.webp 1736w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1736" height="2264" alt="可爱的鲸鱼娘（作者：fxds_AI）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #54</i>
-        </a>
-        <figcaption class="cap">
-          <b>可爱的鲸鱼娘</b><em class="by" data-author-click="fxds_AI" title="按作者筛选">fxds_AI</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-42-01" data-type="character" data-author="gaowanproject" data-solo="1" style="--ac:hsl(127 62% 66%)"
-           data-ct="ai" data-src="社区 #42"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-42-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-42-01-1792w.webp" data-orig="community/issue-42-01.webp"
-           data-title="好好好好好" data-desc="使用了生成式 AI 或 AI 辅助" data-author="gaowanproject"
-           data-size="1792×1344" data-source="本人原创"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/42" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-42-01-960w.webp"
-               srcset="thumbs/issue-42-01-480w.webp 480w, thumbs/issue-42-01-960w.webp 960w, thumbs/issue-42-01-1440w.webp 1440w, thumbs/issue-42-01-1792w.webp 1792w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1792" height="1344" alt="好好好好好（作者：gaowanproject）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #42</i>
-        </a>
-        <figcaption class="cap">
-          <b>好好好好好</b><em class="by" data-author-click="gaowanproject" title="按作者筛选">gaowanproject</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-12-01" data-type="character" data-author="mikebo0623-lgtm（ChatGPT 生成）" data-solo="1" style="--ac:hsl(89 62% 66%)"
-           data-ct="ai" data-src="社区 #12"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-12-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-12-01-1299w.webp" data-orig="community/issue-12-01.webp"
-           data-title="五条鲸：你才是挑战者" data-desc="使用了生成式 AI 或 AI 辅助" data-author="mikebo0623-lgtm（ChatGPT 生成）"
-           data-size="1299×1211" data-source="https://chatgpt.com/s/m_6abbd1a0cd188191919245885890a26d"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/12" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-12-01-960w.webp"
-               srcset="thumbs/issue-12-01-480w.webp 480w, thumbs/issue-12-01-960w.webp 960w, thumbs/issue-12-01-1299w.webp 1299w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1299" height="1211" alt="五条鲸：你才是挑战者（作者：mikebo0623-lgtm（ChatGPT 生成））" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #12</i>
-        </a>
-        <figcaption class="cap">
-          <b>五条鲸：你才是挑战者</b><em class="by" data-author-click="mikebo0623-lgtm（ChatGPT 生成）" title="按作者筛选">mikebo0623-lgtm（ChatGPT 生成）</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-23-01" data-type="character" data-author="p站用户@EterUltimate" data-solo="1" style="--ac:hsl(137 62% 66%)"
-           data-ct="ai" data-src="社区 #23"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-23-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-23-01-960w.webp" data-orig="community/issue-23-01.webp"
-           data-title="deepseek v4" data-desc="使用了生成式 AI 或 AI 辅助" data-author="p站用户@EterUltimate"
-           data-size="1086×1448" data-source="pixiv.net/artworks/143962270"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/23" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-23-01-960w.webp"
-               srcset="thumbs/issue-23-01-480w.webp 480w, thumbs/issue-23-01-960w.webp 960w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1086" height="1448" alt="deepseek v4（作者：p站用户@EterUltimate）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #23</i>
-        </a>
-        <figcaption class="cap">
-          <b>deepseek v4</b><em class="by" data-author-click="p站用户@EterUltimate" title="按作者筛选">p站用户@EterUltimate</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-64-01" data-type="character" data-author="qwt" data-solo="1" style="--ac:hsl(80 62% 66%)"
-           data-ct="ai" data-src="社区 #64"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-64-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-64-01-1920w.webp" data-orig="community/issue-64-01.webp"
-           data-title="神秘蓝色大肥鱼表示非常震惊！" data-desc="使用了生成式 AI 或 AI 辅助" data-author="qwt"
-           data-size="2880×2880" data-source="本人原创"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/64" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-64-01-960w.webp"
-               srcset="thumbs/issue-64-01-480w.webp 480w, thumbs/issue-64-01-960w.webp 960w, thumbs/issue-64-01-1440w.webp 1440w, thumbs/issue-64-01-1920w.webp 1920w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="2880" height="2880" alt="神秘蓝色大肥鱼表示非常震惊！（作者：qwt）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #64</i>
-        </a>
-        <figcaption class="cap">
-          <b>神秘蓝色大肥鱼表示非常震惊！</b><em class="by" data-author-click="qwt" title="按作者筛选">qwt</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-44-01" data-type="character" data-author="sbbx" data-solo="1" style="--ac:hsl(82 62% 66%)"
-           data-ct="ai" data-src="社区 #44"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-44-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-44-01-1440w.webp" data-orig="community/issue-44-01.webp"
-           data-title="今天的鲸鱼娘也在努力摸鱼" data-desc="使用了生成式 AI 或 AI 辅助" data-author="sbbx"
-           data-size="1536×1024" data-source="本人原创"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/44" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-44-01-960w.webp"
-               srcset="thumbs/issue-44-01-480w.webp 480w, thumbs/issue-44-01-960w.webp 960w, thumbs/issue-44-01-1440w.webp 1440w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1536" height="1024" alt="今天的鲸鱼娘也在努力摸鱼（作者：sbbx）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #44</i>
-        </a>
-        <figcaption class="cap">
-          <b>今天的鲸鱼娘也在努力摸鱼</b><em class="by" data-author-click="sbbx" title="按作者筛选">sbbx</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-47-01" data-type="character" data-author="wsseieiei" data-solo="1" style="--ac:hsl(41 62% 66%)"
-           data-ct="ai" data-src="社区 #47"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-47-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-47-01-960w.webp" data-orig="community/issue-47-01.webp"
-           data-title="模仿上世纪风格的海报" data-desc="使用了生成式 AI 或 AI 辅助" data-author="wsseieiei"
-           data-size="1049×1500" data-source="https://chineseposters.net/posters/d29-184"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/47" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-47-01-960w.webp"
-               srcset="thumbs/issue-47-01-480w.webp 480w, thumbs/issue-47-01-960w.webp 960w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1049" height="1500" alt="模仿上世纪风格的海报（作者：wsseieiei）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #47</i>
-        </a>
-        <figcaption class="cap">
-          <b>模仿上世纪风格的海报</b><em class="by" data-author-click="wsseieiei" title="按作者筛选">wsseieiei</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-78-01" data-type="character" data-author="yiwanhd-lang" data-solo="1" style="--ac:hsl(113 62% 66%)"
-           data-ct="ai" data-src="社区 #78"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-78-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-78-01-1122w.webp" data-orig="community/issue-78-01.webp"
-           data-title="暮色海湾蓝鲸女仆咖啡馆" data-desc="ai" data-author="yiwanhd-lang"
-           data-size="1122×1402" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/78"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/78" data-license="CC BY-NC-SA 4.0"
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-78-01-960w.webp"
-               srcset="thumbs/issue-78-01-480w.webp 480w, thumbs/issue-78-01-960w.webp 960w, thumbs/issue-78-01-1122w.webp 1122w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1122" height="1402" alt="暮色海湾蓝鲸女仆咖啡馆（作者：yiwanhd-lang）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #78</i>
-        </a>
-        <figcaption class="cap">
-          <b>暮色海湾蓝鲸女仆咖啡馆</b><em class="by" data-author-click="yiwanhd-lang" title="按作者筛选">yiwanhd-lang</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-94-02" data-type="character" data-author="yuzuriwalnori" data-solo="1" style="--ac:hsl(309 62% 66%)"
-           data-ct="ai" data-src="社区 #94"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-94-02.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-94-02-1920w.webp" data-orig="community/issue-94-02.webp"
-           data-title="熊猫服大肥鱼许愿机 · 办公摸鱼" data-desc="ai" data-author="yuzuriwalnori"
-           data-size="2400×1792" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/94"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/94" data-license="CC BY-NC-SA 4.0"
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-94-02-960w.webp"
-               srcset="thumbs/issue-94-02-480w.webp 480w, thumbs/issue-94-02-960w.webp 960w, thumbs/issue-94-02-1440w.webp 1440w, thumbs/issue-94-02-1920w.webp 1920w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="2400" height="1792" alt="熊猫服大肥鱼许愿机 · 办公摸鱼（作者：yuzuriwalnori）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #94</i>
-        </a>
-        <figcaption class="cap">
-          <b>熊猫服大肥鱼许愿机 · 办公摸鱼</b><em class="by" data-author-click="yuzuriwalnori" title="按作者筛选">yuzuriwalnori</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-17-01" data-type="character" data-author="不爆的MAD" data-solo="1" style="--ac:hsl(240 62% 66%)"
-           data-ct="ai" data-src="社区 #17"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-17-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-17-01-832w.webp" data-orig="community/issue-17-01.webp"
-           data-title="学生装的大肥鱼" data-desc="使用了生成式 AI 或 AI 辅助" data-author="不爆的MAD"
-           data-size="832×1207" data-source="本人使用novel4.5生成"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/17" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-17-01-832w.webp"
-               srcset="thumbs/issue-17-01-480w.webp 480w, thumbs/issue-17-01-832w.webp 832w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="832" height="1207" alt="学生装的大肥鱼（作者：不爆的MAD）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #17</i>
-        </a>
-        <figcaption class="cap">
-          <b>学生装的大肥鱼</b><em class="by" data-author-click="不爆的MAD" title="按作者筛选">不爆的MAD</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-72-01" data-type="character" data-author="二十一世纪旅行者" data-solo="1" style="--ac:hsl(17 62% 66%)"
-           data-ct="ai" data-src="社区 #72"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-72-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-72-01-1254w.webp" data-orig="community/issue-72-01.webp"
-           data-title="Claude 之怒" data-desc="使用了生成式 AI 或 AI 辅助" data-author="二十一世纪旅行者"
-           data-size="1254×1254" data-source="本人原创"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/72" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-72-01-960w.webp"
-               srcset="thumbs/issue-72-01-480w.webp 480w, thumbs/issue-72-01-960w.webp 960w, thumbs/issue-72-01-1254w.webp 1254w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1254" height="1254" alt="Claude 之怒（作者：二十一世纪旅行者）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #72</i>
-        </a>
-        <figcaption class="cap">
-          <b>Claude 之怒</b><em class="by" data-author-click="二十一世纪旅行者" title="按作者筛选">二十一世纪旅行者</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-93-01" data-type="character" data-author="宝贝鱼（B 站：真红love的宝贝鱼 / UID 1328674）" data-solo="1" style="--ac:hsl(213 62% 66%)"
-           data-ct="ai" data-src="社区 #93"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-93-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-93-01-1920w.webp" data-orig="community/issue-93-01.webp"
-           data-title="宝贝鱼 · Q 版鲸鱼娘角色对照表" data-desc="ai" data-author="宝贝鱼（B 站：真红love的宝贝鱼 / UID 1328674）"
-           data-size="2400×1800" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/93"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/93" data-license="CC BY-NC-SA 4.0"
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-93-01-960w.webp"
-               srcset="thumbs/issue-93-01-480w.webp 480w, thumbs/issue-93-01-960w.webp 960w, thumbs/issue-93-01-1440w.webp 1440w, thumbs/issue-93-01-1920w.webp 1920w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="2400" height="1800" alt="宝贝鱼 · Q 版鲸鱼娘角色对照表（作者：宝贝鱼（B 站：真红love的宝贝鱼 / UID 1328674））" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #93</i>
-        </a>
-        <figcaption class="cap">
-          <b>宝贝鱼 · Q 版鲸鱼娘角色对照表</b><em class="by" data-author-click="宝贝鱼（B 站：真红love的宝贝鱼 / UID 1328674）" title="按作者筛选">宝贝鱼（B 站：真红love的宝贝鱼 / UID 1328674）</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-29-01" data-type="character" data-author="幽灵_GH0ST" data-solo="1" style="--ac:hsl(180 62% 66%)"
-           data-ct="ai" data-src="社区 #29"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-29-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-29-01-1254w.webp" data-orig="community/issue-29-01.webp"
-           data-title="[社区作品] 吃醋的鲸鱼娘" data-desc="使用了生成式 AI 或 AI 辅助" data-author="幽灵_GH0ST"
-           data-size="1254×1254" data-source="本人创作"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/29" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-29-01-960w.webp"
-               srcset="thumbs/issue-29-01-480w.webp 480w, thumbs/issue-29-01-960w.webp 960w, thumbs/issue-29-01-1254w.webp 1254w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1254" height="1254" alt="[社区作品] 吃醋的鲸鱼娘（作者：幽灵_GH0ST）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #29</i>
-        </a>
-        <figcaption class="cap">
-          <b>[社区作品] 吃醋的鲸鱼娘</b><em class="by" data-author-click="幽灵_GH0ST" title="按作者筛选">幽灵_GH0ST</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-68-01" data-type="character" data-author="开心果" data-solo="1" style="--ac:hsl(172 62% 66%)"
-           data-ct="ai" data-src="社区 #68"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-68-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-68-01-1440w.webp" data-orig="community/issue-68-01.webp"
-           data-title="船上的鲸鱼娘" data-desc="使用了生成式 AI 或 AI 辅助" data-author="开心果"
-           data-size="1448×1086" data-source="本人第一次使用AI制作"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/68" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-68-01-960w.webp"
-               srcset="thumbs/issue-68-01-480w.webp 480w, thumbs/issue-68-01-960w.webp 960w, thumbs/issue-68-01-1440w.webp 1440w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1448" height="1086" alt="船上的鲸鱼娘（作者：开心果）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #68</i>
-        </a>
-        <figcaption class="cap">
-          <b>船上的鲸鱼娘</b><em class="by" data-author-click="开心果" title="按作者筛选">开心果</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-41-01" data-type="character" data-author="时运Toki" data-solo="1" style="--ac:hsl(179 62% 66%)"
-           data-ct="na" data-src="社区 #41"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-41-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-41-01-960w.webp" data-orig="community/issue-41-01.webp"
-           data-title="一脸嫌弃的大肥鱼 · 纽扣修正版" data-desc="投稿未说明" data-author="时运Toki"
-           data-size="1086×1448" data-source=""
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/61" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-41-01-960w.webp"
-               srcset="thumbs/issue-41-01-480w.webp 480w, thumbs/issue-41-01-960w.webp 960w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1086" height="1448" alt="一脸嫌弃的大肥鱼 · 纽扣修正版（作者：时运Toki）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #41</i>
-        </a>
-        <figcaption class="cap">
-          <b>一脸嫌弃的大肥鱼 · 纽扣修正版</b><em class="by" data-author-click="时运Toki" title="按作者筛选">时运Toki</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-62-01" data-type="character" data-author="时运tk" data-solo="1" style="--ac:hsl(190 62% 66%)"
-           data-ct="ai" data-src="社区 #62"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-62-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-62-01-1920w.webp" data-orig="community/issue-62-01.webp"
-           data-title="云海妖鲸" data-desc="使用了生成式 AI 或 AI 辅助" data-author="时运tk"
-           data-size="3840×2560" data-source="本人原创"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/62" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-62-01-960w.webp"
-               srcset="thumbs/issue-62-01-480w.webp 480w, thumbs/issue-62-01-960w.webp 960w, thumbs/issue-62-01-1440w.webp 1440w, thumbs/issue-62-01-1920w.webp 1920w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="3840" height="2560" alt="云海妖鲸（作者：时运tk）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #62</i>
-        </a>
-        <figcaption class="cap">
-          <b>云海妖鲸</b><em class="by" data-author-click="时运tk" title="按作者筛选">时运tk</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-34-01" data-type="character" data-author="百事都不通" data-solo="1" style="--ac:hsl(308 62% 66%)"
-           data-ct="ai" data-src="社区 #34"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-34-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-34-01-1440w.webp" data-orig="community/issue-34-01.webp"
-           data-title="狂拽小鲸鱼" data-desc="使用了生成式 AI 或 AI 辅助" data-author="百事都不通"
-           data-size="1920×1280" data-source="本人原创"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/34" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-34-01-960w.webp"
-               srcset="thumbs/issue-34-01-480w.webp 480w, thumbs/issue-34-01-960w.webp 960w, thumbs/issue-34-01-1440w.webp 1440w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1920" height="1280" alt="狂拽小鲸鱼（作者：百事都不通）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #34</i>
-        </a>
-        <figcaption class="cap">
-          <b>狂拽小鲸鱼</b><em class="by" data-author-click="百事都不通" title="按作者筛选">百事都不通</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-19-01" data-type="character" data-author="通辽101" data-solo="1" style="--ac:hsl(20 62% 66%)"
-           data-ct="ai" data-src="社区 #19"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-19-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-19-01-1184w.webp" data-orig="community/issue-19-01.webp"
-           data-title="deepseek需要你" data-desc="使用了生成式 AI 或 AI 辅助" data-author="通辽101"
-           data-size="1184×1760" data-source="本人原创"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/19" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-19-01-960w.webp"
-               srcset="thumbs/issue-19-01-480w.webp 480w, thumbs/issue-19-01-960w.webp 960w, thumbs/issue-19-01-1184w.webp 1184w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1184" height="1760" alt="deepseek需要你（作者：通辽101）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #19</i>
-        </a>
-        <figcaption class="cap">
-          <b>deepseek需要你</b><em class="by" data-author-click="通辽101" title="按作者筛选">通辽101</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-56-01" data-type="character" data-author="陆玖叁（says693）" data-solo="1" style="--ac:hsl(327 62% 66%)"
-           data-ct="ai" data-src="社区 #56"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-56-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-56-01-960w.webp" data-orig="community/issue-56-01.webp"
-           data-title="蓝发鲸鱼娘 · 蝶与鲸尾" data-desc="使用了生成式 AI 或 AI 辅助" data-author="陆玖叁（says693）"
-           data-size="1037×1516" data-source="https://github.com/says693/deepseek-whale-girl/blob/submission-whale-girl-2026-10-07/submissions/whale-girl-2026-10-07.png"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/56" data-license=""
-           data-type-label="立绘与插画"
-           data-handmade="false">
-          <img src="thumbs/issue-56-01-960w.webp"
-               srcset="thumbs/issue-56-01-480w.webp 480w, thumbs/issue-56-01-960w.webp 960w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1037" height="1516" alt="蓝发鲸鱼娘 · 蝶与鲸尾（作者：陆玖叁（says693））" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
-          <i class="src-badge">社区 #56</i>
-        </a>
-        <figcaption class="cap">
-          <b>蓝发鲸鱼娘 · 蝶与鲸尾</b><em class="by" data-author-click="陆玖叁（says693）" title="按作者筛选">陆玖叁（says693）</em>
-        </figcaption>
-      </figure>
-        </div>
-      </div>
     </section>
     <section class="atype" data-type="meme">
       <h3 class="atype-h"><i class="dot" data-t="meme"></i>表情包与梗图<span class="n">40 件 · 4 位创作者</span></h3>
@@ -5050,33 +4452,6 @@
 
         </div>
       </div>
-      <div class="solo-wall" data-type="meme">
-        <div class="solo-h">其他创作者（各 1 件）· 1 位</div>
-        <div class="grid grid-solo">
-        <figure class="card" id="w-meme-37" data-type="meme" data-author="心脏等分" data-solo="1" style="--ac:hsl(303 62% 66%)"
-           data-ct="na" data-src="社区 #6"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/meme-37.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/meme-37-960w.webp" data-orig="community/meme-37.webp"
-           data-title="大肥鱼扫除（作者：心脏等分；来源：Bilibili，投稿 Issue #6）" data-desc="历史收录，创作类型未说明" data-author="心脏等分"
-           data-size="1080×1080" data-source="https://www.bilibili.com/opus/125325988636236186"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/6" data-license=""
-           data-type-label="表情包与梗图"
-           data-handmade="false">
-          <img src="thumbs/meme-37-960w.webp"
-               srcset="thumbs/meme-37-480w.webp 480w, thumbs/meme-37-960w.webp 960w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1080" height="1080" alt="大肥鱼扫除（作者：心脏等分；来源：Bilibili，投稿 Issue #6）（作者：心脏等分）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="meme" title="按类型筛选">表情包与梗图</i>
-          <i class="src-badge">社区 #6</i>
-        </a>
-        <figcaption class="cap">
-          <b>大肥鱼扫除（作者：心脏等分；来源：Bilibili，投稿 Issue #6）</b><em class="by" data-author-click="心脏等分" title="按作者筛选">心脏等分</em>
-        </figcaption>
-      </figure>
-        </div>
-      </div>
     </section>
     <section class="atype" data-type="sheet">
       <h3 class="atype-h"><i class="dot" data-t="sheet"></i>设定与参考<span class="n">16 件 · 6 位创作者</span></h3>
@@ -5380,99 +4755,6 @@
         </div>
         <div class="grid grid-author">
 
-        </div>
-      </div>
-      <div class="solo-wall" data-type="sheet">
-        <div class="solo-h">其他创作者（各 1 件）· 4 位</div>
-        <div class="grid grid-solo">
-        <figure class="card" id="w-issue-94-01" data-type="sheet" data-author="yuzuriwalnori" data-solo="1" style="--ac:hsl(309 62% 66%)"
-           data-ct="ai" data-src="社区 #94"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-94-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-94-01-1920w.webp" data-orig="community/issue-94-01.webp"
-           data-title="熊猫服大肥鱼许愿机 · 设定图" data-desc="ai" data-author="yuzuriwalnori"
-           data-size="2400×1792" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/94"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/94" data-license="CC BY-NC-SA 4.0"
-           data-type-label="设定与参考"
-           data-handmade="false">
-          <img src="thumbs/issue-94-01-960w.webp"
-               srcset="thumbs/issue-94-01-480w.webp 480w, thumbs/issue-94-01-960w.webp 960w, thumbs/issue-94-01-1440w.webp 1440w, thumbs/issue-94-01-1920w.webp 1920w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="2400" height="1792" alt="熊猫服大肥鱼许愿机 · 设定图（作者：yuzuriwalnori）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
-          <i class="src-badge">社区 #94</i>
-        </a>
-        <figcaption class="cap">
-          <b>熊猫服大肥鱼许愿机 · 设定图</b><em class="by" data-author-click="yuzuriwalnori" title="按作者筛选">yuzuriwalnori</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-99-05" data-type="sheet" data-author="枫羽" data-solo="1" style="--ac:hsl(180 62% 66%)"
-           data-ct="ai" data-src="社区 #99"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-99-05.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-99-05-1440w.webp" data-orig="community/issue-99-05.webp"
-           data-title="服装二创 · 白衣造型设定图" data-desc="ai" data-author="枫羽"
-           data-size="1536×1024" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/99"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/99" data-license="CC BY-NC-SA 4.0"
-           data-type-label="设定与参考"
-           data-handmade="false">
-          <img src="thumbs/issue-99-05-960w.webp"
-               srcset="thumbs/issue-99-05-480w.webp 480w, thumbs/issue-99-05-960w.webp 960w, thumbs/issue-99-05-1440w.webp 1440w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1536" height="1024" alt="服装二创 · 白衣造型设定图（作者：枫羽）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
-          <i class="src-badge">社区 #99</i>
-        </a>
-        <figcaption class="cap">
-          <b>服装二创 · 白衣造型设定图</b><em class="by" data-author-click="枫羽" title="按作者筛选">枫羽</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-102-01" data-type="sheet" data-author="稀饭&amp;GPT（辅助）" data-solo="1" style="--ac:hsl(133 62% 66%)"
-           data-ct="ai" data-src="社区 #102"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-102-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-102-01-1440w.webp" data-orig="community/issue-102-01.webp"
-           data-title="三视图较详细版 · 角色三视图与配色" data-desc="ai" data-author="稀饭&amp;GPT（辅助）"
-           data-size="1536×1024" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/102"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/102" data-license="CC BY-NC-SA 4.0"
-           data-type-label="设定与参考"
-           data-handmade="false">
-          <img src="thumbs/issue-102-01-960w.webp"
-               srcset="thumbs/issue-102-01-480w.webp 480w, thumbs/issue-102-01-960w.webp 960w, thumbs/issue-102-01-1440w.webp 1440w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1536" height="1024" alt="三视图较详细版 · 角色三视图与配色（作者：稀饭&amp;GPT（辅助））" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
-          <i class="src-badge">社区 #102</i>
-        </a>
-        <figcaption class="cap">
-          <b>三视图较详细版 · 角色三视图与配色</b><em class="by" data-author-click="稀饭&amp;GPT（辅助）" title="按作者筛选">稀饭&amp;GPT（辅助）</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-89-01" data-type="sheet" data-author="邦多利素世" data-solo="1" style="--ac:hsl(301 62% 66%)"
-           data-ct="ai" data-src="社区 #89"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-89-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-89-01-1920w.webp" data-orig="community/issue-89-01.webp"
-           data-title="小肥鱼常服 · 三视图" data-desc="ai" data-author="邦多利素世"
-           data-size="2560×1429" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/89"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/89" data-license="CC BY-NC-SA 4.0"
-           data-type-label="设定与参考"
-           data-handmade="false">
-          <img src="thumbs/issue-89-01-960w.webp"
-               srcset="thumbs/issue-89-01-480w.webp 480w, thumbs/issue-89-01-960w.webp 960w, thumbs/issue-89-01-1440w.webp 1440w, thumbs/issue-89-01-1920w.webp 1920w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="2560" height="1429" alt="小肥鱼常服 · 三视图（作者：邦多利素世）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
-          <i class="src-badge">社区 #89</i>
-        </a>
-        <figcaption class="cap">
-          <b>小肥鱼常服 · 三视图</b><em class="by" data-author-click="邦多利素世" title="按作者筛选">邦多利素世</em>
-        </figcaption>
-      </figure>
         </div>
       </div>
     </section>
@@ -5882,9 +5164,120 @@
       </figure>
         </div>
       </div>
-      <div class="solo-wall" data-type="scene">
-        <div class="solo-h">其他创作者（各 1 件）· 4 位</div>
-        <div class="grid grid-solo">
+    </section>
+    <div class="solo-wall">
+      <div class="solo-h">其他创作者（各 1 件）· 36 位</div>
+      <div class="grid grid-solo">
+        <figure class="card" id="w-issue-100-01" data-type="character" data-author="2293716689" data-solo="1" style="--ac:hsl(314 62% 66%)"
+           data-ct="ai" data-src="社区 #100"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-100-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-100-01-1254w.webp" data-orig="community/issue-100-01.webp"
+           data-title="又是类魂" data-desc="ai" data-author="2293716689"
+           data-size="1254×1254" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/100"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/100" data-license="CC BY-NC-SA 4.0"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-100-01-960w.webp"
+               srcset="thumbs/issue-100-01-480w.webp 480w, thumbs/issue-100-01-960w.webp 960w, thumbs/issue-100-01-1254w.webp 1254w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1254" height="1254" alt="又是类魂（作者：2293716689）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #100</i>
+        </a>
+        <figcaption class="cap">
+          <b>又是类魂</b><em class="by" data-author-click="2293716689" title="按作者筛选">2293716689</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-30-01" data-type="character" data-author="CHT-1192" data-solo="1" style="--ac:hsl(89 62% 66%)"
+           data-ct="ai" data-src="社区 #30"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-30-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-30-01-1440w.webp" data-orig="community/issue-30-01.webp"
+           data-title="手写x86解释器" data-desc="使用了生成式 AI 或 AI 辅助" data-author="CHT-1192"
+           data-size="1536×1516" data-source="本人原创"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/30" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-30-01-960w.webp"
+               srcset="thumbs/issue-30-01-480w.webp 480w, thumbs/issue-30-01-960w.webp 960w, thumbs/issue-30-01-1440w.webp 1440w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1536" height="1516" alt="手写x86解释器（作者：CHT-1192）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #30</i>
+        </a>
+        <figcaption class="cap">
+          <b>手写x86解释器</b><em class="by" data-author-click="CHT-1192" title="按作者筛选">CHT-1192</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-16-01" data-type="character" data-author="Flygeon" data-solo="1" style="--ac:hsl(93 62% 66%)"
+           data-ct="ai" data-src="社区 #16"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-16-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-16-01-1254w.webp" data-orig="community/issue-16-01.webp"
+           data-title="Grokbot 风鲸鱼娘头像" data-desc="使用了生成式 AI 或 AI 辅助" data-author="Flygeon"
+           data-size="1254×1254" data-source="https://chatgpt.com/share/6abbfd75-f17c-83e9-b2a1-81bcd9517078"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/16" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-16-01-960w.webp"
+               srcset="thumbs/issue-16-01-480w.webp 480w, thumbs/issue-16-01-960w.webp 960w, thumbs/issue-16-01-1254w.webp 1254w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1254" height="1254" alt="Grokbot 风鲸鱼娘头像（作者：Flygeon）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #16</i>
+        </a>
+        <figcaption class="cap">
+          <b>Grokbot 风鲸鱼娘头像</b><em class="by" data-author-click="Flygeon" title="按作者筛选">Flygeon</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-25-01" data-type="character" data-author="Gaming-L233" data-solo="1" style="--ac:hsl(22 62% 66%)"
+           data-ct="ai" data-src="社区 #25"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-25-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-25-01-960w.webp" data-orig="community/issue-25-01.webp"
+           data-title="鲸鱼娘飞过了沧海" data-desc="使用了生成式 AI 或 AI 辅助" data-author="Gaming-L233"
+           data-size="1024×1536" data-source="本人原创/对话式成图"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/25" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-25-01-960w.webp"
+               srcset="thumbs/issue-25-01-480w.webp 480w, thumbs/issue-25-01-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1024" height="1536" alt="鲸鱼娘飞过了沧海（作者：Gaming-L233）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #25</i>
+        </a>
+        <figcaption class="cap">
+          <b>鲸鱼娘飞过了沧海</b><em class="by" data-author-click="Gaming-L233" title="按作者筛选">Gaming-L233</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-73-01" data-type="character" data-author="Pfolg" data-solo="1" style="--ac:hsl(37 62% 66%)"
+           data-ct="ai" data-src="社区 #73"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-73-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-73-01-960w.webp" data-orig="community/issue-73-01.webp"
+           data-title="这个问题我无法回答，咱们换个话题聊聊吧" data-desc="使用了生成式 AI 或 AI 辅助" data-author="Pfolg"
+           data-size="1024×1024" data-source="本人原创"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/73" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-73-01-960w.webp"
+               srcset="thumbs/issue-73-01-480w.webp 480w, thumbs/issue-73-01-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1024" height="1024" alt="这个问题我无法回答，咱们换个话题聊聊吧（作者：Pfolg）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #73</i>
+        </a>
+        <figcaption class="cap">
+          <b>这个问题我无法回答，咱们换个话题聊聊吧</b><em class="by" data-author-click="Pfolg" title="按作者筛选">Pfolg</em>
+        </figcaption>
+      </figure>
         <figure class="card" id="w-issue-77-07" data-type="scene" data-author="SuzakuinAyaka" data-solo="1" style="--ac:hsl(334 62% 66%)"
            data-ct="ai" data-src="社区 #77"
            data-series-key="" data-series-title=""
@@ -5905,6 +5298,204 @@
         </a>
         <figcaption class="cap">
           <b>个人 Comfyui 作品选集 · 书房伏案</b><em class="by" data-author-click="SuzakuinAyaka" title="按作者筛选">SuzakuinAyaka</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-98-01" data-type="character" data-author="Wy0341" data-solo="1" style="--ac:hsl(196 62% 66%)"
+           data-ct="ai" data-src="社区 #98"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-98-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-98-01-1680w.webp" data-orig="community/issue-98-01.webp"
+           data-title="绷带小鲸鱼" data-desc="ai" data-author="Wy0341"
+           data-size="1680×1680" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/98"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/98" data-license="CC BY-NC-SA 4.0"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-98-01-960w.webp"
+               srcset="thumbs/issue-98-01-480w.webp 480w, thumbs/issue-98-01-960w.webp 960w, thumbs/issue-98-01-1440w.webp 1440w, thumbs/issue-98-01-1680w.webp 1680w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1680" height="1680" alt="绷带小鲸鱼（作者：Wy0341）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #98</i>
+        </a>
+        <figcaption class="cap">
+          <b>绷带小鲸鱼</b><em class="by" data-author-click="Wy0341" title="按作者筛选">Wy0341</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-31-01" data-type="character" data-author="beautymonkey1437" data-solo="1" style="--ac:hsl(270 62% 66%)"
+           data-ct="mixed" data-src="社区 #31"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-31-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-31-01-1360w.webp" data-orig="community/issue-31-01.webp"
+           data-title="DSH？DeepSeek Hentai？" data-desc="AI 生成组件 + 手工 PS" data-author="beautymonkey1437"
+           data-size="1360×1496" data-source="作者在原投稿评论补图；AI 生成组件与手工 PS 的混合创作"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/31" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-31-01-960w.webp"
+               srcset="thumbs/issue-31-01-480w.webp 480w, thumbs/issue-31-01-960w.webp 960w, thumbs/issue-31-01-1360w.webp 1360w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1360" height="1496" alt="DSH？DeepSeek Hentai？（作者：beautymonkey1437）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #31</i>
+        </a>
+        <figcaption class="cap">
+          <b>DSH？DeepSeek Hentai？</b><em class="by" data-author-click="beautymonkey1437" title="按作者筛选">beautymonkey1437</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-38-01" data-type="character" data-author="byd小桃" data-solo="1" style="--ac:hsl(62 62% 66%)"
+           data-ct="hand" data-src="社区 #38"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-38-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-38-01-1920w.webp" data-orig="community/issue-38-01.webp"
+           data-title="戴着夏普仑帽的大肥鱼" data-desc="纯人工创作（手绘、手写、手工制作等）" data-author="byd小桃"
+           data-size="2500×3350" data-source="本人原创"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/38" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="true">
+          <img src="thumbs/issue-38-01-960w.webp"
+               srcset="thumbs/issue-38-01-480w.webp 480w, thumbs/issue-38-01-960w.webp 960w, thumbs/issue-38-01-1440w.webp 1440w, thumbs/issue-38-01-1920w.webp 1920w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="2500" height="3350" alt="戴着夏普仑帽的大肥鱼（作者：byd小桃）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #38</i>
+        </a>
+        <figcaption class="cap">
+          <b>戴着夏普仑帽的大肥鱼</b><em class="by" data-author-click="byd小桃" title="按作者筛选">byd小桃</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-54-01" data-type="character" data-author="fxds_AI" data-solo="1" style="--ac:hsl(180 62% 66%)"
+           data-ct="ai" data-src="社区 #54"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-54-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-54-01-1736w.webp" data-orig="community/issue-54-01.webp"
+           data-title="可爱的鲸鱼娘" data-desc="使用了生成式 AI 或 AI 辅助" data-author="fxds_AI"
+           data-size="1736×2264" data-source="https://x.com/fxds_AI/status/2087536875104096556"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/54" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-54-01-960w.webp"
+               srcset="thumbs/issue-54-01-480w.webp 480w, thumbs/issue-54-01-960w.webp 960w, thumbs/issue-54-01-1440w.webp 1440w, thumbs/issue-54-01-1736w.webp 1736w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1736" height="2264" alt="可爱的鲸鱼娘（作者：fxds_AI）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #54</i>
+        </a>
+        <figcaption class="cap">
+          <b>可爱的鲸鱼娘</b><em class="by" data-author-click="fxds_AI" title="按作者筛选">fxds_AI</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-42-01" data-type="character" data-author="gaowanproject" data-solo="1" style="--ac:hsl(127 62% 66%)"
+           data-ct="ai" data-src="社区 #42"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-42-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-42-01-1792w.webp" data-orig="community/issue-42-01.webp"
+           data-title="好好好好好" data-desc="使用了生成式 AI 或 AI 辅助" data-author="gaowanproject"
+           data-size="1792×1344" data-source="本人原创"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/42" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-42-01-960w.webp"
+               srcset="thumbs/issue-42-01-480w.webp 480w, thumbs/issue-42-01-960w.webp 960w, thumbs/issue-42-01-1440w.webp 1440w, thumbs/issue-42-01-1792w.webp 1792w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1792" height="1344" alt="好好好好好（作者：gaowanproject）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #42</i>
+        </a>
+        <figcaption class="cap">
+          <b>好好好好好</b><em class="by" data-author-click="gaowanproject" title="按作者筛选">gaowanproject</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-12-01" data-type="character" data-author="mikebo0623-lgtm（ChatGPT 生成）" data-solo="1" style="--ac:hsl(89 62% 66%)"
+           data-ct="ai" data-src="社区 #12"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-12-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-12-01-1299w.webp" data-orig="community/issue-12-01.webp"
+           data-title="五条鲸：你才是挑战者" data-desc="使用了生成式 AI 或 AI 辅助" data-author="mikebo0623-lgtm（ChatGPT 生成）"
+           data-size="1299×1211" data-source="https://chatgpt.com/s/m_6abbd1a0cd188191919245885890a26d"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/12" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-12-01-960w.webp"
+               srcset="thumbs/issue-12-01-480w.webp 480w, thumbs/issue-12-01-960w.webp 960w, thumbs/issue-12-01-1299w.webp 1299w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1299" height="1211" alt="五条鲸：你才是挑战者（作者：mikebo0623-lgtm（ChatGPT 生成））" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #12</i>
+        </a>
+        <figcaption class="cap">
+          <b>五条鲸：你才是挑战者</b><em class="by" data-author-click="mikebo0623-lgtm（ChatGPT 生成）" title="按作者筛选">mikebo0623-lgtm（ChatGPT 生成）</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-23-01" data-type="character" data-author="p站用户@EterUltimate" data-solo="1" style="--ac:hsl(137 62% 66%)"
+           data-ct="ai" data-src="社区 #23"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-23-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-23-01-960w.webp" data-orig="community/issue-23-01.webp"
+           data-title="deepseek v4" data-desc="使用了生成式 AI 或 AI 辅助" data-author="p站用户@EterUltimate"
+           data-size="1086×1448" data-source="pixiv.net/artworks/143962270"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/23" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-23-01-960w.webp"
+               srcset="thumbs/issue-23-01-480w.webp 480w, thumbs/issue-23-01-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1086" height="1448" alt="deepseek v4（作者：p站用户@EterUltimate）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #23</i>
+        </a>
+        <figcaption class="cap">
+          <b>deepseek v4</b><em class="by" data-author-click="p站用户@EterUltimate" title="按作者筛选">p站用户@EterUltimate</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-64-01" data-type="character" data-author="qwt" data-solo="1" style="--ac:hsl(80 62% 66%)"
+           data-ct="ai" data-src="社区 #64"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-64-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-64-01-1920w.webp" data-orig="community/issue-64-01.webp"
+           data-title="神秘蓝色大肥鱼表示非常震惊！" data-desc="使用了生成式 AI 或 AI 辅助" data-author="qwt"
+           data-size="2880×2880" data-source="本人原创"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/64" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-64-01-960w.webp"
+               srcset="thumbs/issue-64-01-480w.webp 480w, thumbs/issue-64-01-960w.webp 960w, thumbs/issue-64-01-1440w.webp 1440w, thumbs/issue-64-01-1920w.webp 1920w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="2880" height="2880" alt="神秘蓝色大肥鱼表示非常震惊！（作者：qwt）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #64</i>
+        </a>
+        <figcaption class="cap">
+          <b>神秘蓝色大肥鱼表示非常震惊！</b><em class="by" data-author-click="qwt" title="按作者筛选">qwt</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-44-01" data-type="character" data-author="sbbx" data-solo="1" style="--ac:hsl(82 62% 66%)"
+           data-ct="ai" data-src="社区 #44"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-44-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-44-01-1440w.webp" data-orig="community/issue-44-01.webp"
+           data-title="今天的鲸鱼娘也在努力摸鱼" data-desc="使用了生成式 AI 或 AI 辅助" data-author="sbbx"
+           data-size="1536×1024" data-source="本人原创"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/44" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-44-01-960w.webp"
+               srcset="thumbs/issue-44-01-480w.webp 480w, thumbs/issue-44-01-960w.webp 960w, thumbs/issue-44-01-1440w.webp 1440w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1536" height="1024" alt="今天的鲸鱼娘也在努力摸鱼（作者：sbbx）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #44</i>
+        </a>
+        <figcaption class="cap">
+          <b>今天的鲸鱼娘也在努力摸鱼</b><em class="by" data-author-click="sbbx" title="按作者筛选">sbbx</em>
         </figcaption>
       </figure>
         <figure class="card" id="w-issue-96-01" data-type="scene" data-author="trigger1" data-solo="1" style="--ac:hsl(77 62% 66%)"
@@ -5929,6 +5520,94 @@
           <b>你跑的倒是比另一人快些</b><em class="by" data-author-click="trigger1" title="按作者筛选">trigger1</em>
         </figcaption>
       </figure>
+        <figure class="card" id="w-issue-47-01" data-type="character" data-author="wsseieiei" data-solo="1" style="--ac:hsl(41 62% 66%)"
+           data-ct="ai" data-src="社区 #47"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-47-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-47-01-960w.webp" data-orig="community/issue-47-01.webp"
+           data-title="模仿上世纪风格的海报" data-desc="使用了生成式 AI 或 AI 辅助" data-author="wsseieiei"
+           data-size="1049×1500" data-source="https://chineseposters.net/posters/d29-184"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/47" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-47-01-960w.webp"
+               srcset="thumbs/issue-47-01-480w.webp 480w, thumbs/issue-47-01-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1049" height="1500" alt="模仿上世纪风格的海报（作者：wsseieiei）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #47</i>
+        </a>
+        <figcaption class="cap">
+          <b>模仿上世纪风格的海报</b><em class="by" data-author-click="wsseieiei" title="按作者筛选">wsseieiei</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-78-01" data-type="character" data-author="yiwanhd-lang" data-solo="1" style="--ac:hsl(113 62% 66%)"
+           data-ct="ai" data-src="社区 #78"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-78-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-78-01-1122w.webp" data-orig="community/issue-78-01.webp"
+           data-title="暮色海湾蓝鲸女仆咖啡馆" data-desc="ai" data-author="yiwanhd-lang"
+           data-size="1122×1402" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/78"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/78" data-license="CC BY-NC-SA 4.0"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-78-01-960w.webp"
+               srcset="thumbs/issue-78-01-480w.webp 480w, thumbs/issue-78-01-960w.webp 960w, thumbs/issue-78-01-1122w.webp 1122w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1122" height="1402" alt="暮色海湾蓝鲸女仆咖啡馆（作者：yiwanhd-lang）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #78</i>
+        </a>
+        <figcaption class="cap">
+          <b>暮色海湾蓝鲸女仆咖啡馆</b><em class="by" data-author-click="yiwanhd-lang" title="按作者筛选">yiwanhd-lang</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-94-02" data-type="character" data-author="yuzuriwalnori" data-solo="1" style="--ac:hsl(309 62% 66%)"
+           data-ct="ai" data-src="社区 #94"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-94-02.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-94-02-1920w.webp" data-orig="community/issue-94-02.webp"
+           data-title="熊猫服大肥鱼许愿机 · 办公摸鱼" data-desc="ai" data-author="yuzuriwalnori"
+           data-size="2400×1792" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/94"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/94" data-license="CC BY-NC-SA 4.0"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-94-02-960w.webp"
+               srcset="thumbs/issue-94-02-480w.webp 480w, thumbs/issue-94-02-960w.webp 960w, thumbs/issue-94-02-1440w.webp 1440w, thumbs/issue-94-02-1920w.webp 1920w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="2400" height="1792" alt="熊猫服大肥鱼许愿机 · 办公摸鱼（作者：yuzuriwalnori）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #94</i>
+        </a>
+        <figcaption class="cap">
+          <b>熊猫服大肥鱼许愿机 · 办公摸鱼</b><em class="by" data-author-click="yuzuriwalnori" title="按作者筛选">yuzuriwalnori</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-94-01" data-type="sheet" data-author="yuzuriwalnori" data-solo="1" style="--ac:hsl(309 62% 66%)"
+           data-ct="ai" data-src="社区 #94"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-94-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-94-01-1920w.webp" data-orig="community/issue-94-01.webp"
+           data-title="熊猫服大肥鱼许愿机 · 设定图" data-desc="ai" data-author="yuzuriwalnori"
+           data-size="2400×1792" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/94"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/94" data-license="CC BY-NC-SA 4.0"
+           data-type-label="设定与参考"
+           data-handmade="false">
+          <img src="thumbs/issue-94-01-960w.webp"
+               srcset="thumbs/issue-94-01-480w.webp 480w, thumbs/issue-94-01-960w.webp 960w, thumbs/issue-94-01-1440w.webp 1440w, thumbs/issue-94-01-1920w.webp 1920w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="2400" height="1792" alt="熊猫服大肥鱼许愿机 · 设定图（作者：yuzuriwalnori）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
+          <i class="src-badge">社区 #94</i>
+        </a>
+        <figcaption class="cap">
+          <b>熊猫服大肥鱼许愿机 · 设定图</b><em class="by" data-author-click="yuzuriwalnori" title="按作者筛选">yuzuriwalnori</em>
+        </figcaption>
+      </figure>
         <figure class="card" id="w-issue-11-01" data-type="scene" data-author="七大罪的枝叶" data-solo="1" style="--ac:hsl(241 62% 66%)"
            data-ct="na" data-src="社区 #11"
            data-series-key="" data-series-title=""
@@ -5949,6 +5628,292 @@
         </a>
         <figcaption class="cap">
           <b>大肥鱼于万亿端口之中</b><em class="by" data-author-click="七大罪的枝叶" title="按作者筛选">七大罪的枝叶</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-17-01" data-type="character" data-author="不爆的MAD" data-solo="1" style="--ac:hsl(240 62% 66%)"
+           data-ct="ai" data-src="社区 #17"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-17-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-17-01-832w.webp" data-orig="community/issue-17-01.webp"
+           data-title="学生装的大肥鱼" data-desc="使用了生成式 AI 或 AI 辅助" data-author="不爆的MAD"
+           data-size="832×1207" data-source="本人使用novel4.5生成"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/17" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-17-01-832w.webp"
+               srcset="thumbs/issue-17-01-480w.webp 480w, thumbs/issue-17-01-832w.webp 832w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="832" height="1207" alt="学生装的大肥鱼（作者：不爆的MAD）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #17</i>
+        </a>
+        <figcaption class="cap">
+          <b>学生装的大肥鱼</b><em class="by" data-author-click="不爆的MAD" title="按作者筛选">不爆的MAD</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-72-01" data-type="character" data-author="二十一世纪旅行者" data-solo="1" style="--ac:hsl(17 62% 66%)"
+           data-ct="ai" data-src="社区 #72"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-72-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-72-01-1254w.webp" data-orig="community/issue-72-01.webp"
+           data-title="Claude 之怒" data-desc="使用了生成式 AI 或 AI 辅助" data-author="二十一世纪旅行者"
+           data-size="1254×1254" data-source="本人原创"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/72" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-72-01-960w.webp"
+               srcset="thumbs/issue-72-01-480w.webp 480w, thumbs/issue-72-01-960w.webp 960w, thumbs/issue-72-01-1254w.webp 1254w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1254" height="1254" alt="Claude 之怒（作者：二十一世纪旅行者）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #72</i>
+        </a>
+        <figcaption class="cap">
+          <b>Claude 之怒</b><em class="by" data-author-click="二十一世纪旅行者" title="按作者筛选">二十一世纪旅行者</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-93-01" data-type="character" data-author="宝贝鱼（B 站：真红love的宝贝鱼 / UID 1328674）" data-solo="1" style="--ac:hsl(213 62% 66%)"
+           data-ct="ai" data-src="社区 #93"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-93-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-93-01-1920w.webp" data-orig="community/issue-93-01.webp"
+           data-title="宝贝鱼 · Q 版鲸鱼娘角色对照表" data-desc="ai" data-author="宝贝鱼（B 站：真红love的宝贝鱼 / UID 1328674）"
+           data-size="2400×1800" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/93"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/93" data-license="CC BY-NC-SA 4.0"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-93-01-960w.webp"
+               srcset="thumbs/issue-93-01-480w.webp 480w, thumbs/issue-93-01-960w.webp 960w, thumbs/issue-93-01-1440w.webp 1440w, thumbs/issue-93-01-1920w.webp 1920w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="2400" height="1800" alt="宝贝鱼 · Q 版鲸鱼娘角色对照表（作者：宝贝鱼（B 站：真红love的宝贝鱼 / UID 1328674））" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #93</i>
+        </a>
+        <figcaption class="cap">
+          <b>宝贝鱼 · Q 版鲸鱼娘角色对照表</b><em class="by" data-author-click="宝贝鱼（B 站：真红love的宝贝鱼 / UID 1328674）" title="按作者筛选">宝贝鱼（B 站：真红love的宝贝鱼 / UID 1328674）</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-29-01" data-type="character" data-author="幽灵_GH0ST" data-solo="1" style="--ac:hsl(180 62% 66%)"
+           data-ct="ai" data-src="社区 #29"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-29-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-29-01-1254w.webp" data-orig="community/issue-29-01.webp"
+           data-title="[社区作品] 吃醋的鲸鱼娘" data-desc="使用了生成式 AI 或 AI 辅助" data-author="幽灵_GH0ST"
+           data-size="1254×1254" data-source="本人创作"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/29" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-29-01-960w.webp"
+               srcset="thumbs/issue-29-01-480w.webp 480w, thumbs/issue-29-01-960w.webp 960w, thumbs/issue-29-01-1254w.webp 1254w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1254" height="1254" alt="[社区作品] 吃醋的鲸鱼娘（作者：幽灵_GH0ST）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #29</i>
+        </a>
+        <figcaption class="cap">
+          <b>[社区作品] 吃醋的鲸鱼娘</b><em class="by" data-author-click="幽灵_GH0ST" title="按作者筛选">幽灵_GH0ST</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-68-01" data-type="character" data-author="开心果" data-solo="1" style="--ac:hsl(172 62% 66%)"
+           data-ct="ai" data-src="社区 #68"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-68-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-68-01-1440w.webp" data-orig="community/issue-68-01.webp"
+           data-title="船上的鲸鱼娘" data-desc="使用了生成式 AI 或 AI 辅助" data-author="开心果"
+           data-size="1448×1086" data-source="本人第一次使用AI制作"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/68" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-68-01-960w.webp"
+               srcset="thumbs/issue-68-01-480w.webp 480w, thumbs/issue-68-01-960w.webp 960w, thumbs/issue-68-01-1440w.webp 1440w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1448" height="1086" alt="船上的鲸鱼娘（作者：开心果）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #68</i>
+        </a>
+        <figcaption class="cap">
+          <b>船上的鲸鱼娘</b><em class="by" data-author-click="开心果" title="按作者筛选">开心果</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-meme-37" data-type="meme" data-author="心脏等分" data-solo="1" style="--ac:hsl(303 62% 66%)"
+           data-ct="na" data-src="社区 #6"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/meme-37.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/meme-37-960w.webp" data-orig="community/meme-37.webp"
+           data-title="大肥鱼扫除（作者：心脏等分；来源：Bilibili，投稿 Issue #6）" data-desc="历史收录，创作类型未说明" data-author="心脏等分"
+           data-size="1080×1080" data-source="https://www.bilibili.com/opus/125325988636236186"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/6" data-license=""
+           data-type-label="表情包与梗图"
+           data-handmade="false">
+          <img src="thumbs/meme-37-960w.webp"
+               srcset="thumbs/meme-37-480w.webp 480w, thumbs/meme-37-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1080" height="1080" alt="大肥鱼扫除（作者：心脏等分；来源：Bilibili，投稿 Issue #6）（作者：心脏等分）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="meme" title="按类型筛选">表情包与梗图</i>
+          <i class="src-badge">社区 #6</i>
+        </a>
+        <figcaption class="cap">
+          <b>大肥鱼扫除（作者：心脏等分；来源：Bilibili，投稿 Issue #6）</b><em class="by" data-author-click="心脏等分" title="按作者筛选">心脏等分</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-41-01" data-type="character" data-author="时运Toki" data-solo="1" style="--ac:hsl(179 62% 66%)"
+           data-ct="na" data-src="社区 #41"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-41-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-41-01-960w.webp" data-orig="community/issue-41-01.webp"
+           data-title="一脸嫌弃的大肥鱼 · 纽扣修正版" data-desc="投稿未说明" data-author="时运Toki"
+           data-size="1086×1448" data-source=""
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/61" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-41-01-960w.webp"
+               srcset="thumbs/issue-41-01-480w.webp 480w, thumbs/issue-41-01-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1086" height="1448" alt="一脸嫌弃的大肥鱼 · 纽扣修正版（作者：时运Toki）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #41</i>
+        </a>
+        <figcaption class="cap">
+          <b>一脸嫌弃的大肥鱼 · 纽扣修正版</b><em class="by" data-author-click="时运Toki" title="按作者筛选">时运Toki</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-62-01" data-type="character" data-author="时运tk" data-solo="1" style="--ac:hsl(190 62% 66%)"
+           data-ct="ai" data-src="社区 #62"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-62-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-62-01-1920w.webp" data-orig="community/issue-62-01.webp"
+           data-title="云海妖鲸" data-desc="使用了生成式 AI 或 AI 辅助" data-author="时运tk"
+           data-size="3840×2560" data-source="本人原创"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/62" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-62-01-960w.webp"
+               srcset="thumbs/issue-62-01-480w.webp 480w, thumbs/issue-62-01-960w.webp 960w, thumbs/issue-62-01-1440w.webp 1440w, thumbs/issue-62-01-1920w.webp 1920w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="3840" height="2560" alt="云海妖鲸（作者：时运tk）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #62</i>
+        </a>
+        <figcaption class="cap">
+          <b>云海妖鲸</b><em class="by" data-author-click="时运tk" title="按作者筛选">时运tk</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-99-05" data-type="sheet" data-author="枫羽" data-solo="1" style="--ac:hsl(180 62% 66%)"
+           data-ct="ai" data-src="社区 #99"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-99-05.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-99-05-1440w.webp" data-orig="community/issue-99-05.webp"
+           data-title="服装二创 · 白衣造型设定图" data-desc="ai" data-author="枫羽"
+           data-size="1536×1024" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/99"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/99" data-license="CC BY-NC-SA 4.0"
+           data-type-label="设定与参考"
+           data-handmade="false">
+          <img src="thumbs/issue-99-05-960w.webp"
+               srcset="thumbs/issue-99-05-480w.webp 480w, thumbs/issue-99-05-960w.webp 960w, thumbs/issue-99-05-1440w.webp 1440w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1536" height="1024" alt="服装二创 · 白衣造型设定图（作者：枫羽）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
+          <i class="src-badge">社区 #99</i>
+        </a>
+        <figcaption class="cap">
+          <b>服装二创 · 白衣造型设定图</b><em class="by" data-author-click="枫羽" title="按作者筛选">枫羽</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-34-01" data-type="character" data-author="百事都不通" data-solo="1" style="--ac:hsl(308 62% 66%)"
+           data-ct="ai" data-src="社区 #34"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-34-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-34-01-1440w.webp" data-orig="community/issue-34-01.webp"
+           data-title="狂拽小鲸鱼" data-desc="使用了生成式 AI 或 AI 辅助" data-author="百事都不通"
+           data-size="1920×1280" data-source="本人原创"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/34" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-34-01-960w.webp"
+               srcset="thumbs/issue-34-01-480w.webp 480w, thumbs/issue-34-01-960w.webp 960w, thumbs/issue-34-01-1440w.webp 1440w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1920" height="1280" alt="狂拽小鲸鱼（作者：百事都不通）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #34</i>
+        </a>
+        <figcaption class="cap">
+          <b>狂拽小鲸鱼</b><em class="by" data-author-click="百事都不通" title="按作者筛选">百事都不通</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-102-01" data-type="sheet" data-author="稀饭&amp;GPT（辅助）" data-solo="1" style="--ac:hsl(133 62% 66%)"
+           data-ct="ai" data-src="社区 #102"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-102-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-102-01-1440w.webp" data-orig="community/issue-102-01.webp"
+           data-title="三视图较详细版 · 角色三视图与配色" data-desc="ai" data-author="稀饭&amp;GPT（辅助）"
+           data-size="1536×1024" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/102"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/102" data-license="CC BY-NC-SA 4.0"
+           data-type-label="设定与参考"
+           data-handmade="false">
+          <img src="thumbs/issue-102-01-960w.webp"
+               srcset="thumbs/issue-102-01-480w.webp 480w, thumbs/issue-102-01-960w.webp 960w, thumbs/issue-102-01-1440w.webp 1440w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1536" height="1024" alt="三视图较详细版 · 角色三视图与配色（作者：稀饭&amp;GPT（辅助））" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
+          <i class="src-badge">社区 #102</i>
+        </a>
+        <figcaption class="cap">
+          <b>三视图较详细版 · 角色三视图与配色</b><em class="by" data-author-click="稀饭&amp;GPT（辅助）" title="按作者筛选">稀饭&amp;GPT（辅助）</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-19-01" data-type="character" data-author="通辽101" data-solo="1" style="--ac:hsl(20 62% 66%)"
+           data-ct="ai" data-src="社区 #19"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-19-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-19-01-1184w.webp" data-orig="community/issue-19-01.webp"
+           data-title="deepseek需要你" data-desc="使用了生成式 AI 或 AI 辅助" data-author="通辽101"
+           data-size="1184×1760" data-source="本人原创"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/19" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-19-01-960w.webp"
+               srcset="thumbs/issue-19-01-480w.webp 480w, thumbs/issue-19-01-960w.webp 960w, thumbs/issue-19-01-1184w.webp 1184w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1184" height="1760" alt="deepseek需要你（作者：通辽101）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #19</i>
+        </a>
+        <figcaption class="cap">
+          <b>deepseek需要你</b><em class="by" data-author-click="通辽101" title="按作者筛选">通辽101</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-89-01" data-type="sheet" data-author="邦多利素世" data-solo="1" style="--ac:hsl(301 62% 66%)"
+           data-ct="ai" data-src="社区 #89"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-89-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-89-01-1920w.webp" data-orig="community/issue-89-01.webp"
+           data-title="小肥鱼常服 · 三视图" data-desc="ai" data-author="邦多利素世"
+           data-size="2560×1429" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/89"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/89" data-license="CC BY-NC-SA 4.0"
+           data-type-label="设定与参考"
+           data-handmade="false">
+          <img src="thumbs/issue-89-01-960w.webp"
+               srcset="thumbs/issue-89-01-480w.webp 480w, thumbs/issue-89-01-960w.webp 960w, thumbs/issue-89-01-1440w.webp 1440w, thumbs/issue-89-01-1920w.webp 1920w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="2560" height="1429" alt="小肥鱼常服 · 三视图（作者：邦多利素世）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
+          <i class="src-badge">社区 #89</i>
+        </a>
+        <figcaption class="cap">
+          <b>小肥鱼常服 · 三视图</b><em class="by" data-author-click="邦多利素世" title="按作者筛选">邦多利素世</em>
         </figcaption>
       </figure>
         <figure class="card" id="w-issue-85-01" data-type="scene" data-author="阿强" data-solo="1" style="--ac:hsl(164 62% 66%)"
@@ -5973,9 +5938,30 @@
           <b>少女版鲸鱼娘 · 透明背景全身</b><em class="by" data-author-click="阿强" title="按作者筛选">阿强</em>
         </figcaption>
       </figure>
-        </div>
+        <figure class="card" id="w-issue-56-01" data-type="character" data-author="陆玖叁（says693）" data-solo="1" style="--ac:hsl(327 62% 66%)"
+           data-ct="ai" data-src="社区 #56"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-56-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-56-01-960w.webp" data-orig="community/issue-56-01.webp"
+           data-title="蓝发鲸鱼娘 · 蝶与鲸尾" data-desc="使用了生成式 AI 或 AI 辅助" data-author="陆玖叁（says693）"
+           data-size="1037×1516" data-source="https://github.com/says693/deepseek-whale-girl/blob/submission-whale-girl-2026-10-07/submissions/whale-girl-2026-10-07.png"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/56" data-license=""
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-56-01-960w.webp"
+               srcset="thumbs/issue-56-01-480w.webp 480w, thumbs/issue-56-01-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1037" height="1516" alt="蓝发鲸鱼娘 · 蝶与鲸尾（作者：陆玖叁（says693））" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #56</i>
+        </a>
+        <figcaption class="cap">
+          <b>蓝发鲸鱼娘 · 蝶与鲸尾</b><em class="by" data-author-click="陆玖叁（says693）" title="按作者筛选">陆玖叁（says693）</em>
+        </figcaption>
+      </figure>
       </div>
-    </section>
+    </div>
     </div>
 <!-- END:community-section -->
   </section>

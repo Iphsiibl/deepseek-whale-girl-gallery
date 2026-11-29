@@ -315,6 +315,7 @@ def render_author_view(cards: dict, stats: list[dict], by_src: dict) -> str:
         )
 
     out: list[str] = []
+    solo_all: list[tuple[str, str]] = []
     for work_type in TYPE_ORDER:
         items = [s for s in stats if s["type"] == work_type]
         if not items:
@@ -377,21 +378,24 @@ def render_author_view(cards: dict, stats: list[dict], by_src: dict) -> str:
                 + "\n        </div>\n      </div>"
             )
             blocks.append("\n".join(parts))
-        if solo:
-            solo_cards = [cards[by_author[a][0]["id"]] for a in solo]
-            blocks.append(
-                f'      <div class="solo-wall" data-type="{esc(work_type)}">\n'
-                f"        <div class=\"solo-h\">其他创作者（各 1 件）· {len(solo)} 位</div>\n"
-                f'        <div class="grid grid-solo">\n'
-                + "\n".join(solo_cards)
-                + "\n        </div>\n      </div>"
-            )
+        for a in solo:
+            solo_all.append((a, cards[by_author[a][0]["id"]]))
         out.append(
             f'    <section class="atype" data-type="{esc(work_type)}">\n'
             f'      <h3 class="atype-h"><i class="dot" data-t="{esc(work_type)}"></i>{esc(label)}'
             f'<span class="n">{len(items)} 件 · {len(by_author)} 位创作者</span></h3>\n'
             + "\n".join(blocks)
             + "\n    </section>"
+        )
+    # 所有类型的单件作者合并成一面墙（跨类型，按作者名字母序）
+    if solo_all:
+        solo_all.sort(key=lambda pair: pair[0])
+        out.append(
+            '    <div class="solo-wall">\n'
+            f'      <div class="solo-h">其他创作者（各 1 件）· {len(solo_all)} 位</div>\n'
+            '      <div class="grid grid-solo">\n'
+            + "\n".join(html for _, html in solo_all)
+            + "\n      </div>\n    </div>"
         )
     return "\n".join(out)
 
