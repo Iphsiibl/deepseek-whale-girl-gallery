@@ -278,10 +278,14 @@ def main() -> int:
                     problems.append(f"社区作品有作者但缺少来源信息: {wid}")
 
             # ---- 设计契约 A1/A2/A4：类型与作者分栏必须与出处文件一致 ----
-            # 页面上的卡片按 data-type / data-author 聚合，与 _meta.json 逐一对账。
+            # 页面上的社区卡片按 data-type / data-author 聚合，与 _meta.json 逐一对账。
+            # （page-ux-redesign 起静态分区卡片也带 data-type，对账只统计社区标记内的卡片。）
+            b_mark = html.find("<!-- BEGIN:community-section -->")
+            e_mark = html.find("<!-- END:community-section -->")
+            tally_html = html[b_mark:e_mark] if b_mark != -1 and e_mark != -1 else html
             card_pairs: dict[tuple[str, str], int] = {}
             for block in re.finditer(
-                r'<figure\b[^>]*class="card"[^>]*>(.*?)</figure>', html, flags=re.DOTALL
+                r'<figure\b[^>]*class="card"[^>]*>(.*?)</figure>', tally_html, flags=re.DOTALL
             ):
                 head = block.group(0)[: block.group(0).find(">") + 1]
                 attrs_map = attrs(head)

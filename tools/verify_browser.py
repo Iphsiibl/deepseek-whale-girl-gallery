@@ -299,18 +299,29 @@ def run(no_js: bool, port: int) -> int:
         # ---------------------------------------------------- sizes 与档位选择
         # sizes 写错不会报错、不会加载失败、CI 也不会红，
         # 只会静悄悄地让浏览器选错档位 —— 所以必须有一条断言守着它。
-        for vw, dsf in [(1440, 1), (1440, 2), (1101, 2), (900, 2), (693, 2), (600, 2), (390, 2)]:
+        for vw, dsf in [(1440, 1), (1440, 2), (1101, 2), (900, 2), (693, 2), (600, 2), (390, 2), (390, 3)]:
             ctx2 = browser.new_context(
                 viewport={"width": vw, "height": 900}, device_scale_factor=dsf
             )
             p2 = ctx2.new_page()
             p2.goto(f"http://127.0.0.1:{port}/index.html", wait_until="networkidle")
             p2.wait_for_timeout(800)
-            p2.evaluate("() => document.querySelector('#p-gallery').scrollIntoView()")
-            p2.wait_for_timeout(1200)
+            p2.evaluate(
+                """() => {
+                    /* content-visibility:auto 的占位高度会让 scrollIntoView 追不上目标，
+                       校验前先把作者栏整体渲染出来 */
+                    document.querySelectorAll('.author-row, .solo-wall')
+                        .forEach(x => { x.style.contentVisibility = 'visible'; });
+                    const g = [...document.querySelectorAll('#p-gallery .grid-author')]
+                        .find(x => x.querySelectorAll('img').length);
+                    if (g) g.scrollIntoView({block: 'center'});
+                }"""
+            )
+            p2.wait_for_timeout(1500)
             tiers = p2.evaluate(
                 """() => {
-                    const g = document.querySelector('#p-gallery .grid');
+                    const g = [...document.querySelectorAll('#p-gallery .grid-author')].find(x => x.querySelectorAll('img').length)
+                        || document.querySelector('#p-gallery .grid-author');
                     const st = getComputedStyle(g);
                     const cw = parseFloat(st.gridTemplateColumns.split(' ')[0]);
                     const imgs = [...g.querySelectorAll('img')].map(i => {
@@ -348,54 +359,49 @@ def run(no_js: bool, port: int) -> int:
                     f"视口 {vw}px @{dsf}x：{len(source_limited)} 张图的原图宽度就小于 {needed:.0f} 设备像素"
                     f"（素材本身限制，非选档问题）"
                 )
-        notes.append("sizes 声明与实际列宽在 7 组视口/DPR 组合下均匹配")
+        notes.append("sizes 声明与实际列宽在 8 组视口/DPR 组合下均匹配")
 
-        # ---------------------------------------------------- 设计契约 A5/A7：视图切换 + 类型筛选
+        # ---------------------------------------------------- 设计契约 A5/A7：浏览方式 + 类型筛选
         view_check = page.evaluate(
             """() => {
-                const urlBefore = location.href;
-                const flatBtn = document.querySelector('.seg-b[data-view="flat"]');
-                const authorBtn = document.querySelector('.seg-b[data-view="author"]');
-                if (!flatBtn || !authorBtn) return {skip: true};
-                const total = document.querySelectorAll('#p-gallery .card').length;
-                flatBtn.click();
+                const seg = m => document.querySelector('.fseg [data-mode="' + m + '"]');
+                if (!seg('flat')) return {skip: true};
+                const total = document.querySelectorAll('.card').length;
+                seg('flat').click();
                 const flat = {
-                    hidden: document.getElementById('view-flat').hidden,
-                    authorHidden: document.getElementById('view-author').hidden,
-                    cards: document.querySelectorAll('.grid-flat .card').length,
+                    hidden: document.getElementById('flat-view').hidden,
+                    cards: document.querySelectorAll('#flat-view .card').length,
+                    shelfSeries: document.querySelectorAll('#flat-view .series-shelf details.series').length,
                 };
-                const types = {};
-                const chips = [...document.querySelectorAll('.chip[data-type]')].filter(c => c.dataset.type);
                 const perType = {};
-                for (const chip of chips) {
-                    chip.click();
-                    const shown = [...document.querySelectorAll('#p-gallery .card')]
+                for (const t of ['character', 'meme', 'sheet', 'scene']) {
+                    document.querySelector('.fchip[data-kind="type"][data-value="' + t + '"]').click();
+                    const shown = [...document.querySelectorAll('#flat-view .card')]
                         .filter(c => c.style.display !== 'none');
                     const kinds = [...new Set(shown.map(c => c.dataset.type))];
-                    perType[chip.dataset.type] = {n: shown.length, kinds};
+                    perType[t] = {n: shown.length, kinds};
                 }
-                document.querySelector('.chip[data-type=""]').click();
-                authorBtn.click();
-                const author = {
-                    hidden: document.getElementById('view-author').hidden,
-                    flatHidden: document.getElementById('view-flat').hidden,
-                    cards: document.querySelectorAll('#p-gallery .card').length,
+                document.querySelector('.fchip[data-kind="type"][data-value=""]').click();
+                seg('type').click();
+                const typeView = {
+                    hidden: document.getElementById('type-view').hidden,
+                    heads: document.querySelectorAll('#type-view .atype').length,
+                    authorRows: document.querySelectorAll('#type-view .author-row').length,
                 };
-                return {skip: false, urlBefore, urlAfter: location.href, total,
-                        flat, author, perType};
+                seg('source').click();
+                const back = {galleryShown: document.getElementById('p-gallery').style.display !== 'none'};
+                return {skip: false, total, flat, perType, typeView, back};
             }"""
         )
         if not view_check.get("skip"):
-            if view_check["urlAfter"] != view_check["urlBefore"]:
-                problems.append("切换视图导致了页面跳转")
+            if view_check["flat"]["hidden"]:
+                problems.append("切到平铺视图后平铺容器仍隐藏")
             if view_check["flat"]["cards"] != view_check["total"]:
                 problems.append(
                     f"平铺视图卡片数 {view_check['flat']['cards']} != {view_check['total']}"
                 )
-            if view_check["flat"]["hidden"] or not view_check["flat"]["authorHidden"]:
-                problems.append("切到平铺视图后可见性不对")
-            if view_check["author"]["hidden"] or not view_check["author"]["flatHidden"]:
-                problems.append("切回作者视图后可见性不对")
+            if view_check["flat"]["shelfSeries"] < 10:
+                problems.append("平铺视图的系列架系列数异常（<10）")
             for work_type, info in view_check["perType"].items():
                 if info["kinds"] != [work_type]:
                     problems.append(
@@ -403,47 +409,121 @@ def run(no_js: bool, port: int) -> int:
                     )
                 if info["n"] == 0:
                     problems.append(f"类型筛选 {work_type} 筛出 0 张")
+            if view_check["typeView"]["hidden"] or view_check["typeView"]["heads"] != 4:
+                problems.append("类型视图容器或类型组数量不对")
+            if not view_check["back"]["galleryShown"]:
+                problems.append("切回来源视图后社区分区仍隐藏")
             notes.append(
-                f"视图切换正常（平铺/作者），类型筛选 "
+                "浏览方式（来源/类型/平铺）与类型筛选 "
                 + "、".join(f"{k}={v['n']}" for k, v in view_check["perType"].items())
+                + f"；类型视图作者栏 {view_check['typeView']['authorRows']} 个"
             )
 
-        # ---------------------------------------------------- 新增能力：作者筛选 + 1:1
+        # ---------------------------------------------------- 作者筛选（chips + 点作者名）
         filter_check = page.evaluate(
             """() => {
-                const sel = document.getElementById('f-author');
-                // 作者分栏视图下社区区有 20+ 个 grid，必须统计**全部**社区卡片
-                const all = [...document.querySelectorAll('#p-gallery .card')];
-                if (!sel || !all.length) return {skip: true};
-                const total = all.length;
-                const opts = [...sel.options].map(o => o.value).filter(Boolean);
-                if (!opts.length) return {skip: true, reason: '没有作者选项'};
-                sel.value = opts[0];
-                sel.dispatchEvent(new Event('change'));
-                const shown = all.filter(c => c.style.display !== 'none');
+                const chips = [...document.querySelectorAll('.fchip[data-kind="author"]')]
+                    .filter(c => c.getAttribute('data-value'));
+                if (!chips.length) return {skip: true};
+                const total = document.querySelectorAll('.card').length;
+                const chip = chips[0];                       /* 件数最多的作者 */
+                const want = chip.getAttribute('data-value');
+                chip.click();
+                const shown = [...document.querySelectorAll('.card')]
+                    .filter(c => c.style.display !== 'none' && c.offsetParent);
                 const ok = shown.length > 0 && shown.length < total &&
-                    shown.every(c => c.querySelector('.shot').getAttribute('data-author') === opts[0]);
-                sel.value = '';
-                sel.dispatchEvent(new Event('change'));
-                const back = all.filter(c => c.style.display !== 'none').length;
-                return {skip: false, total, shown: shown.length, back, ok, authors: opts.length};
+                    shown.every(c => c.getAttribute('data-author') === want);
+                const byName = document.querySelector('.cap .by[data-author-click]');
+                const name = byName ? byName.getAttribute('data-author-click') : '';
+                if (byName) byName.click();
+                const shown2 = [...document.querySelectorAll('.card')]
+                    .filter(c => c.style.display !== 'none' && c.offsetParent);
+                const ok2 = shown2.length > 0 &&
+                    shown2.every(c => c.getAttribute('data-author') === name);
+                document.querySelector('.fchip[data-kind="author"][data-value=""]').click();
+                const back = [...document.querySelectorAll('.card')]
+                    .filter(c => c.style.display !== 'none').length;
+                return {skip: false, total, want, shown: shown.length, ok, name,
+                        shown2: shown2.length, ok2, back};
             }"""
         )
         if not filter_check.get("skip"):
             if not filter_check.get("ok"):
                 problems.append(
-                    f"作者筛选异常：{filter_check['shown']}/{filter_check['total']} 显示，"
+                    f"作者筛选（chips）异常：{filter_check['shown']}/{filter_check['total']} 显示，"
                     f"作者匹配={filter_check.get('ok')}"
+                )
+            if not filter_check.get("ok2"):
+                problems.append(
+                    f"点卡片作者名筛选异常：{filter_check['name']} → "
+                    f"{filter_check['shown2']} 张，作者匹配={filter_check.get('ok2')}"
                 )
             if filter_check.get("back") != filter_check.get("total"):
                 problems.append(
-                    f"清空筛选后没有恢复全部：{filter_check.get('back')}/{filter_check.get('total')}"
+                    f"清空筛选后没有恢复全部：{filter_check['back']}/{filter_check['total']}"
                 )
             else:
                 notes.append(
-                    f"作者筛选正常：{filter_check['authors']} 位作者，"
-                    f"筛出 {filter_check['shown']}/{filter_check['total']} 张"
+                    f"作者筛选正常（chips + 点作者名）：『{filter_check['want']}』"
+                    f"筛出 {filter_check['shown']} 张，『{filter_check['name']}』筛出 {filter_check['shown2']} 张"
                 )
+
+        # ---------------------------------------------------- v2：系列 / 灯箱徽标 / 空状态
+        v2_check = page.evaluate(
+            """async () => {
+                const series = [...document.querySelectorAll('details.series')];
+                const out = {
+                    series: series.length,
+                    allOpen: series.every(d => d.open),
+                    minCards: series.length ? Math.min(...series.map(d => d.querySelectorAll('.card').length)) : 0,
+                    total: document.querySelectorAll('.card').length,
+                };
+                if (series.length) {
+                    series[0].querySelector('.card .shot').click();
+                    await new Promise(r => setTimeout(r, 400));   /* 灯箱同步由 MutationObserver 驱动，等一拍 */
+                    const badges = document.getElementById('lb-badges');
+                    out.badges = badges.hidden ? 0 : badges.children.length;
+                    out.seriesLine = document.getElementById('lb-series').textContent;
+                    out.dl = document.getElementById('lb-dl').getAttribute('href');
+                    out.film = document.getElementById('lb-film').hidden ? 0
+                        : document.querySelectorAll('#lb-film button').length;
+                    document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+                    await new Promise(r => setTimeout(r, 150));
+                }
+                const inp = document.querySelector('.search input');
+                inp.value = 'zzz不存在的关键词';
+                inp.dispatchEvent(new Event('input', {bubbles: true}));
+                out.emptyShown = !document.getElementById('empty-state').hidden;
+                document.getElementById('empty-clear').click();
+                out.recovered = [...document.querySelectorAll('.card')]
+                    .filter(c => c.style.display !== 'none').length;
+                return out;
+            }"""
+        )
+        if v2_check["series"] < 15:
+            problems.append(f"系列卡只有 {v2_check['series']} 个（预期 ≥15）")
+        if not v2_check["allOpen"]:
+            problems.append("系列卡默认没有全部展开")
+        if v2_check["minCards"] < 3:
+            problems.append(f"有系列卡的件数少于 3（最小 {v2_check['minCards']}）")
+        if v2_check["badges"] != 3:
+            problems.append(f"灯箱徽标 {v2_check['badges']} 项（预期 3：类型/创作方式/来源）")
+        if not v2_check["seriesLine"].startswith("系列 ·") or "/ " not in v2_check["seriesLine"]:
+            problems.append(f"灯箱系列位置缺失：{v2_check['seriesLine']!r}")
+        if v2_check["dl"] in ("#", ""):
+            problems.append("灯箱「下载原图」没有指向图片")
+        if v2_check["film"] < 2:
+            problems.append(f"系列胶片条只有 {v2_check['film']} 个按钮")
+        if not v2_check["emptyShown"]:
+            problems.append("搜索无结果时没有出现空状态")
+        if v2_check["recovered"] != v2_check["total"]:
+            problems.append(
+                f"清除筛选后没有恢复全部：{v2_check['recovered']}/{v2_check['total']}"
+            )
+        notes.append(
+            f"系列 {v2_check['series']} 个（默认展开）；灯箱徽标/系列位置/下载/胶片条正常；"
+            f"空状态与清除筛选正常（{v2_check['recovered']}/{v2_check['total']}）"
+        )
 
         # ---------------------------------------------------- 深浅主题
         theme_before = page.evaluate(
@@ -570,15 +650,25 @@ def run(no_js: bool, port: int) -> int:
             p3.goto(f"http://127.0.0.1:{port}/index.html", wait_until="load")
             p3.wait_for_timeout(1200)
             visible = p3.locator(".grid img").count()
-            controls_hidden = p3.locator(".controls").is_hidden()
+            series_open = p3.locator("details.series[open]").count()
+            series_all = p3.locator("details.series").count()
+            pbar_hidden = p3.locator(".pbar").is_hidden()
             p3.screenshot(path=str(SHOTS / "no-js.png"), full_page=False)
             ctx3.close()
-            if visible == 0:
-                problems.append("禁用 JS 后图片区为空，降级失败")
+            if visible < 224:
+                problems.append(f"禁用 JS 后只有 {visible} 张图可见（预期 224，降级失败）")
             else:
                 notes.append(f"禁用 JS 时仍渲染 {visible} 张图片（截图 no-js.png）")
-            if not controls_hidden:
-                problems.append("禁用 JS 时筛选/视图控件仍显示（控件无功能时不该显示）")
+            if series_all == 0:
+                problems.append("禁用 JS 后没有任何系列卡（details 未静态生成）")
+            elif series_open != series_all:
+                problems.append(
+                    f"禁用 JS 后默认展开的系列 {series_open}/{series_all}（应全部展开）"
+                )
+            else:
+                notes.append(f"禁用 JS 时系列卡 {series_all} 个全部默认展开，可原生开合")
+            if not pbar_hidden:
+                problems.append("禁用 JS 时筛选条仍显示（控件无功能时不该显示）")
 
         if console_errors:
             problems.append(f"控制台报错 {len(console_errors)} 条: {console_errors[:5]}")

@@ -155,6 +155,11 @@ python tools/gallery.py sync
 | 首屏请求数 | 23 | 15（**−35%**） |
 | 主线程长任务 | 152 ms | 114 ms |
 
+> 2026-11-29 页面体验重构（[设计契约](docs/design/page-ux-redesign.md)）后同法复测
+> （1440×900 @1x，load + 2.5s，仅统计 webp transferSize）：首屏 22 张 / **680 KB**。
+> 比上一版多出的 ≈200 KB 是「最新投稿」横条（4 张缩略图）与首屏 eager 图——
+> 买的是「第一眼看到社区最新动态」，取舍记录见契约 §3。
+
 ## 深浅主题
 
 右上角一键切换，主题记在 `localStorage`（键名 `dsg-theme`），

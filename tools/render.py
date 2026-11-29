@@ -46,11 +46,19 @@ MANIFEST = DOCS_DIR / "thumbs" / "_manifest.json"
 #: 兜底 src 选用的目标宽度（与 sync_srcset.py 保持一致）
 FALLBACK_WIDTH = 960
 
-#: 所有图块共用的 sizes 表达式
+#: 所有图块共用的 sizes 表达式（≤560px 两列：列宽 = (100vw − 36 − 10) / 2）
 SIZES = (
-    "(max-width:560px) calc(100vw - 36px), (max-width:693px) calc(50vw - 25px), "
+    "(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), "
     "(max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
 )
+
+#: 类型 key → 显示名（与 build_cards.TYPE_META 保持一致）
+TYPE_LABELS = {
+    "character": "立绘与插画",
+    "meme": "表情包与梗图",
+    "sheet": "设定与参考",
+    "scene": "壁纸与场景",
+}
 
 SECTION_TEMPLATE = """  <section class="part" id="{anchor}">
     <h2>{heading}<span class="count">{count}</span></h2>
@@ -59,7 +67,7 @@ SECTION_TEMPLATE = """  <section class="part" id="{anchor}">
 {items}    </div>
   </section>"""
 
-CARD_TEMPLATE = """      <figure class="card">
+CARD_TEMPLATE = """      <figure class="card" data-type="{data_type}" data-author="{data_author}" data-ct="{data_ct}" data-src="{data_src}">
         <a class="shot" href="{orig}" target="_blank" rel="noreferrer"
            data-full="{data_full}"
            data-orig="{orig}"
@@ -70,11 +78,12 @@ CARD_TEMPLATE = """      <figure class="card">
           <img src="{src}"
                srcset="{srcset}"
                sizes="{sizes}"
-               width="{width}" height="{height}" alt="{alt}" loading="lazy" decoding="async" />
+               width="{width}" height="{height}" alt="{alt}"{loading_attr} decoding="async" />
+          <i class="type-pill" data-t="{data_type}" title="按类型筛选">{data_type_label}</i>
+          <i class="src-badge">{data_src}</i>
         </a>
         <figcaption class="cap">
-          <b>{title}</b><span>{desc}</span><em>{author}</em>
-          <div class="links">{links}</div>
+          <b>{title}</b><em class="by" data-author-click="{data_author}" title="按作者筛选">{author}</em>
         </figcaption>
       </figure>"""
 
@@ -110,7 +119,8 @@ def render_links(links: list[dict], orig: str) -> str:
     return "".join(out)
 
 
-def render_card(item: dict, manifest: dict[str, dict]) -> str:
+def render_card(item: dict, manifest: dict[str, dict], *, eager: bool = False,
+                default_type: str = "character", src_label: str = "", ct_default: str = "na") -> str:
     orig = item["orig"]
     entry = manifest.get(orig)
     if entry is None:
@@ -131,6 +141,10 @@ def render_card(item: dict, manifest: dict[str, dict]) -> str:
     title = item.get("title", "")
     desc = item.get("desc", "")
     author = item.get("author", "")
+    work_type = item.get("type") or default_type
+    src_text = item.get("src") or src_label
+    ct = item.get("ct") or ct_default
+    loading_attr = "" if eager else ' loading="lazy"'
 
     return CARD_TEMPLATE.format(
         orig=esc(orig),
@@ -141,19 +155,30 @@ def render_card(item: dict, manifest: dict[str, dict]) -> str:
         width=width,
         height=height,
         title=esc(title),
-        desc=esc(desc),
         author=esc(author),
         data_title=esc(item.get("dataTitle", title)),
         data_desc=esc(item.get("dataDesc", desc)),
-        data_author=esc(item.get("dataAuthor", author)),
+        data_author=esc(author),
+        data_type=esc(work_type),
+        data_type_label=esc(TYPE_LABELS.get(work_type, work_type)),
+        data_ct=esc(ct),
+        data_src=esc(src_text),
         alt=esc(item.get("alt") or title),
-        links=render_links(item.get("links", []), orig),
+        loading_attr=loading_attr,
     )
 
 
-def render_section(section: dict, manifest: dict[str, dict]) -> str:
+def render_section(section: dict, manifest: dict[str, dict], *, eager_first: int = 0,
+                   default_type: str = "character", src_label: str = "", ct_default: str = "na") -> str:
     items = section.get("items", [])
-    cards = "\n".join(render_card(item, manifest) for item in items)
+    cards = "\n".join(
+        render_card(
+            item, manifest,
+            eager=i < eager_first,
+            default_type=default_type, src_label=src_label, ct_default=ct_default,
+        )
+        for i, item in enumerate(items)
+    )
     count = section.get("count") or f"{len(items)} 张"
     heading = section.get("heading", "").replace("{n}", str(len(items)))
     return SECTION_TEMPLATE.format(
@@ -165,10 +190,19 @@ def render_section(section: dict, manifest: dict[str, dict]) -> str:
     )
 
 
+#: 各静态分区的类型 / 来源 / 创作方式默认值（单项可在 _gallery.json 里覆盖）
+SECTION_DEFAULTS = {
+    "sheets": ("sheet", "资产库", "ai"),
+    "moegirl": ("character", "萌娘百科", "na"),
+    "refs": ("sheet", "换装参考", "ai"),
+    "wallpaper": ("scene", "官方壁纸", "na"),
+}
+
+
 def apply_sections(document: str, data: dict, manifest: dict[str, dict]) -> tuple[str, list[str]]:
     """按分区 id 替换整段 <section class="part">。"""
     changes: list[str] = []
-    for key, section in data["sections"].items():
+    for idx, (key, section) in enumerate(data["sections"].items()):
         anchor = section["anchor"]
         pattern = re.compile(
             r'  <section class="part" id="' + re.escape(anchor) + r'">.*?\n  </section>',
@@ -176,7 +210,17 @@ def apply_sections(document: str, data: dict, manifest: dict[str, dict]) -> tupl
         )
         if not pattern.search(document):
             raise KeyError(f"页面里找不到分区 {anchor}")
-        new_html = pattern.sub(lambda _: render_section(section, manifest), document, count=1)
+        default_type, src_label, ct_default = SECTION_DEFAULTS.get(key, ("character", "", "na"))
+        eager_first = 2 if idx == 0 else 0   # 首屏前两张非懒加载
+        new_html = pattern.sub(
+            lambda _: render_section(
+                section, manifest,
+                eager_first=eager_first,
+                default_type=default_type, src_label=src_label, ct_default=ct_default,
+            ),
+            document,
+            count=1,
+        )
         if new_html != document:
             changes.append(f"{key}: 已重渲染 {len(section.get('items', []))} 张")
             document = new_html
@@ -241,11 +285,11 @@ def update_stats(document: str, data: dict, manifest: dict[str, dict], community
             return f"| **合计** | **{new}** |"
 
         readme = re.sub(r"\| \*\*合计\*\* \| \*\*(\d+)\*\* \|", sub_total, readme, count=1)
-        readme = re.sub(
-            r"原图 ([\d.]+) MB",
-            f"原图 {orig_bytes / 1024 / 1024:.1f} MB",
-            readme,
-        )
+        mb_match = re.search(r"原图 ([\d.]+) MB", readme)
+        new_mb = f"{orig_bytes / 1024 / 1024:.1f} MB"
+        readme = re.sub(r"原图 [\d.]+ MB", f"原图 {new_mb}", readme)
+        if mb_match and f"{mb_match.group(1)} MB" != new_mb:
+            changes.append(f"README 原图体积 {mb_match.group(1)} MB → {new_mb}")   # 之前这处不入账，--check 验不到
         if readme != readme_path.read_text(encoding="utf-8"):
             readme_path.write_text(readme, encoding="utf-8")
 

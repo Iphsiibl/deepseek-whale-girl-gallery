@@ -24,7 +24,10 @@
        "href": "https://treapgogo.github.io/deepseek-whale-girl/",
        "label": "资产库 ↗"
       }
-     ]
+     ],
+     "type": "sheet",
+     "src": "资产库",
+     "ct": "ai"
     },
     {
      "id": "02-mature-character-sheet",
@@ -44,7 +47,10 @@
        "href": "https://treapgogo.github.io/deepseek-whale-girl/",
        "label": "资产库 ↗"
       }
-     ]
+     ],
+     "type": "sheet",
+     "src": "资产库",
+     "ct": "ai"
     }
    ]
   },
@@ -67,7 +73,10 @@
        "href": "moegirl/02-nvpu-whale-girl.png",
        "label": "原图 PNG · 2.9 MB"
       }
-     ]
+     ],
+     "type": "character",
+     "src": "萌娘百科",
+     "ct": "na"
     },
     {
      "id": "01-16yeluomao-ds",
@@ -84,7 +93,10 @@
        "label": "原图 JPG · 4.6 MB"
       }
      ],
-     "dataDesc": "条目 infobox 头图"
+     "dataDesc": "条目 infobox 头图",
+     "type": "character",
+     "src": "萌娘百科",
+     "ct": "na"
     },
     {
      "id": "04-deepseek4f",
@@ -100,7 +112,10 @@
        "href": "moegirl/04-deepseek4f.jpg",
        "label": "原图 JPG · 864 KB"
       }
-     ]
+     ],
+     "type": "character",
+     "src": "萌娘百科",
+     "ct": "na"
     },
     {
      "id": "03-harness-girl",
@@ -116,7 +131,10 @@
        "href": "moegirl/03-harness-girl.jpg",
        "label": "原图 JPG · 96 KB"
       }
-     ]
+     ],
+     "type": "character",
+     "src": "萌娘百科",
+     "ct": "na"
     },
     {
      "id": "05-gpt-drew-emoji",
@@ -132,7 +150,10 @@
        "href": "moegirl/05-gpt-drew-emoji.webp",
        "label": "原图 WEBP · 125 KB"
       }
-     ]
+     ],
+     "type": "meme",
+     "src": "萌娘百科",
+     "ct": "na"
     },
     {
      "id": "06-ds-and-claude",
@@ -148,7 +169,10 @@
        "href": "moegirl/06-ds-and-claude.webp",
        "label": "原图 WEBP · 213 KB"
       }
-     ]
+     ],
+     "type": "meme",
+     "src": "萌娘百科",
+     "ct": "na"
     }
    ]
   },
@@ -172,7 +196,10 @@
        "label": "原图"
       }
      ],
-     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集"
+     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集",
+     "type": "sheet",
+     "src": "换装参考",
+     "ct": "ai"
     },
     {
      "id": "02-simple-short-maid",
@@ -189,7 +216,10 @@
        "label": "原图"
       }
      ],
-     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集"
+     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集",
+     "type": "sheet",
+     "src": "换装参考",
+     "ct": "ai"
     },
     {
      "id": "03-long-skirt-maid",
@@ -206,7 +236,10 @@
        "label": "原图"
       }
      ],
-     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集"
+     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集",
+     "type": "sheet",
+     "src": "换装参考",
+     "ct": "ai"
     },
     {
      "id": "04-detailed-short-maid",
@@ -223,7 +256,10 @@
        "label": "原图"
       }
      ],
-     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集"
+     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集",
+     "type": "sheet",
+     "src": "换装参考",
+     "ct": "ai"
     },
     {
      "id": "05-chibi-blue-maid",
@@ -240,7 +276,10 @@
        "label": "原图"
       }
      ],
-     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集"
+     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集",
+     "type": "sheet",
+     "src": "换装参考",
+     "ct": "ai"
     },
     {
      "id": "06-black-green-maid",
@@ -257,7 +296,10 @@
        "label": "原图"
       }
      ],
-     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集"
+     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集",
+     "type": "sheet",
+     "src": "换装参考",
+     "ct": "ai"
     },
     {
      "id": "07-black-red-maid",
@@ -274,13 +316,16 @@
        "label": "原图"
       }
      ],
-     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集"
+     "dataAuthor": "AI 萌图 · 大肥鱼娘三视图设定集",
+     "type": "sheet",
+     "src": "换装参考",
+     "ct": "ai"
     }
    ]
   },
   "wallpaper": {
    "anchor": "p-wallpaper",
-   "heading": "五、壁纸",
+   "heading": "四、壁纸",
    "note": "DeepSeek Harness 社区皮肤的动态壁纸静帧。",
    "items": [
     {
@@ -298,7 +343,10 @@
        "label": "原图"
       }
      ],
-     "dataAuthor": "dsh-whale-girl-wallpaper（MIT）"
+     "dataAuthor": "dsh-whale-girl-wallpaper（MIT）",
+     "type": "scene",
+     "src": "官方壁纸",
+     "ct": "na"
     },
     {
      "id": "preview-2",
@@ -315,7 +363,10 @@
        "label": "原图"
       }
      ],
-     "dataAuthor": "dsh-whale-girl-wallpaper（MIT）"
+     "dataAuthor": "dsh-whale-girl-wallpaper（MIT）",
+     "type": "scene",
+     "src": "官方壁纸",
+     "ct": "na"
     },
     {
      "id": "preview-3",
@@ -332,7 +383,10 @@
        "label": "原图"
       }
      ],
-     "dataAuthor": "dsh-whale-girl-wallpaper（MIT）"
+     "dataAuthor": "dsh-whale-girl-wallpaper（MIT）",
+     "type": "scene",
+     "src": "官方壁纸",
+     "ct": "na"
     }
    ]
   }

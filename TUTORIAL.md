@@ -216,7 +216,7 @@ CI 里跑 `--check` 就能挡住任何漂移。
 ```html
 <img src="thumbs/xxx-960w.webp"
      srcset="thumbs/xxx-480w.webp 480w, thumbs/xxx-960w.webp 960w, thumbs/xxx-1440w.webp 1440w"
-     sizes="(max-width:560px) calc(100vw - 36px), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+     sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
      width="1448" height="1086" alt="…" loading="lazy" decoding="async" />
 ```
 
@@ -229,8 +229,8 @@ CI 里跑 `--check` 就能挡住任何漂移。
 - `loading="lazy"` —— 长列表必需
 
 **`sizes` 必须覆盖所有断点，而且要和真实列宽对得上。**
-本例的网格在 561px 以下是 1 列、561–693px 是 2 列、694–1101px 是 3 列、
-1101px 以上是 4 列（容器 1320px、gap 14/18px），所以 `sizes` 要分段写。
+本例的网格在 560px 以下是 2 列（列宽 = (100vw − 36 − 10) / 2）、561–693px 是 2 列、
+694–1101px 是 3 列、1101px 以上是 4 列（容器 1320px、gap 14/18px），所以 `sizes` 要分段写。
 
 如果偷懒只写一个 `30vw` 会怎样？在 561–693px 这段是 2 列布局，
 真实列宽 255–321px，而 `30vw` 只有 168–208px —— **低估了 1.5 倍**。
