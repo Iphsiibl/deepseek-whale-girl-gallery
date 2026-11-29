@@ -365,16 +365,12 @@
   /* 吸顶区：高度固定、筛选行不换行。
      脚本往里填筛选条时容器高度不能变——否则整页会被顶下去（CLS）。
      行内放不下就横向滚动，不允许换行把高度撑大。 */
-  .jump{position:sticky;top:0;z-index:20;margin:12px 0 2px;padding:8px 0 10px;height:97px;box-sizing:border-box;
+  .jump{position:sticky;top:0;z-index:20;margin:12px 0 2px;padding:8px 0 10px;height:64px;box-sizing:border-box;
     display:flex;flex-direction:column;gap:6px;overflow:visible;
     background:var(--nav-solid);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .jump-static{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;height:40px;flex:none}
   .jump-static::-webkit-scrollbar{display:none}
   .jump-static a{white-space:nowrap;flex:none}
-  @media (max-width:1100px){
-    .jump{height:64px}
-    .jump-static{height:32px}
-  }
   .tbtn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;
     border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;white-space:nowrap;flex:none}
   .tbtn:hover{border-color:var(--accent-line);background:var(--hover)}
@@ -383,9 +379,6 @@
   .pbar{position:relative;display:flex;flex-direction:column;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
   .prow{display:flex;flex-wrap:nowrap;gap:4px 8px;align-items:center;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
   .prow::-webkit-scrollbar{display:none}
-  .prow.authors{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
-  .prow.authors::-webkit-scrollbar{display:none}
-  .prow.authors .grp{flex-wrap:nowrap}
   .grp{display:inline-flex;flex-wrap:nowrap;gap:3px;align-items:center;min-width:0;flex:none}
   .grp > .lbl{font-size:11px;color:var(--muted);margin-right:3px}
   .sep{width:1px;height:18px;background:var(--line);margin:0 2px}
@@ -404,10 +397,6 @@
   .search input{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:4px 10px 4px 28px;font:inherit;font-size:12px;width:150px;flex:none}
   .search input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .search::before{content:"🔍";position:absolute;left:9px;font-size:11px;opacity:.65;pointer-events:none}
-  .amore-panel{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);padding:12px 14px;border:1px solid var(--line);border-radius:12px;
-    background:var(--deep2);box-shadow:var(--shadow);z-index:30;max-height:42vh;overflow:auto}
-  .amore-panel.on{display:flex;flex-wrap:wrap;gap:4px}
-  .amore-panel .fchip{max-width:300px}
 
   /* 系列架：同一投稿折叠为一张系列卡 */
   .series-shelf{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 18px}
@@ -485,8 +474,6 @@
     .grid-solo{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
     .pbar .hide-narrow{display:none !important}
     .pbar.expanded .hide-narrow{display:flex !important}
-    .prow.authors{display:none}
-    .pbar.expanded .prow.authors{display:flex}
     #ftoggle{display:inline-flex;flex:none}
     .jump-row .sp{display:none}
     .search{flex:1 1 100%}
@@ -6170,7 +6157,7 @@
   var mainEl = doc.getElementById("main");
   var fstate = { mode: "source", type: "", author: "", q: "" };
   var myGrids = [];
-  var totop, seriesToggle, panel, lastQ = "";
+  var totop, seriesToggle, lastQ = "";
 
   /* 检索字段：标题 + 作者 + 系列名 */
   allCards.forEach(function (card) {
@@ -6378,8 +6365,10 @@
     group.appendChild(b); return b;
   }
   (function buildBar() {
-    var prow1 = el2("div", "prow main"), prow2 = el2("div", "prow authors");
-    pbar.appendChild(prow1); pbar.appendChild(prow2);
+    /* 作者筛选行已删（用户定）：筛选条只有一行。
+       作者仍可筛——点卡片上的署名即筛选（再点一次取消）。 */
+    var prow1 = el2("div", "prow main");
+    pbar.appendChild(prow1);
     var gMode = grp(); prow1.appendChild(gMode);
     var seg = el2("div", "fseg");
     [["source", "按来源"], ["type", "按类型"], ["flat", "全部平铺"]].forEach(function (o) {
@@ -6413,21 +6402,8 @@
     prow1.appendChild(se);
     inp.addEventListener("input", function () {
       fstate.q = inp.value.trim().toLowerCase();
-      if (panel) panel.classList.remove("on");
       apply(!!fstate.q);
     });
-
-    var gAuthor = grp("作者"); prow2.appendChild(gAuthor);
-    chip(gAuthor, "author", "", "全部");
-    var authors = {};
-    allCards.forEach(function (c) { var a = c.getAttribute("data-author") || ""; authors[a] = (authors[a] || 0) + 1; });
-    var list = Object.keys(authors).map(function (a) { return { a: a, n: authors[a] }; }).sort(function (x, y) { return y.n - x.n; });
-    list.filter(function (x) { return x.n >= 9; }).forEach(function (x) { chip(gAuthor, "author", x.a, x.a); });
-    var more = el2("button", "fchip"); more.type = "button"; more.appendChild(el2("span", "l", "全部作者 ▾"));
-    gAuthor.appendChild(more);
-    panel = el2("div", "amore-panel"); pbar.appendChild(panel);
-    list.forEach(function (x) { chip(panel, "author", x.a, x.a); });
-    more.addEventListener("click", function () { panel.classList.toggle("on"); });
   })();
 
   totop = el2("button", "totop", "↑ 顶部"); totop.type = "button"; totop.setAttribute("aria-label", "回到顶部");

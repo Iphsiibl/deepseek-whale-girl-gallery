@@ -444,53 +444,62 @@ def run(no_js: bool, port: int) -> int:
                 + f"；类型视图作者栏 {view_check['typeView']['authorRows']} 个"
             )
 
-        # ---------------------------------------------------- 作者筛选（chips + 点作者名）
+        # ---------------------------------------------------- 作者筛选（点卡片署名，再点取消）
+        # 作者常驻 chips 行已删：入口只剩卡片上的署名。作者取全站作品最多的那位。
         filter_check = page.evaluate(
             """() => {
-                const chips = [...document.querySelectorAll('.fchip[data-kind="author"]')]
-                    .filter(c => c.getAttribute('data-value'));
-                if (!chips.length) return {skip: true};
                 const total = document.querySelectorAll('.card').length;
-                const chip = chips[0];                       /* 件数最多的作者 */
-                const want = chip.getAttribute('data-value');
-                chip.click();
+                const counts = {};
+                document.querySelectorAll('.card').forEach(c => {
+                    const a = c.getAttribute('data-author') || '';
+                    counts[a] = (counts[a] || 0) + 1;
+                });
+                const ranked = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+                const pick = want => {
+                    const by = [...document.querySelectorAll('.cap .by[data-author-click]')]
+                        .find(b => b.getAttribute('data-author-click') === want);
+                    if (by) by.click();
+                    return by;
+                };
+                const want = ranked[0];
+                if (!pick(want)) return {skip: true};
                 const shown = [...document.querySelectorAll('.card')]
                     .filter(c => c.style.display !== 'none' && c.offsetParent);
                 const ok = shown.length > 0 && shown.length < total &&
                     shown.every(c => c.getAttribute('data-author') === want);
-                const byName = document.querySelector('.cap .by[data-author-click]');
-                const name = byName ? byName.getAttribute('data-author-click') : '';
-                if (byName) byName.click();
+                const second = ranked.find(a => a !== want) || '';
+                if (!pick(second)) return {skip: true};
                 const shown2 = [...document.querySelectorAll('.card')]
                     .filter(c => c.style.display !== 'none' && c.offsetParent);
                 const ok2 = shown2.length > 0 &&
-                    shown2.every(c => c.getAttribute('data-author') === name);
-                document.querySelector('.fchip[data-kind="author"][data-value=""]').click();
+                    shown2.every(c => c.getAttribute('data-author') === second);
+                pick(second);                                 /* 再点一次 = 取消筛选 */
                 const back = [...document.querySelectorAll('.card')]
                     .filter(c => c.style.display !== 'none').length;
-                return {skip: false, total, want, shown: shown.length, ok, name,
-                        shown2: shown2.length, ok2, back};
+                return {skip: false, total, want, shown: shown.length, ok,
+                        second, shown2: shown2.length, ok2, back};
             }"""
         )
         if not filter_check.get("skip"):
             if not filter_check.get("ok"):
                 problems.append(
-                    f"作者筛选（chips）异常：{filter_check['shown']}/{filter_check['total']} 显示，"
-                    f"作者匹配={filter_check.get('ok')}"
+                    f"作者筛选异常：『{filter_check['want']}』筛出 "
+                    f"{filter_check['shown']}/{filter_check['total']}，作者匹配={filter_check.get('ok')}"
                 )
             if not filter_check.get("ok2"):
                 problems.append(
-                    f"点卡片作者名筛选异常：{filter_check['name']} → "
+                    f"点卡片作者名筛选异常：{filter_check['second']} → "
                     f"{filter_check['shown2']} 张，作者匹配={filter_check.get('ok2')}"
                 )
             if filter_check.get("back") != filter_check.get("total"):
                 problems.append(
-                    f"清空筛选后没有恢复全部：{filter_check['back']}/{filter_check['total']}"
+                    f"再点一次署名没有取消筛选：{filter_check['back']}/{filter_check['total']}"
                 )
             else:
                 notes.append(
-                    f"作者筛选正常（chips + 点作者名）：『{filter_check['want']}』"
-                    f"筛出 {filter_check['shown']} 张，『{filter_check['name']}』筛出 {filter_check['shown2']} 张"
+                    f"作者筛选正常（点卡片署名）：『{filter_check['want']}』"
+                    f"筛出 {filter_check['shown']} 张，『{filter_check['second']}』筛出 {filter_check['shown2']} 张，"
+                    "再点一次可取消"
                 )
 
         # ---------------------------------------------------- v2：系列 / 灯箱徽标 / 空状态
