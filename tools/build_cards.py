@@ -52,6 +52,13 @@ SIZES_ATTR = (
 )
 
 UNKNOWN_AUTHOR = "作者未知（上游未标注）"
+#: 上游没标作者的作品在出处文件里的实际写法（历史数据直接写「作者未知」）
+UNKNOWN_AUTHOR_PREFIX = "作者未知"
+
+
+def is_unknown_author(author: str) -> bool:
+    """作者名是否代表「上游未标注」——这类作品统一收到分区末尾。"""
+    return author.startswith(UNKNOWN_AUTHOR_PREFIX)
 
 #: 内容类型（主轴）。判定顺序即优先级。
 TYPE_META: dict[str, tuple[str, str]] = {
@@ -281,11 +288,16 @@ def build_cards(meta: dict, manifest: dict) -> tuple[dict[str, str], list[dict]]
 
 
 def render_author_view(cards: dict, stats: list[dict], by_src: dict) -> str:
-    """作者分栏视图：类型 → 作者栏（系列架 + 单张网格）+ 署名卡墙。
+    """作者分栏视图：类型 → 作者栏（系列架 + 单张网格）。
 
     卡片**静态地**写在各自的栏目里 —— 禁 JS 时这一屏就是完整可读的。
     系列是原生 ``<details open>``，无 JS 也能开合；同一作者栏内系列在前
     （按投稿号降序），单张在后（投稿号降序，无投稿的最后）。
+
+    类型分组里只留「投过 ≥ 2 件」的具名作者；另外两类内容统一收到分区末尾，
+    免得 36 位单件作者把类型轴冲散：
+    ① 「其他创作者（各 1 件）」署名墙（跨类型一面）；
+    ② 「作者未知 · 上游未标注」（块内再按类型分块）。
     """
 
     def issue_num(item: dict) -> int:
@@ -304,9 +316,70 @@ def render_author_view(cards: dict, stats: list[dict], by_src: dict) -> str:
             f' loading="lazy" decoding="async" />'
         )
 
+    def body(lst: list[dict]) -> str:
+        """作者栏的内容：系列架（新投稿在前）+ 单张网格。"""
+        series_groups: dict[str, list[dict]] = {}
+        for s in lst:
+            if s["series_key"]:
+                series_groups.setdefault(s["series_key"], []).append(s)
+        keys = sorted(
+            [k for k in series_groups if len(series_groups[k]) >= SERIES_MIN],
+            key=lambda k: issue_num(series_groups[k][0]), reverse=True,
+        )
+        parts: list[str] = []
+        if keys:
+            shelf = []
+            for k in keys:
+                members = sorted(series_groups[k], key=issue_num)
+                first = members[0]
+                shelf.append(
+                    f'        <details class="series" open data-series-key="{esc(k)}" data-type="{esc(first["type"])}"'
+                    f' data-author="{esc(first["author"])}" style="--ac:{author_color(first["author"])}">\n'
+                    f"          <summary>\n"
+                    f'            <span class="cover">{cover(by_src.get(first["file"]), first)}</span>\n'
+                    f'            <span class="n">{len(members)} 张</span>\n'
+                    f'            <span class="scap"><b>{esc(first["series_title"])}</b><em>{esc(first["author"])}</em><span class="go"></span></span>\n'
+                    f"          </summary>\n"
+                    f'          <div class="grid series-grid">\n'
+                    + "\n".join(cards[m["id"]] for m in members)
+                    + "\n          </div>\n"
+                    "        </details>"
+                )
+            parts.append('        <div class="series-shelf">\n' + "\n".join(shelf) + "\n        </div>")
+        singles = sorted([s for s in lst if not s["series_key"]], key=lambda s: (-issue_num(s), s["id"]))
+        if singles:
+            parts.append(
+                '        <div class="grid grid-author">\n'
+                + "\n".join(cards[s["id"]] for s in singles)
+                + "\n        </div>"
+            )
+        return "\n".join(parts)
+
+    def author_head(author: str, lst: list[dict]) -> str:
+        newest = max(lst, key=issue_num)
+        src = (
+            f' <a class="src" href="{esc(newest["issueUrl"])}" target="_blank" rel="noreferrer">投稿 ↗</a>'
+            if newest["issueUrl"]
+            else ""
+        )
+        return (
+            f'<header class="author-h" style="--ac:{author_color(author)}">\n'
+            f'          <b>{esc(author)}</b><span class="n">{len(lst)} 件</span>{src}\n'
+            f"        </header>"
+        )
+
+    def row(author: str, work_type: str, lst: list[dict], head: str, cls: str = "") -> str:
+        return (
+            f'      <div class="author-row{cls}" data-author="{esc(author)}" data-type="{esc(work_type)}">\n'
+            f"        {head}\n"
+            + body(lst)
+            + "\n      </div>"
+        )
+
     out: list[str] = []
     sections: list[str] = []
     solo_all: list[tuple[str, str, str]] = []
+    unknown: dict[str, tuple[str, list[dict]]] = {}
     for work_type in TYPE_ORDER:
         items = [s for s in stats if s["type"] == work_type]
         if not items:
@@ -314,72 +387,33 @@ def render_author_view(cards: dict, stats: list[dict], by_src: dict) -> str:
         by_author: dict[str, list[dict]] = {}
         for s in items:
             by_author.setdefault(s["author"], []).append(s)
+        # 「作者未知」整块抽走，类型分组里只留具名作者
+        for author in [a for a in by_author if is_unknown_author(a)]:
+            unknown[work_type] = (author, by_author.pop(author))
+        if not by_author:
+            continue
         rows = sorted(
             [a for a, lst in by_author.items() if len(lst) >= 2],
             key=lambda a: (-len(by_author[a]), a),
         )
         solo = sorted([a for a, lst in by_author.items() if len(lst) == 1])
         label = TYPE_META.get(work_type, (work_type, ""))[0]
-        blocks: list[str] = []
-        for author in rows:
-            lst = by_author[author]
-            series_groups: dict[str, list[dict]] = {}
-            for s in lst:
-                if s["series_key"]:
-                    series_groups.setdefault(s["series_key"], []).append(s)
-            keys = sorted(
-                [k for k in series_groups if len(series_groups[k]) >= SERIES_MIN],
-                key=lambda k: issue_num(series_groups[k][0]), reverse=True,
-            )
-            newest = max(lst, key=issue_num)
-            src = (
-                f' <a class="src" href="{esc(newest["issueUrl"])}" target="_blank" rel="noreferrer">投稿 ↗</a>'
-                if newest["issueUrl"]
-                else ""
-            )
-            parts = [
-                f'      <div class="author-row" data-author="{esc(author)}" data-type="{esc(work_type)}">\n'
-                f'        <header class="author-h" style="--ac:{author_color(author)}">\n'
-                f'          <b>{esc(author)}</b><span class="n">{len(lst)} 件</span>{src}\n'
-                f"        </header>"
-            ]
-            if keys:
-                shelf = []
-                for k in keys:
-                    members = sorted(series_groups[k], key=issue_num)
-                    first = members[0]
-                    shelf.append(
-                        f'        <details class="series" open data-series-key="{esc(k)}" data-type="{esc(work_type)}"'
-                        f' data-author="{esc(author)}" style="--ac:{author_color(author)}">\n'
-                        f"          <summary>\n"
-                        f'            <span class="cover">{cover(by_src.get(first["file"]), first)}</span>\n'
-                        f'            <span class="n">{len(members)} 张</span>\n'
-                        f'            <span class="scap"><b>{esc(first["series_title"])}</b><em>{esc(author)}</em><span class="go"></span></span>\n'
-                        f"          </summary>\n"
-                        f'          <div class="grid series-grid">\n'
-                        + "\n".join(cards[m["id"]] for m in members)
-                        + "\n          </div>\n"
-                        "        </details>"
-                    )
-                parts.append('        <div class="series-shelf">\n' + "\n".join(shelf) + "\n        </div>")
-            singles = sorted([s for s in lst if not s["series_key"]], key=lambda s: (-issue_num(s), s["id"]))
-            parts.append(
-                '        <div class="grid grid-author">\n'
-                + "\n".join(cards[s["id"]] for s in singles)
-                + "\n        </div>\n      </div>"
-            )
-            blocks.append("\n".join(parts))
+        blocks = [row(a, work_type, by_author[a], author_head(a, by_author[a])) for a in rows]
         for a in solo:
             solo_all.append((work_type, a, cards[by_author[a][0]["id"]]))
+        known_n = sum(len(by_author[a]) for a in rows)
         sections.append(
             f'    <section class="atype" data-type="{esc(work_type)}">\n'
             f'      <h3 class="atype-h"><i class="dot" data-t="{esc(work_type)}"></i>{esc(label)}'
-            f'<span class="n">{len(items)} 件 · {len(by_author)} 位创作者</span></h3>\n'
+            f'<span class="n">{known_n} 件 · {len(rows)} 位创作者</span></h3>\n'
             + "\n".join(blocks)
             + "\n    </section>"
         )
-    # 所有类型的单件作者合并成一面墙（跨类型），放在社区分区最前面。
-    # 排序：先按类型（与全站类型顺序一致，立绘与插画在最前），同类型内按作者名。
+
+    out.extend(sections)
+
+    # 末尾 ①：所有类型的单件作者合并成一面墙（跨类型）。
+    # 排序：先按类型（与全站类型顺序一致），同类型内按作者名。
     if solo_all:
         solo_all.sort(key=lambda t: (TYPE_ORDER.index(t[0]), t[1]))
         out.append(
@@ -389,7 +423,34 @@ def render_author_view(cards: dict, stats: list[dict], by_src: dict) -> str:
             + "\n".join(html for _, _, html in solo_all)
             + "\n      </div>\n    </div>"
         )
-    out.extend(sections)
+
+    # 末尾 ②：上游未标注作者的作品，块内按类型分块（顺序同全站）。
+    if unknown:
+        blocks = []
+        total = 0
+        for work_type in TYPE_ORDER:
+            hit = unknown.get(work_type)
+            if not hit:
+                continue
+            author, lst = hit
+            total += len(lst)
+            label = TYPE_META.get(work_type, (work_type, ""))[0]
+            head = (
+                f'<header class="author-h" style="--ac:{author_color(author)}">\n'
+                f'          <b>{esc(label)}</b><span class="n">{len(lst)} 件</span>\n'
+                f"        </header>"
+            )
+            blocks.append(row(author, work_type, lst, head, " author-row-unknown"))
+        out.append(
+            '    <section class="atype atype-unknown" data-type="unknown">\n'
+            '      <h3 class="atype-h"><i class="dot"></i>作者未知 · 上游未标注'
+            f'<span class="n">{total} 件 · {len(unknown)} 个类型</span>'
+            ' <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues" target="_blank"'
+            ' rel="noreferrer" title="这些作品来自上游投稿、作者未标注；点此查看上游 Issues">投稿 ↗</a></h3>\n'
+            + "\n".join(blocks)
+            + "\n    </section>"
+        )
+
     return "\n".join(out)
 
 
@@ -400,7 +461,8 @@ def render_section(cards: dict, stats: list[dict], by_src: dict) -> str:
     <h2>五、社区二创<span class="count">{total} 张</span></h2>
     <p class="note">来自<a href="https://github.com/TreapGoGo/deepseek-whale-girl" target="_blank" rel="noreferrer">鲸鱼娘开源资产库</a>的社区画廊，
       共 {total} 件、{authors} 位创作者，逐图署名与出处见每张卡片。同一投稿的多张图折叠为系列卡，
-      可按类型、作者筛选，也可用搜索框找标题；想投稿见<a href="https://github.com/TreapGoGo/deepseek-whale-girl/issues" target="_blank" rel="noreferrer">资产库 Issues ↗</a>。</p>
+      可按类型、作者筛选，也可用搜索框找标题；上游未标注作者的作品与各只投过 1 件的创作者，
+      统一列在本分区末尾。想投稿见<a href="https://github.com/TreapGoGo/deepseek-whale-girl/issues" target="_blank" rel="noreferrer">资产库 Issues ↗</a>。</p>
     <div class="gallery-views" id="view-author">
 {render_author_view(cards, stats, by_src)}
     </div>
@@ -464,7 +526,7 @@ def main() -> int:
         print(f"社区分区已是最新（{len(stats)} 件）✓")
         return 0
     if args.check:
-        print(f"::error::页面与出处文件不一致（社区 {len(stats)} 件 / 最新投稿 {LATEST_COUNT} 件），请运行 python tools/build_cards.py")
+        print(f"::error::页面与出处文件不一致（社区 {len(stats)} 件），请运行 python tools/build_cards.py")
         return 1
     PAGE.write_text(document, encoding="utf-8")
     print(f"已更新 {PAGE.relative_to(REPO_ROOT)}：社区二创 {len(stats)} 件")
