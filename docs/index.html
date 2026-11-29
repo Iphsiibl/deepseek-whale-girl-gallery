@@ -355,21 +355,31 @@
   html[data-theme="light"] .dot[data-t="sheet"]{background:#a16207}
   html[data-theme="light"] .dot[data-t="scene"]{background:#047857}
 
-  /* 吸顶导航：两行布局在 JS 构建完成后启用（body.nav-ready）；
-     无 JS 或加载中保持原始的单行横排胶囊兜底，不挡内容 */
-  body.nav-ready .jump{flex-direction:column;align-items:stretch;gap:8px;padding:8px 0 10px;margin:12px 0 2px;
+  /* 吸顶区：高度固定、筛选行不换行。
+     脚本往里填筛选条时容器高度不能变——否则整页会被顶下去（CLS）。
+     行内放不下就横向滚动，不允许换行把高度撑大。 */
+  .jump{position:sticky;top:0;z-index:20;margin:12px 0 2px;padding:8px 0 10px;height:97px;box-sizing:border-box;
+    display:flex;flex-direction:column;gap:6px;overflow:visible;
     background:var(--nav-solid);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .jump-static{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;height:40px;flex:none}
+  .jump-static::-webkit-scrollbar{display:none}
+  .jump-static a{white-space:nowrap;flex:none}
+  @media (max-width:1100px){
+    .jump{height:64px}
+    .jump-static{height:32px}
+  }
   .tbtn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;
     border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;white-space:nowrap;flex:none}
   .tbtn:hover{border-color:var(--accent-line);background:var(--hover)}
   .tbtn.on{background:var(--on);border-color:var(--accent-line)}
   #ftoggle{display:none}
   .pbar{position:relative;display:flex;flex-direction:column;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-  .prow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;min-width:0}
+  .prow{display:flex;flex-wrap:nowrap;gap:4px 8px;align-items:center;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .prow::-webkit-scrollbar{display:none}
   .prow.authors{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
   .prow.authors::-webkit-scrollbar{display:none}
   .prow.authors .grp{flex-wrap:nowrap}
-  .grp{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:center;min-width:0}
+  .grp{display:inline-flex;flex-wrap:nowrap;gap:3px;align-items:center;min-width:0;flex:none}
   .grp > .lbl{font-size:11px;color:var(--muted);margin-right:3px}
   .sep{width:1px;height:18px;background:var(--line);margin:0 2px}
   .fseg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
@@ -384,7 +394,7 @@
   .fchip.on{background:var(--sel);border-color:var(--accent-line);color:var(--ink)}
   .fchip .n{font-size:10.5px;opacity:.65;font-variant-numeric:tabular-nums}
   .search{position:relative;display:inline-flex;align-items:center}
-  .search input{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:4px 10px 4px 28px;font:inherit;font-size:12px;width:170px;margin-left:auto}
+  .search input{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:4px 10px 4px 28px;font:inherit;font-size:12px;width:150px;flex:none}
   .search input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .search::before{content:"🔍";position:absolute;left:9px;font-size:11px;opacity:.65;pointer-events:none}
   .amore-panel{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);padding:12px 14px;border:1px solid var(--line);border-radius:12px;
@@ -552,12 +562,14 @@
     </div>
   </header>
 
-  <nav class="jump" aria-label="分区导航">
-    <a href="#p-sheets">角色设定图</a>
-    <a href="#p-moegirl">萌娘百科收录</a>
-    <a href="#p-refs">换装三视图</a>
-    <a href="#p-gallery">社区二创</a>
-    <a href="#p-wallpaper">壁纸</a>
+  <nav class="jump" aria-label="筛选与导航">
+    <div class="jump-static">
+      <a href="#p-sheets">角色设定图</a>
+      <a href="#p-moegirl">萌娘百科收录</a>
+      <a href="#p-refs">换装三视图</a>
+      <a href="#p-gallery">社区二创</a>
+      <a href="#p-wallpaper">壁纸</a>
+    </div>
   </nav>
 
 <!-- BEGIN:latest-strip -->
@@ -6224,7 +6236,6 @@
      无 JS 时：只有来源分区（系列是原生 <details open>，可开合），控件不显示。 */
 
   var body = doc.body;
-  body.classList.add("nav-ready");   /* 两行吸顶布局自此启用；加载中/无 JS 保持单行胶囊兜底 */
   var TYPE_LABEL = { character: "立绘与插画", meme: "表情包与梗图", sheet: "设定与参考", scene: "壁纸与场景" };
   var TYPE_KEYS = ["character", "meme", "sheet", "scene"];
   var CT_LABEL = { hand: "手工创作", ai: "AI 生成", mixed: "AI + 手工后期", na: "未说明" };
@@ -6467,19 +6478,20 @@
     chip(gCt, "ct", "", "全部"); chip(gCt, "ct", "hand", "手工", countCt("hand"));
     chip(gCt, "ct", "ai", "AI", countCt("ai")); chip(gCt, "ct", "na", "未说明", countCt("na"));
     var se = el2("label", "search hide-narrow"), inp = el2("input"); inp.type = "search"; inp.placeholder = "搜索标题 / 作者 / 系列";
-    se.appendChild(inp); prow1.appendChild(se);
-    inp.addEventListener("input", function () {
-      fstate.q = inp.value.trim().toLowerCase();
-      if (panel) panel.classList.remove("on");
-      apply(!!fstate.q);
-    });
-    seriesToggle = el2("button", "tbtn", "展开系列"); seriesToggle.type = "button"; seriesToggle.style.marginLeft = "auto";
+    se.appendChild(inp);
+    seriesToggle = el2("button", "tbtn", "展开系列"); seriesToggle.type = "button";
     seriesToggle.addEventListener("click", function () {
       var anyOpen = $all("details.series").some(function (d) { return d.open && d.style.display !== "none"; });
       $all("details.series").forEach(function (d) { if (d.style.display !== "none") d.open = !anyOpen; });
       relayout(); syncSeriesToggle();
     });
-    prow1.appendChild(seriesToggle);
+    prow1.appendChild(seriesToggle);   /* 放在搜索框前面：行内横向滚动时它始终可见 */
+    prow1.appendChild(se);
+    inp.addEventListener("input", function () {
+      fstate.q = inp.value.trim().toLowerCase();
+      if (panel) panel.classList.remove("on");
+      apply(!!fstate.q);
+    });
 
     var gAuthor = grp("作者"); prow2.appendChild(gAuthor);
     chip(gAuthor, "author", "", "全部");
