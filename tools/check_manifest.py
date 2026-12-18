@@ -25,6 +25,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+try:
+    from _console import configure_stdio
+except ModuleNotFoundError:  # supports `python -m tools.<script>` too
+    from tools._console import configure_stdio
+
+configure_stdio()
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_REL = "docs/thumbs/_manifest.json"
 

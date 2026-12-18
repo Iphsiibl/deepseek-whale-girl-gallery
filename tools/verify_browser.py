@@ -16,6 +16,13 @@ import sys
 import threading
 from pathlib import Path
 
+try:
+    from _console import configure_stdio
+except ModuleNotFoundError:  # supports `python -m tools.<script>` too
+    from tools._console import configure_stdio
+
+configure_stdio()
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = REPO_ROOT / "docs"
 SHOTS = Path("/tmp/gallery-shots")

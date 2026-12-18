@@ -60,6 +60,13 @@ import sys
 from pathlib import Path
 
 try:
+    from _console import configure_stdio
+except ModuleNotFoundError:  # supports `python -m tools.<script>` too
+    from tools._console import configure_stdio
+
+configure_stdio()
+
+try:
     from PIL import Image
 except ImportError:  # pragma: no cover
     sys.exit("缺少 Pillow，请先运行 pip install -r tools/requirements.txt")
