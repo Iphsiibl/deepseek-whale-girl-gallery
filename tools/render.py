@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从数据源渲染 index.html 里的 4 个静态分区。
+"""从数据源和前端源文件生成 index.html。
 
 背景
 ----
@@ -13,7 +13,9 @@
     docs/_gallery.json  +  docs/thumbs/_manifest.json  →  docs/index.html
 
 ``_gallery.json`` 只存元数据（标题、描述、作者、链接），缩略图档位一律
-从 ``_manifest.json`` 算，与 ``sync_srcset.py`` 用的是同一套规则：
+从 ``_manifest.json`` 算，与 ``sync_srcset.py`` 用的是同一套规则。页面的
+CSS / 主交互脚本分别维护在 ``tools/frontend.css``、``tools/frontend.js``，
+渲染时仍内联到页面，保持单文件、无外部依赖：
 
 * ``src``       —— 不超过 960w 的最大档（没有则取最大档）
 * ``srcset``    —— 全部档位
@@ -49,6 +51,8 @@ DOCS_DIR = REPO_ROOT / "docs"
 PAGE = DOCS_DIR / "index.html"
 DATA = DOCS_DIR / "_gallery.json"
 MANIFEST = DOCS_DIR / "thumbs" / "_manifest.json"
+FRONTEND_CSS = TOOLS_DIR / "frontend.css"
+FRONTEND_JS = TOOLS_DIR / "frontend.js"
 
 #: 兜底 src 选用的目标宽度（与 sync_srcset.py 保持一致）
 FALLBACK_WIDTH = 960
@@ -85,7 +89,7 @@ CARD_TEMPLATE = """      <figure class="card" data-type="{data_type}" data-autho
           <img src="{src}"
                srcset="{srcset}"
                sizes="{sizes}"
-               width="{width}" height="{height}" alt="{alt}"{loading_attr} decoding="async" />
+               width="{width}" height="{height}" alt="{alt}"{loading_attr}{priority_attr} decoding="async" />
           <i class="type-pill" data-t="{data_type}" title="按类型筛选">{data_type_label}</i>
           <i class="src-badge">{data_src}</i>
         </a>
@@ -126,7 +130,7 @@ def render_links(links: list[dict], orig: str) -> str:
     return "".join(out)
 
 
-def render_card(item: dict, manifest: dict[str, dict], *, eager: bool = False,
+def render_card(item: dict, manifest: dict[str, dict], *, eager: bool = False, priority: bool = False,
                 default_type: str = "character", src_label: str = "", ct_default: str = "na") -> str:
     orig = item["orig"]
     entry = manifest.get(orig)
@@ -152,6 +156,7 @@ def render_card(item: dict, manifest: dict[str, dict], *, eager: bool = False,
     src_text = item.get("src") or src_label
     ct = item.get("ct") or ct_default
     loading_attr = "" if eager else ' loading="lazy"'
+    priority_attr = ' fetchpriority="high"' if priority else ""
 
     return CARD_TEMPLATE.format(
         orig=esc(orig),
@@ -172,6 +177,7 @@ def render_card(item: dict, manifest: dict[str, dict], *, eager: bool = False,
         data_src=esc(src_text),
         alt=esc(item.get("alt") or title),
         loading_attr=loading_attr,
+        priority_attr=priority_attr,
     )
 
 
@@ -181,7 +187,7 @@ def render_section(section: dict, manifest: dict[str, dict], *, eager_first: int
     cards = "\n".join(
         render_card(
             item, manifest,
-            eager=i < eager_first,
+            eager=i < eager_first, priority=i == 0 and eager_first > 0,
             default_type=default_type, src_label=src_label, ct_default=ct_default,
         )
         for i, item in enumerate(items)
@@ -311,8 +317,33 @@ def community_count() -> int:
     return len(json.loads(meta.read_text(encoding="utf-8")).get("works", {}))
 
 
+def apply_frontend_assets(document: str) -> tuple[str, list[str]]:
+    """Inject the maintained CSS/JS sources into the single-page artifact."""
+    changes: list[str] = []
+    css = FRONTEND_CSS.read_text(encoding="utf-8").rstrip("\n")
+    js = FRONTEND_JS.read_text(encoding="utf-8").rstrip("\n")
+
+    styles = list(re.finditer(r"<style>\n.*?\n</style>", document, re.S))
+    if len(styles) != 1:
+        raise KeyError(f"页面应有一个内联 <style> 块，实际 {len(styles)} 个")
+    style = styles[0]
+    if style.group(0) != "<style>\n" + css + "\n</style>":
+        changes.append("前端 CSS: 已从 tools/frontend.css 同步")
+    document = document[:style.start()] + "<style>\n" + css + "\n</style>" + document[style.end():]
+
+    scripts = list(re.finditer(r"<script>\n.*?\n</script>", document, re.S))
+    if len(scripts) != 2:
+        raise KeyError(f"页面应有两个内联 <script> 块（主题初始化 + 前端逻辑），实际 {len(scripts)} 个")
+    script = scripts[-1]
+    replacement = "<script>\n" + js + "\n</script>"
+    if script.group(0) != replacement:
+        changes.append("前端 JS: 已从 tools/frontend.js 同步")
+    document = document[:script.start()] + replacement + document[script.end():]
+    return document, changes
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="从数据源渲染静态分区")
+    parser = argparse.ArgumentParser(description="从数据源和前端源文件渲染静态页面")
     parser.add_argument("--check", action="store_true", help="只检查不修改，有差异时退出码 1")
     args = parser.parse_args()
 
@@ -321,7 +352,9 @@ def main() -> int:
     manifest = load_manifest()
 
     try:
-        new_document, changes = apply_sections(document, data, manifest)
+        new_document, changes = apply_frontend_assets(document)
+        new_document, section_changes = apply_sections(new_document, data, manifest)
+        changes += section_changes
         new_document, stat_changes = update_stats(
             new_document, data, manifest, community_count()
         )

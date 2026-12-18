@@ -15,6 +15,7 @@ import socketserver
 import sys
 import threading
 from pathlib import Path
+from urllib.parse import urlencode
 
 try:
     from _console import configure_stdio
@@ -68,6 +69,120 @@ def run(no_js: bool, port: int) -> int:
 
         page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="networkidle")
         page.wait_for_timeout(1200)
+
+        # ---------------------------------------------------- 筛选器可访问性 / 首图优先级 / 移动搜索
+        ui_check = page.evaluate(
+            """() => {
+                const search = document.querySelector('.search input');
+                const group = document.querySelector('.fseg[role="group"]');
+                const modes = [...document.querySelectorAll('.fseg [data-mode]')];
+                const images = [...document.querySelectorAll('#p-sheets .grid img')];
+                const status = document.getElementById('filter-status');
+                return {
+                    searchLabel: search && search.getAttribute('aria-label'),
+                    groupLabel: group && group.getAttribute('aria-label'),
+                    modePressed: modes.length === 3 && modes.filter(b => b.getAttribute('aria-pressed') === 'true').length === 1,
+                    live: !!status && status.getAttribute('aria-live') === 'polite',
+                    firstPriority: images[0] && images[0].getAttribute('fetchpriority'),
+                    secondPriority: images[1] && images[1].getAttribute('fetchpriority'),
+                };
+            }"""
+        )
+        if ui_check["searchLabel"] != "搜索标题、作者或系列":
+            problems.append("搜索框缺少明确的无障碍名称")
+        if ui_check["groupLabel"] != "浏览方式" or not ui_check["modePressed"]:
+            problems.append("浏览方式缺少组语义或 aria-pressed 状态")
+        if not ui_check["live"]:
+            problems.append("筛选结果缺少 polite live region")
+        if ui_check["firstPriority"] != "high" or ui_check["secondPriority"] is not None:
+            problems.append("首屏图片优先级应仅提升第一张图")
+        else:
+            notes.append("搜索/浏览控件具备无障碍名称与状态，首屏仅首图为 high priority")
+
+        page.set_viewport_size({"width": 390, "height": 844})
+        mobile_search = page.evaluate(
+            """() => {
+                const input = document.querySelector('.search input');
+                const r = input.getBoundingClientRect();
+                return {display: getComputedStyle(input).display, width: r.width, height: r.height,
+                        viewport: window.innerWidth};
+            }"""
+        )
+        if mobile_search["display"] == "none" or mobile_search["width"] < mobile_search["viewport"] * 0.65:
+            problems.append(f"窄屏搜索框不够明显：{mobile_search}")
+        else:
+            notes.append(f"窄屏搜索入口可见（{mobile_search['width']:.0f}px 宽）")
+        page.set_viewport_size({"width": 1440, "height": 1000})
+
+        # ---------------------------------------------------- URL 状态初始化与前进/后退恢复
+        target = page.locator('.card[data-type="meme"]').first
+        target_author = target.get_attribute("data-author") or ""
+        target_title = target.locator(".cap b").inner_text().strip()
+        target_query = target_title[:4]
+        state_page = browser.new_page(viewport={"width": 390, "height": 844})
+        state_url = (
+            f"http://127.0.0.1:{port}/index.html?"
+            + urlencode({"view": "flat", "type": "meme", "author": target_author, "q": target_query})
+            + "#p-gallery"
+        )
+        state_page.goto(state_url, wait_until="domcontentloaded")
+        state_page.wait_for_selector('.fseg [data-mode="flat"]')
+        state_page.wait_for_function(
+            """() => document.getElementById('flat-view') &&
+                !document.getElementById('flat-view').hidden &&
+                document.getElementById('filter-status')""",
+            timeout=10000,
+        )
+        initial_state = state_page.evaluate(
+            """() => {
+                const visible = [...document.querySelectorAll('.card')].filter(c => c.style.display !== 'none');
+                const params = new URLSearchParams(location.search);
+                return {
+                    mode: document.querySelector('.fseg [data-mode="flat"]').getAttribute('aria-pressed'),
+                    type: document.querySelector('.fchip[data-kind="type"][data-value="meme"]').getAttribute('aria-pressed'),
+                    query: document.querySelector('.search input').value,
+                    author: params.get('author'), hash: location.hash,
+                    count: visible.length,
+                    allMatch: visible.every(c => c.dataset.type === 'meme' && c.dataset.author === params.get('author')),
+                };
+            }"""
+        )
+        if (initial_state["mode"] != "true" or initial_state["type"] != "true"
+                or initial_state["query"] != target_query or initial_state["author"] != target_author
+                or initial_state["hash"] != "#p-gallery" or initial_state["count"] == 0
+                or not initial_state["allMatch"]):
+            problems.append(f"URL 筛选状态未正确恢复：{initial_state}")
+        state_page.locator('#ftoggle').click()
+        if state_page.locator('#ftoggle').get_attribute("aria-expanded") != "true":
+            problems.append("窄屏筛选展开按钮未同步 aria-expanded")
+        state_page.locator('.fseg [data-mode="source"]').click()
+        if state_page.evaluate("() => location.hash") != "#p-gallery":
+            problems.append("筛选更新 URL 时丢失原有 hash")
+        state_page.go_back()
+        try:
+            state_page.wait_for_function(
+                "() => document.querySelector('.fseg [data-mode=flat]').getAttribute('aria-pressed') === 'true'",
+                timeout=5000,
+            )
+        except Exception:
+            problems.append("浏览器后退未恢复 URL 对应的平铺视图")
+        state_page.go_forward()
+        try:
+            state_page.wait_for_function(
+                "() => document.querySelector('.fseg [data-mode=source]').getAttribute('aria-pressed') === 'true'",
+                timeout=5000,
+            )
+        except Exception:
+            problems.append("浏览器前进未恢复 URL 对应的来源视图")
+        state_page.locator('.search input').fill("标题查询测试")
+        state_page.wait_for_function(
+            "() => new URLSearchParams(location.search).get('q') === '标题查询测试'"
+        )
+        state_page.locator('.fchip[data-kind="type"][data-value="meme"]').click()
+        state_page.wait_for_function("() => !!document.getElementById('filter-status').textContent")
+        state_page.close()
+        if not problems:
+            notes.append("URL 可分享并恢复视图/类型/作者/搜索与 hash，浏览器前进后退正常")
 
         # 逐屏下滑触发全部懒加载（图片一多，滚到底一次并不能加载完）
         for _ in range(60):

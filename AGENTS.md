@@ -6,11 +6,12 @@
 
 | 路径 | 作用 |
 | --- | --- |
-| `docs/index.html` | 唯一页面（CSS/JS 全内联），由 `tools/render.py` + `tools/build_cards.py` 生成 |
+| `docs/index.html` | 唯一生成页面（CSS/JS 全内联），由 `tools/render.py` + `tools/build_cards.py` 生成 |
+| `tools/frontend.css` / `tools/frontend.js` | 前端样式与主交互脚本源文件，由 `render.py` 内联进页面；不要改生成后的 `docs/index.html` |
 | `docs/_gallery.json` | 角色设定图 / 萌娘百科 / 换装三视图 / 壁纸 四个静态分区的数据源 |
 | `docs/community/_meta.json` | 社区二创的元数据（键 `works`） |
 | `docs/thumbs/_manifest.json` | 缩略图清单（由 `tools/make_thumbs.py` 生成） |
-| `tools/` | 管线与工具：`gallery.py`（CLI）、`admin.py`（管理台）、`imageopt.py`（压缩）、`import_upstream.py`、`render.py`、`build_cards.py`、`make_thumbs.py`、`check_gallery.py`、`verify_browser.py` |
+| `tools/` | 管线与工具：`gallery.py`（CLI）、`admin.py`（管理台）、`imageopt.py`（压缩）、`import_upstream.py`、`render.py`、`frontend.css`、`frontend.js`、`build_cards.py`、`make_thumbs.py`、`check_gallery.py`、`verify_browser.py` |
 | `docs/` | GitHub Pages 根目录 |
 
 ## 常用命令
