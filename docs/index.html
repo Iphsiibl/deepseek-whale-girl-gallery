@@ -397,6 +397,7 @@
   .search input{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:4px 10px 4px 28px;font:inherit;font-size:12px;width:150px;flex:none}
   .search input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .search::before{content:"🔍";position:absolute;left:9px;font-size:11px;opacity:.65;pointer-events:none}
+  .sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
   /* 系列架：同一投稿折叠为一张系列卡 */
   .series-shelf{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 18px}
@@ -476,8 +477,9 @@
     .pbar.expanded .hide-narrow{display:flex !important}
     #ftoggle{display:inline-flex;flex:none}
     .jump-row .sp{display:none}
-    .search{flex:1 1 100%}
-    .search input{width:100%;margin-left:0}
+    .pbar .prow.main{flex-wrap:wrap;overflow:visible}
+    .pbar .search{display:flex !important;flex:1 0 100%;order:10;min-width:0}
+    .pbar .search input{width:100%;min-width:0;min-height:38px;margin-left:0}
   }
   @media (max-width:560px){
     :root{--grid-cols:2; --grid-gap:10px; --cap-h:64px; --nav-solid:rgba(10,20,40,.96)}
@@ -577,7 +579,7 @@
           <img src="thumbs/01-chibi-character-sheet-960w.webp"
                srcset="thumbs/01-chibi-character-sheet-480w.webp 480w, thumbs/01-chibi-character-sheet-960w.webp 960w, thumbs/01-chibi-character-sheet-1440w.webp 1440w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="1448" height="1086" alt="Q 版大肥鱼设定图" decoding="async" />
+               width="1448" height="1086" alt="Q 版大肥鱼设定图" fetchpriority="high" decoding="async" />
           <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
           <i class="src-badge">资产库</i>
         </a>
@@ -6155,9 +6157,50 @@
   var allCards = $all(".card");
   var viewAuthor = doc.getElementById("view-author");
   var mainEl = doc.getElementById("main");
-  var fstate = { mode: "source", type: "", author: "", q: "" };
+  function readUrlState() {
+    var params = new URLSearchParams(window.location.search);
+    var mode = params.get("view");
+    var type = params.get("type") || "";
+    return {
+      mode: mode === "type" || mode === "flat" ? mode : "source",
+      type: TYPE_KEYS.indexOf(type) >= 0 ? type : "",
+      author: (params.get("author") || "").slice(0, 180),
+      query: (params.get("q") || "").trim().slice(0, 120)
+    };
+  }
+  var initialUrlState = readUrlState();
+  var requestedMode = initialUrlState.mode;
+  var queryText = initialUrlState.query;
+  var fstate = { mode: "source", type: initialUrlState.type, author: initialUrlState.author, q: queryText.toLowerCase() };
+  var searchInput = null, resultStatus = null, searchEditStarted = false;
   var myGrids = [];
   var totop, seriesToggle, lastQ = "";
+
+  function syncUrl(replace) {
+    var url = new URL(window.location.href);
+    var values = { view: fstate.mode === "source" ? "" : fstate.mode, type: fstate.type, author: fstate.author, q: queryText };
+    Object.keys(values).forEach(function (key) {
+      if (values[key]) url.searchParams.set(key, values[key]);
+      else url.searchParams.delete(key);
+    });
+    var next = url.pathname + url.search + url.hash;
+    var current = window.location.pathname + window.location.search + window.location.hash;
+    if (next === current) return;
+    window.history[replace ? "replaceState" : "pushState"](window.history.state, "", next);
+  }
+
+  function restoreUrlState() {
+    var state = readUrlState();
+    if (fstate.mode !== "source") restore();
+    fstate.mode = "source";
+    fstate.type = state.type;
+    fstate.author = state.author;
+    queryText = state.query;
+    fstate.q = queryText.toLowerCase();
+    searchEditStarted = false;
+    if (searchInput) searchInput.value = queryText;
+    setMode(state.mode, { history: false, scroll: false, announce: true });
+  }
 
   /* 检索字段：标题 + 作者 + 系列名 */
   allCards.forEach(function (card) {
@@ -6265,7 +6308,7 @@
   }
 
   var emptyState = doc.getElementById("empty-state");
-  function apply(scroll) {
+  function apply(scroll, announce) {
     var shown = 0, wasQ = !!lastQ;
     allCards.forEach(function (c) { var ok = match(c); c.style.display = ok ? "" : "none"; if (ok) shown++; });
     $all("details.series").forEach(function (d) {
@@ -6286,6 +6329,9 @@
     body.classList.toggle("show-type", fstate.mode === "flat" || !!fstate.q);
     body.classList.toggle("show-src", fstate.mode !== "source");
     if (emptyState) emptyState.hidden = !(filtering && shown === 0);
+    if (announce && resultStatus) resultStatus.textContent = filtering
+      ? (shown ? "找到 " + shown + " 张符合条件的图片" : "没有找到符合条件的图片")
+      : "显示全部 " + shown + " 张图片";
     relayout();
     if (scroll) {
       if (fstate.mode === "source" && !filtering) {
@@ -6299,17 +6345,22 @@
       }
     }
   }
-  function setMode(mode) {
+  function setMode(mode, options) {
+    options = options || {};
     if (fstate.mode !== "source") restore();
     fstate.mode = mode;
     typeView.hidden = mode !== "type"; flatView.hidden = mode !== "flat";
     if (mode === "type") enterType();
     if (mode === "flat") enterFlat();
-    $all(".fseg [data-mode]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === mode); });
-    syncChips(); apply(true); spy(); syncSeriesToggle();
+    $all(".fseg [data-mode]").forEach(function (b) {
+      var active = b.getAttribute("data-mode") === mode;
+      b.classList.toggle("on", active); b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    syncChips(); apply(options.scroll !== false, options.announce !== false); spy(); syncSeriesToggle();
+    if (options.history !== false) syncUrl(false);
   }
   function setFilter(kind, value) {
-    fstate[kind] = value; syncChips(); apply(true); spy(); syncSeriesToggle();
+    fstate[kind] = value; syncChips(); apply(true, true); spy(); syncSeriesToggle(); syncUrl(false);
   }
   function syncChips() {
     $all(".fchip[data-kind]").forEach(function (b) {
@@ -6370,28 +6421,36 @@
     var prow1 = el2("div", "prow main");
     pbar.appendChild(prow1);
     var gMode = grp(); prow1.appendChild(gMode);
-    var seg = el2("div", "fseg");
+    var seg = el2("div", "fseg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "浏览方式");
     [["source", "按来源"], ["type", "按类型"], ["flat", "全部平铺"]].forEach(function (o) {
-      var b = el2("button", null, o[1]); b.type = "button"; b.setAttribute("data-mode", o[0]);
+      var b = el2("button", null, o[1]); b.type = "button"; b.setAttribute("data-mode", o[0]); b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", function () { setMode(o[0]); });
       seg.appendChild(b);
     });
     gMode.appendChild(seg);
     /* 窄屏只留「筛选 / 浏览方式 / 展开系列」，其余收进「筛选」面板 */
     var ft = el2("button", "tbtn", "筛选"); ft.type = "button"; ft.id = "ftoggle"; ft.style.flex = "none";
+    ft.setAttribute("aria-expanded", "false"); ft.setAttribute("aria-controls", "type-filter-group");
     ft.addEventListener("click", function () {
       pbar.classList.toggle("expanded");
-      ft.classList.toggle("on", pbar.classList.contains("expanded"));
+      var expanded = pbar.classList.contains("expanded");
+      ft.classList.toggle("on", expanded); ft.setAttribute("aria-expanded", expanded ? "true" : "false");
     });
     prow1.insertBefore(ft, gMode);
     var sep1 = el2("span", "sep hide-narrow"); prow1.appendChild(sep1);
-    var gType = grp("类型"); gType.classList.add("hide-narrow"); prow1.appendChild(gType);
+    var gType = grp("类型"); gType.id = "type-filter-group"; gType.setAttribute("role", "group");
+    gType.setAttribute("aria-label", "按类型筛选"); gType.classList.add("hide-narrow"); prow1.appendChild(gType);
     chip(gType, "type", "", "全部");
     TYPE_KEYS.forEach(function (t) {
       chip(gType, "type", t, TYPE_LABEL[t], null, t);
     });
-    var se = el2("label", "search hide-narrow"), inp = el2("input"); inp.type = "search"; inp.placeholder = "搜索标题 / 作者 / 系列";
+    var se = el2("label", "search"), inp = el2("input"); inp.type = "search";
+    inp.placeholder = "搜索标题 / 作者 / 系列"; inp.setAttribute("aria-label", "搜索标题、作者或系列");
+    inp.maxLength = 120; searchInput = inp; inp.value = queryText;
     se.appendChild(inp);
+    resultStatus = el2("span", "sr-only"); resultStatus.id = "filter-status";
+    resultStatus.setAttribute("role", "status"); resultStatus.setAttribute("aria-live", "polite");
+    resultStatus.setAttribute("aria-atomic", "true"); pbar.appendChild(resultStatus);
     seriesToggle = el2("button", "tbtn", "展开系列"); seriesToggle.type = "button";
     seriesToggle.addEventListener("click", function () {
       var anyOpen = $all("details.series").some(function (d) { return d.open && d.style.display !== "none"; });
@@ -6401,9 +6460,11 @@
     prow1.appendChild(seriesToggle);   /* 放在搜索框前面：行内横向滚动时它始终可见 */
     prow1.appendChild(se);
     inp.addEventListener("input", function () {
-      fstate.q = inp.value.trim().toLowerCase();
-      apply(!!fstate.q);
+      queryText = inp.value.trim(); fstate.q = queryText.toLowerCase();
+      syncUrl(searchEditStarted); searchEditStarted = true;
+      apply(!!fstate.q, true);
     });
+    inp.addEventListener("blur", function () { searchEditStarted = false; });
   })();
 
   totop = el2("button", "totop", "↑ 顶部"); totop.type = "button"; totop.setAttribute("aria-label", "回到顶部");
@@ -6427,9 +6488,9 @@
   });
   if (emptyState) {
     doc.getElementById("empty-clear").addEventListener("click", function () {
-      fstate.type = fstate.author = fstate.ct = fstate.q = "";
-      var inp = pbar.querySelector(".search input"); if (inp) inp.value = "";
-      syncChips(); apply(true);
+      fstate.type = fstate.author = fstate.ct = fstate.q = ""; queryText = "";
+      if (searchInput) searchInput.value = "";
+      syncChips(); apply(true, true); syncUrl(false);
     });
   }
   /* 系列开合后重排内部网格 */
@@ -6450,7 +6511,8 @@
     if (rt2) clearTimeout(rt2);
     rt2 = setTimeout(function () { layoutMine(myGrids); spy(); }, 160);
   });
-  syncChips(); apply(false); spy(); syncSeriesToggle();
+  setMode(requestedMode, { history: false, scroll: false, announce: false });
+  window.addEventListener("popstate", restoreUrlState);
   window.addEventListener("load", function () { setTimeout(function () { layoutMine(myGrids); spy(); }, 250); });
 
   /* ---------------------------------------------------------- 灯箱 */
