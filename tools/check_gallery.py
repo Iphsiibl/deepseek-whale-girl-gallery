@@ -21,6 +21,13 @@ import re
 import sys
 from pathlib import Path
 
+try:
+    from _console import configure_stdio
+except ModuleNotFoundError:  # supports `python -m tools.<script>` too
+    from tools._console import configure_stdio
+
+configure_stdio()
+
 TOOLS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TOOLS_DIR.parent
 DOCS_DIR = REPO_ROOT / "docs"
