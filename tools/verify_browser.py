@@ -123,15 +123,20 @@ def run(no_js: bool, port: int) -> int:
                 """() => {
                     const link = document.querySelector('.recent-link');
                     const shot = document.getElementById(link.hash.slice(1)).querySelector('.shot');
+                    const source = document.querySelector('#lb-source');
+                    const hasSource = /^https?:[/][/]/i.test(shot.dataset.source)
+                        && shot.dataset.source !== shot.dataset.issue;
                     return document.querySelector('#lb-orig').getAttribute('href') === shot.dataset.orig
                         && document.querySelector('#lb-meta').textContent.includes(shot.dataset.author)
+                        && (!shot.dataset.license || document.querySelector('#lb-meta').textContent.includes(shot.dataset.license))
+                        && (!hasSource || (source && !source.hidden && source.href === shot.dataset.source))
                         && (!shot.dataset.issue || document.querySelector('#lb-issue').href === shot.dataset.issue)
                         && document.querySelector('#lb-count').textContent ===
                            '1 / ' + document.querySelectorAll('.recent-link').length;
                 }"""
             )
             if not linked:
-                problems.append("近期收录灯箱与原卡片、作者、投稿链接或翻页数量不一致")
+                problems.append("近期收录灯箱与原卡片、作者、许可、出处或翻页数量不一致")
             page.keyboard.press("Escape")
             if not recent.first.evaluate("e => e === document.activeElement"):
                 problems.append("关闭近期收录灯箱后，焦点未回到入口")
@@ -785,7 +790,9 @@ def run(no_js: bool, port: int) -> int:
                     .find(c => {
                         const s = c.querySelector('.shot');
                         const m = (s.getAttribute('data-full') || '').match(/-(\\d+)w/);
-                        return m && parseInt(s.getAttribute('data-size').split('×')[0], 10) > parseInt(m[1], 10);
+                        // 小图切换到原尺寸后仍能放进窗口，不能用来验证纵向滚动。
+                        const [width, height] = s.dataset.size.split('×').map(Number);
+                        return m && width > Number(m[1]) && height > window.innerHeight;
                     });
                 if (!card) return {skip: true};
                 const shot = card.querySelector('.shot');
@@ -801,14 +808,17 @@ def run(no_js: bool, port: int) -> int:
                 const natW = img.naturalWidth;
                 const shownW = Math.round(img.getBoundingClientRect().width);
                 const stage = document.getElementById('lb-stage');
-                const scrollable = stage.scrollHeight > stage.clientHeight;
+                stage.scrollTop = stage.scrollHeight;
+                const scrollable = stage.scrollHeight > stage.clientHeight && stage.scrollTop > 0;
                 document.getElementById('lb-actual').click();
                 await new Promise(r => setTimeout(r, 600));
                 document.getElementById('lb-close').click();
                 return {skip: false, before, orig, src, thumbW, natW, shownW, scrollable};
             }"""
         )
-        if not actual_check.get("skip"):
+        if actual_check.get("skip"):
+            problems.append("未找到高度超过视口且有缩略图的大图，无法验证 1:1 滚动")
+        else:
             if actual_check["src"] != actual_check["orig"]:
                 problems.append(
                     f"1:1 没有换到原图：{actual_check['src']} ≠ {actual_check['orig']}"

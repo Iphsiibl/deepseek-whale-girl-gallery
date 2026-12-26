@@ -392,6 +392,12 @@ def main() -> int:
         if new_document[start:end] != header:
             changes.append("页头与近期收录")
             new_document = new_document[:start] + header + new_document[end:]
+        start = new_document.index("  <footer>")
+        end = new_document.index("</footer>", start) + len("</footer>")
+        footer = (TOOLS_DIR / "footer.html").read_text(encoding="utf-8").rstrip("\n")
+        if new_document[start:end] != footer:
+            changes.append("页脚与许可说明")
+            new_document = new_document[:start] + footer + new_document[end:]
         new_document, section_changes = apply_sections(new_document, data, manifest)
         changes += section_changes
         new_document, stat_changes = update_stats(
