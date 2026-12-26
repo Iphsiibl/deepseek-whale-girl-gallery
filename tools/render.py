@@ -85,7 +85,7 @@ CARD_TEMPLATE = """      <figure class="card" data-type="{data_type}" data-autho
            data-title="{data_title}"
            data-desc="{data_desc}"
            data-author="{data_author}"
-           data-size="{width}×{height}">
+           data-size="{width}×{height}" data-source="{source}">
           <img src="{src}"
                srcset="{srcset}"
                sizes="{sizes}"
@@ -163,7 +163,10 @@ def render_card(item: dict, manifest: dict[str, dict], *, eager: bool = False, p
         data_full=esc(data_full),
         src=esc(src),
         srcset=esc(srcset),
-        sizes=SIZES,
+        sizes=("(max-width:900px) calc(50vw - 23px), (max-width:1320px) calc(50vw - 33px), 627px"
+               if orig.startswith("sheets/") else SIZES),
+        source=esc(next((link["href"] for link in item.get("links", [])
+                         if link.get("href", "").startswith("https://")), "")),
         width=width,
         height=height,
         title=esc(title),
@@ -309,12 +312,41 @@ def update_stats(document: str, data: dict, manifest: dict[str, dict], community
     return document, changes
 
 
-def community_count() -> int:
-    """社区分区的图数（数据源是 docs/community/_meta.json）。"""
-    meta = DOCS_DIR / "community" / "_meta.json"
-    if not meta.exists():
-        return 0
-    return len(json.loads(meta.read_text(encoding="utf-8")).get("works", {}))
+def render_header(data: dict, manifest: dict, works: dict) -> str:
+    """近期收录只做入口，完整卡片与署名始终由社区分区维护。"""
+    recent = []
+    # 按入库顺序从新到旧，每位作者先展示一张，避免整栏都是同一个系列。
+    newest = list(reversed(works.values()))
+    authors = set()
+    picks = []
+    for work in newest:
+        if work.get("author") not in authors:
+            picks.append(work)
+            authors.add(work.get("author"))
+        if len(picks) == 5:
+            break
+    if len(picks) < 5:
+        picks += [w for w in newest if w not in picks][:5 - len(picks)]
+    for work in picks:
+        item = manifest[work["file"]]
+        tiers = item["files"][:2]
+        srcset = ", ".join(f"{f['path']} {f['w']}w" for f in tiers)
+        title = work["title"].rsplit(" · ", 1)[-1]
+        recent.append(
+            f'      <a class="recent-link" data-type="{esc(work.get("type", ""))}" href="#w-{esc(work["id"])}">'
+            f'<img src="{esc(tiers[0]["path"])}" srcset="{esc(srcset)}" '
+            f'sizes="(max-width:700px) 42vw, (max-width:1320px) 19vw, 240px" '
+            f'width="{item["origW"]}" height="{item["origH"]}" alt="{esc(work["title"])}" />'
+            f'<span><b>{esc(title)}</b><small>{esc(work.get("author") or "作者未知")}</small></span></a>'
+        )
+    links = [
+        f'      <a href="{esc(link["href"])}" target="_blank" rel="noreferrer">'
+        f'{esc(link["title"])} · {esc(link["author"])}（{esc(link["platform"])}）↗</a>'
+        for link in data.get("communityLinks", [])
+    ]
+    return (TOOLS_DIR / "header.html").read_text(encoding="utf-8").format(
+        total=sum(counts(data, len(works)).values()), recent="\n".join(recent), links="\n".join(links)
+    )
 
 
 def apply_frontend_assets(document: str) -> tuple[str, list[str]]:
@@ -353,10 +385,17 @@ def main() -> int:
 
     try:
         new_document, changes = apply_frontend_assets(document)
+        works = json.loads((DOCS_DIR / "community/_meta.json").read_text(encoding="utf-8"))["works"]
+        start = new_document.index("  <header")
+        end = new_document.index('  <main id="main">', start)
+        header = render_header(data, manifest, works) + "\n"
+        if new_document[start:end] != header:
+            changes.append("页头与近期收录")
+            new_document = new_document[:start] + header + new_document[end:]
         new_document, section_changes = apply_sections(new_document, data, manifest)
         changes += section_changes
         new_document, stat_changes = update_stats(
-            new_document, data, manifest, community_count()
+            new_document, data, manifest, len(works)
         )
         changes += stat_changes
     except KeyError as exc:

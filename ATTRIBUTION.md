@@ -54,8 +54,15 @@
 
 <!-- BEGIN:community-table -->
 
-共 206 件，来自 [鲸鱼娘开源资产库 · 社区画廊](https://github.com/TreapGoGo/deepseek-whale-girl)（作品各自授权，上游明确声明「收录不把图片变成 MIT 素材」）。
-上游未标注作者的作品如实记为「作者未知（上游未标注）」，不做推测。
+共 227 件，收录自[鲸鱼娘开源资产库](https://github.com/TreapGoGo/deepseek-whale-girl)、哔哩哔哩与各创作者的 GitHub 项目。作品逐件授权，未标注的作者不做推测。
+
+角色原作「溟月」来自[上善无形](https://www.pixiv.net/users/62155430)，女仆鲸鱼娘由 [ZipZipPipe](https://www.pixiv.net/users/18604994) 再设计。以下来源另有说明。
+
+- [邦多利素世](https://www.bilibili.com/opus/1255030216066072599) 发布的 AI 服装参考图供非商业取用，单张标题按画面整理。
+- [深海女仆工坊](https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/NOTICE)由 Small-tailqwq 在上述设计上再创作，含 AI 重绘与抠图的启动页立绘及表情原图。
+- [晴窗鲸语](https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/main/whale-window/NOTICE.md)由 suzuran3191027868-bot 发布，参考 Small-tailqwq 的深海女仆工坊和 sunmy0619 的[晴空之室](https://github.com/sunmy0619/codex-sunroom-theme)，以 AI 改绘为海边捧饭的四时窗景与头像。
+
+上述新增图片由画廊等比缩放、转为 WebP 并生成多档展示图。两个 GitHub 主题的美术作品沿用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。
 
 | 文件 | 作品 | 作者 | 投稿 | 创作类型 | 来源 / 许可 |
 | --- | --- | --- | --- | --- | --- |
@@ -234,6 +241,22 @@
 | `community/issue-99-07.webp` | 服装二创 · 花与水景插画 | 枫羽 | [#99](https://github.com/TreapGoGo/deepseek-whale-girl/issues/99) | ai · AI/未标注 | https://github.com/TreapGoGo/deepseek-whale-girl/issues/99 · CC BY-NC-SA 4.0 |
 | `community/issue-100-01.webp` | 又是类魂 | 2293716689 | [#100](https://github.com/TreapGoGo/deepseek-whale-girl/issues/100) | ai · AI/未标注 | https://github.com/TreapGoGo/deepseek-whale-girl/issues/100 · CC BY-NC-SA 4.0 |
 | `community/issue-102-01.webp` | 三视图较详细版 · 角色三视图与配色 | 稀饭&GPT（辅助） | [#102](https://github.com/TreapGoGo/deepseek-whale-girl/issues/102) | ai · AI/未标注 | https://github.com/TreapGoGo/deepseek-whale-girl/issues/102 · CC BY-NC-SA 4.0 |
+| `community/issue-111-02.webp` | 鲸鱼娘 · 推箱子（修正版） | 渡（DSH），账号 @ZSX-114514 | [#111](https://github.com/TreapGoGo/deepseek-whale-girl/issues/111) | AI 生成 · AI/未标注 | https://github.com/TreapGoGo/deepseek-whale-girl/issues/111#issuecomment-7101493700 · CC BY-NC-SA 4.0 |
+| `community/issue-117-01.webp` | 蓝发鲸鱼娘日常插画 · 图书室抱书 | q2635029668-alt | [#117](https://github.com/TreapGoGo/deepseek-whale-girl/issues/117) | AI 生成 · AI/未标注 | https://github.com/TreapGoGo/deepseek-whale-girl/issues/117 · 供社区分享参考（作者未注明独立许可协议） |
+| `community/issue-117-02.webp` | 蓝发鲸鱼娘日常插画 · 窗边早餐 | q2635029668-alt | [#117](https://github.com/TreapGoGo/deepseek-whale-girl/issues/117) | AI 生成 · AI/未标注 | https://github.com/TreapGoGo/deepseek-whale-girl/issues/117 · 供社区分享参考（作者未注明独立许可协议） |
+| `community/issue-117-03.webp` | 蓝发鲸鱼娘日常插画 · 雨天等雨 | q2635029668-alt | [#117](https://github.com/TreapGoGo/deepseek-whale-girl/issues/117) | AI 生成 · AI/未标注 | https://github.com/TreapGoGo/deepseek-whale-girl/issues/117 · 供社区分享参考（作者未注明独立许可协议） |
+| `community/issue-117-04.webp` | 蓝发鲸鱼娘日常插画 · 整理书架 | q2635029668-alt | [#117](https://github.com/TreapGoGo/deepseek-whale-girl/issues/117) | AI 生成 · AI/未标注 | https://github.com/TreapGoGo/deepseek-whale-girl/issues/117 · 供社区分享参考（作者未注明独立许可协议） |
+| `community/atelier-boot-error-left.webp` | 深海女仆工坊 · 托腮思考 | Small-tailqwq | — | AI 生成 · AI/未标注 | [原始出处](https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/boot-error/left.webp) · CC BY-NC-SA 4.0 |
+| `community/atelier-boot-error-right.webp` | 深海女仆工坊 · 抱本等候 | Small-tailqwq | — | AI 生成 · AI/未标注 | [原始出处](https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/boot-error/right.webp) · CC BY-NC-SA 4.0 |
+| `community/atelier-icons-source-delighted.webp` | 深海女仆工坊表情包 · 欣喜 | Small-tailqwq | — | 未说明 · AI/未标注 | [原始出处](https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/icons/source/delighted.png) · CC BY-NC-SA 4.0 |
+| `community/atelier-icons-source-determined.webp` | 深海女仆工坊表情包 · 坚定 | Small-tailqwq | — | 未说明 · AI/未标注 | [原始出处](https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/icons/source/determined.png) · CC BY-NC-SA 4.0 |
+| `community/atelier-icons-source-sleepy.webp` | 深海女仆工坊表情包 · 困倦 | Small-tailqwq | — | 未说明 · AI/未标注 | [原始出处](https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/icons/source/sleepy.png) · CC BY-NC-SA 4.0 |
+| `community/atelier-notebook.webp` | 深海女仆工坊 · 随身记事本 | Small-tailqwq | — | AI 生成 · AI/未标注 | [原始出处](https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/maid-atelier-maid-right-v7.webp) · CC BY-NC-SA 4.0 |
+| `community/bili-247ecc880d4146dd.webp` | 鲸鱼娘服装三视图 · 经典长裙 | 邦多利素世 | — | AI 生成 · AI/未标注 | [原始出处](https://www.bilibili.com/opus/1255030216066072599) · 作者允许非商业取用参考图 |
+| `community/bili-33f9396a5275677e.webp` | 鲸鱼娘服装三视图 · 冬日女仆裙 | 邦多利素世 | — | AI 生成 · AI/未标注 | [原始出处](https://www.bilibili.com/opus/1255030216066072599) · 作者允许非商业取用参考图 |
+| `community/bili-3fb99d9806109d08.webp` | 鲸鱼娘服装三视图 · 毛领长外套 | 邦多利素世 | — | AI 生成 · AI/未标注 | [原始出处](https://www.bilibili.com/opus/1255030216066072599) · 作者允许非商业取用参考图 |
+| `community/bili-ab8570657802f3ef.webp` | 鲸鱼娘服装三视图 · 雪花耳罩 | 邦多利素世 | — | AI 生成 · AI/未标注 | [原始出处](https://www.bilibili.com/opus/1255030216066072599) · 作者允许非商业取用参考图 |
+| `community/bili-b96a2f01b78d2012.webp` | 鲸鱼娘服装三视图 · 鲸鱼帽斗篷 | 邦多利素世 | — | AI 生成 · AI/未标注 | [原始出处](https://www.bilibili.com/opus/1255030216066072599) · 作者允许非商业取用参考图 |
 | `community/meme-01.webp` | 鲸鱼娘社区二创梗图 1 | 作者未知 | — | 历史收录，创作类型未说明 · AI/未标注 | — |
 | `community/meme-02.webp` | 鲸鱼娘社区二创梗图 2 | 作者未知 | — | 历史收录，创作类型未说明 · AI/未标注 | — |
 | `community/meme-03.webp` | 鲸鱼娘社区二创梗图 3 | 作者未知 | — | 历史收录，创作类型未说明 · AI/未标注 | — |
@@ -265,6 +288,11 @@
 | `community/meme-29.webp` | 鲸鱼娘先去吃饭的测试梗图 | 作者未知 | — | 历史收录，创作类型未说明 · AI/未标注 | — |
 | `community/meme-30.webp` | 鲸鱼娘把 DeepSeek 鲸鱼标志认成自己的漫画 | 作者未知 | — | 历史收录，创作类型未说明 · AI/未标注 | — |
 | `community/meme-31.webp` | 鲸鱼娘偷偷玩中文 Wordle 的漫画 | 作者未知 | — | 历史收录，创作类型未说明 · AI/未标注 | — |
+| `community/window-dawn.webp` | 晴窗鲸语壁纸 · 晨曦 | suzuran3191027868-bot | — | AI 生成 · AI/未标注 | [原始出处](https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/dawn.webp) · CC BY-NC-SA 4.0 |
+| `community/window-day.webp` | 晴窗鲸语壁纸 · 晴昼 | suzuran3191027868-bot | — | AI 生成 · AI/未标注 | [原始出处](https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/day.webp) · CC BY-NC-SA 4.0 |
+| `community/window-mini.webp` | 晴窗鲸语 · 探头头像 | suzuran3191027868-bot | — | AI 生成 · AI/未标注 | [原始出处](https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/mini.webp) · CC BY-NC-SA 4.0 |
+| `community/window-night.webp` | 晴窗鲸语壁纸 · 星夜 | suzuran3191027868-bot | — | AI 生成 · AI/未标注 | [原始出处](https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/night.webp) · CC BY-NC-SA 4.0 |
+| `community/window-sunset.webp` | 晴窗鲸语壁纸 · 黄昏 | suzuran3191027868-bot | — | AI 生成 · AI/未标注 | [原始出处](https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/sunset.webp) · CC BY-NC-SA 4.0 |
 
 <!-- END:community-table -->
 

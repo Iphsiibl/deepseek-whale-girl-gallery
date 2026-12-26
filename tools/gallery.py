@@ -52,6 +52,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -82,6 +83,7 @@ MANIFEST = DOCS_DIR / "thumbs" / "_manifest.json"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 from imageopt import store_image  # noqa: E402
+from work_identity import existing_images, image_id as work_image_id
 
 #: 静态分区：key → (原图目录, README 显示名)
 STATIC_SECTIONS = {
@@ -251,15 +253,24 @@ def add_item(
     target_dir = DOCS_DIR / group
     target_dir.mkdir(parents=True, exist_ok=True)
 
+    if section == COMMUNITY:
+        meta = load_json(META, {"works": {}})
+        works = meta.setdefault("works", {})
+        key = work_image_id({"id": image_id, "author": author, "attachment": attachment})
+        match = existing_images(works, DOCS_DIR).get(key)
+        if match:
+            raise ValueError(f"此作者的图片已收录为 {match}（{key}）")
+        if image_id in works and work_image_id(works[image_id]) != key:
+            raise ValueError(f"图片 ID 已占用：{image_id}，请使用其他 ID")
+
     # 落盘（顺带压缩）——压缩完扩展名可能变成 .webp，所以文件名要用落盘结果
     target, cinfo = store_image(src, target_dir, image_id, compress=compress)
     rel = f"{group}/{target.name}"
     width, height = cinfo["width"], cinfo["height"]
 
     if section == COMMUNITY:
-        meta = load_json(META, {"works": {}})
-        works = meta.setdefault("works", {})
         work = {
+            "imageId": key,
             "id": image_id,
             "file": rel,
             "title": title,
@@ -274,7 +285,7 @@ def add_item(
             "width": width,
             "height": height,
             "upstreamId": None,
-            "sha256": "",
+            "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
         }
         if content_type:
             work["type"] = content_type
@@ -379,11 +390,10 @@ def cmd_add(args: argparse.Namespace) -> int:
         print(f"::error::ID 非法：{image_id}（只允许字母、数字、点、横线、下划线与中文）")
         return 1
 
-    width, height = image_size(src)
     size_bytes = src.stat().st_size
     print(f"目标分区：{section}")
     print(f"  文件：{group}/{image_id}.webp" if not args.raw else f"  文件：{group}/{image_id}{src.suffix.lower()}")
-    print(f"  尺寸：{width}×{height}  ·  {human(size_bytes)}")
+    print(f"  大小：{human(size_bytes)}")
     print(f"  ID  ：{image_id}")
     print("  压缩：关闭（原样入库）" if args.raw else "  压缩：开启（长边 2560 · WebP q82）")
 

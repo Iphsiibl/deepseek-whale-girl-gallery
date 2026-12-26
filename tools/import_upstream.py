@@ -29,8 +29,8 @@ import base64
 import hashlib
 import json
 import os
-import shutil
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -58,6 +58,7 @@ META_PATH = TARGET_DIR / "_meta.json"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 from imageopt import store_image  # noqa: E402
+from work_identity import existing_images, image_id
 
 UPSTREAM_REPO = "TreapGoGo/deepseek-whale-girl"
 UPSTREAM_RAW = f"https://raw.githubusercontent.com/{UPSTREAM_REPO}/main/site/"
@@ -222,32 +223,38 @@ def import_local_manifest(manifest_path: Path, src_dir: Path, *, dry_run: bool =
     works = [_normalize_local_work(w) for w in kept]
     works = [w for w in works if w["id"]]
 
-    TARGET_DIR.mkdir(parents=True, exist_ok=True)
+    if not dry_run:
+        TARGET_DIR.mkdir(parents=True, exist_ok=True)
     meta: dict[str, dict] = {}
     if META_PATH.exists():
         meta = json.loads(META_PATH.read_text(encoding="utf-8")).get("works", {})
 
+    known = existing_images(meta, DOCS_DIR)
     added, skipped, missing = 0, 0, []
     for work in works:
+        wid = work["id"]
+        if Path(wid).name != wid or wid in (".", ".."):
+            raise ValueError(f"无效作品 ID：{wid}")
+        key = image_id(work)
+        if key in known and (not force or known[key] != wid):
+            skipped += 1
+            continue
+        if wid in meta and image_id(meta[wid]) != key:
+            log(f"  跳过 ID 冲突 {wid}，请核对作者或附件")
+            skipped += 1
+            continue
         src = src_dir / Path(work["rel"]).name
         if not src.is_file():
-            missing.append(work["id"])
+            missing.append(wid)
             continue
-        suffix = src.suffix.lower() or ".webp"
-        target = TARGET_DIR / f"{work['id']}{suffix}"
-        if target.exists() and not force:
-            skipped += 1
-        else:
-            if compress and suffix != ".webp":
-                target = target.with_suffix(".webp")
-            if compress:
-                stored, info = store_image(src, TARGET_DIR, work["id"], compress=True)
-                target = stored
-                work["width"] = info.get("width") or work.get("width")
-                work["height"] = info.get("height") or work.get("height")
-            else:
-                shutil.copy2(src, target)
+        known[key] = wid
+        if dry_run:
+            log(f"  [计划] {wid} / {work['author']} / {key}")
             added += 1
+            continue
+        target, info = store_image(src, TARGET_DIR, wid, compress=compress)
+        work.update(width=info["width"], height=info["height"])
+        added += 1
 
         entry = meta.get(work["id"], {})
         entry.update(
@@ -268,7 +275,8 @@ def import_local_manifest(manifest_path: Path, src_dir: Path, *, dry_run: bool =
                 "upstreamId": work["id"],
             }
         )
-        entry.setdefault("sha256", hashlib.sha256(target.read_bytes()).hexdigest())
+        entry["imageId"] = image_id(entry)
+        entry["sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
         meta[work["id"]] = entry
 
     log(f"本地清单 {manifest_path.name}：{len(works)} 件 → 新增 {added}，已存在 {skipped}，缺文件 {len(missing)}")
@@ -276,7 +284,7 @@ def import_local_manifest(manifest_path: Path, src_dir: Path, *, dry_run: bool =
         log(f"  跳过 {len(dropped)} 件：{', '.join(dropped[:8])}{' …' if len(dropped) > 8 else ''}")
     if missing:
         log(f"  缺文件：{', '.join(missing[:10])}")
-    if dry_run:
+    if dry_run or not added:
         return 0
 
     payload = {
@@ -325,30 +333,37 @@ def main() -> int:
     else:
         manifest = load_manifest()
 
-    works = [w for w in manifest["works"] if not (SKIP_GALLERY_FALSE and w.get("gallery") is False)]
+    works = [w for w in manifest["works"] if w["id"] not in SKIP_LOCAL_IDS and not (SKIP_GALLERY_FALSE and w.get("gallery") is False)]
     if args.limit:
         works = works[: args.limit]
 
-    TARGET_DIR.mkdir(parents=True, exist_ok=True)
     meta_path = META_PATH
     meta: dict[str, dict] = {}
     if meta_path.exists():
         meta = json.loads(meta_path.read_text(encoding="utf-8")).get("works", {})
 
+    known = existing_images(meta, DOCS_DIR)
     todo = []
     for work in works:
-        suffix = Path(work["original"]).suffix or ".webp"
-        target = TARGET_DIR / f"{work['id']}{suffix}"
-        if target.exists() and not args.force:
+        key = image_id(work)
+        wid = work["id"]
+        if key in known and (not args.force or known[key] != wid):
             continue
-        todo.append((work, target, suffix))
+        if Path(wid).name != wid or wid in (".", ".."):
+            raise ValueError(f"无效作品 ID：{wid}")
+        if wid in meta and image_id(meta[wid]) != key:
+            log(f"  跳过 ID 冲突 {wid}，请核对作者或附件")
+            continue
+        known[key] = wid
+        todo.append(work)
 
     log(f"清单 {len(manifest['works'])} 件 → 可展示 {len(works)} 件；待下载 {len(todo)} 件")
     if not todo:
-        log("没有需要下载的文件（已是最新）。")
+        log("没有需要下载的文件。")
+        return 0
     if args.dry_run:
-        for work, target, _ in todo[:20]:
-            log(f"  [计划] {target.relative_to(REPO_ROOT)}  ← {work['title']} / {work['author']}")
+        for work in todo[:20]:
+            log(f"  [计划] {work['id']}  ← {work['title']} / {work['author']}")
         if len(todo) > 20:
             log(f"  … 其余 {len(todo) - 20} 件")
         return 0
@@ -366,58 +381,28 @@ def main() -> int:
         tree_index = {}
 
     log(f"开始下载 {len(todo)} 件 …")
-    done = 0
     failed: list[str] = []
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        futures = {pool.submit(download_one, work, tree_index, token): (work, target) for work, target, _ in todo}
-        for future in as_completed(futures):
-            work, target = futures[future]
-            try:
-                _, data = future.result()
-                target.write_bytes(data)
-                done += 1
-                if done % 20 == 0 or done == len(todo):
-                    log(f"  已下载 {done}/{len(todo)}")
-            except Exception as exc:  # noqa: BLE001
-                failed.append(f"{work['id']}: {exc}")
-                log(f"  ✗ {work['id']} — {exc}")
-
-    # 写出处文件
-    for work in works:
-        suffix = Path(work["original"]).suffix or ".webp"
-        target = TARGET_DIR / f"{work['id']}{suffix}"
-        if not target.exists():
-            continue
-        entry = meta.get(work["id"], {})
-        entry.update(
-            {
-                "id": work["id"],
-                "file": f"community/{target.name}",
-                "title": work.get("title", ""),
-                "author": work.get("author", ""),
-                "source": work.get("source", ""),
-                "issue": work.get("issue"),
-                "issueUrl": work.get("issueUrl", ""),
-                "attachment": work.get("attachment", ""),
-                "license": work.get("license", ""),
-                "handmade": work.get("handmade"),
-                "creationType": work.get("creationType", ""),
-                "width": work.get("width"),
-                "height": work.get("height"),
-                "upstreamId": work["id"],
-            }
-        )
-        entry.setdefault("sha256", hashlib.sha256(target.read_bytes()).hexdigest())
-        meta[work["id"]] = entry
-
-    payload = {
-        "source": f"https://github.com/{UPSTREAM_REPO}",
-        "sourceLicense": "MIT（网站代码；作品许可逐件记录于 license 字段）",
-        "manifestUpdated": manifest.get("updated", ""),
-        "works": meta,
-    }
-    meta_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"出处文件 → {meta_path.relative_to(REPO_ROOT)}（{len(meta)} 件）")
+    # 远程与本地清单走同一条压缩、署名、ID 管线。
+    with tempfile.TemporaryDirectory() as temp:
+        stage = Path(temp)
+        imported = []
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            futures = {pool.submit(download_one, w, tree_index, token): w for w in todo}
+            for future in as_completed(futures):
+                work = futures[future]
+                try:
+                    _, data = future.result()
+                    suffix = Path(work["original"]).suffix or ".webp"
+                    filename = f"{work['id']}{suffix}"
+                    (stage / filename).write_bytes(data)
+                    imported.append({**work, "file": filename})
+                except Exception as exc:
+                    failed.append(f"{work['id']}: {exc}")
+        order = {w["id"]: i for i, w in enumerate(todo)}
+        imported.sort(key=lambda w: order[w["id"]])
+        batch = stage / "import.json"
+        batch.write_text(json.dumps({"works": imported, "updated": manifest.get("updated", "")}), encoding="utf-8")
+        import_local_manifest(batch, stage, force=args.force)
 
     if failed:
         log(f"\n失败 {len(failed)} 件：")

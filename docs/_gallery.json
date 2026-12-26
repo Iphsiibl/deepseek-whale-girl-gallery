@@ -3,8 +3,8 @@
  "sections": {
   "sheets": {
    "anchor": "p-sheets",
-   "heading": "一、角色设定图（三视图 · 细节拆解）",
-   "note": "最常用于保持角色一致性的“锚点图”。两张分别对应 Q 版与成熟比例，原站同页均附完整生成 Prompt。",
+   "heading": "角色设定图",
+   "note": "Q 版与成熟比例的正面、侧面和背面设定，原站附生成提示词。",
    "items": [
     {
      "id": "01-chibi-character-sheet",
@@ -56,8 +56,8 @@
   },
   "moegirl": {
    "anchor": "p-moegirl",
-   "heading": "二、萌娘百科收录图（条目官方归档）",
-   "note": "萌娘百科「DeepSeek娘」条目正文收录的代表性图像，含作者署名。",
+   "heading": "萌娘百科收录",
+   "note": "收录自萌娘百科「DeepSeek娘」条目。",
    "items": [
     {
      "id": "02-nvpu-whale-girl",
@@ -178,8 +178,8 @@
   },
   "refs": {
    "anchor": "p-refs",
-   "heading": "三、换装三视图参考（{n} 套）",
-   "note": "不同服装变体的三视图设定集，可直接用作垫图 / img2img / ControlNet Reference。",
+   "heading": "换装三视图",
+   "note": "不同服装的正、侧、背面细节，可用于绘画或图生图参考。",
    "items": [
     {
      "id": "01-black-gown",
@@ -325,7 +325,7 @@
   },
   "wallpaper": {
    "anchor": "p-wallpaper",
-   "heading": "四、壁纸",
+   "heading": "场景壁纸",
    "note": "DeepSeek Harness 社区皮肤的动态壁纸静帧。",
    "items": [
     {
@@ -390,5 +390,31 @@
     }
    ]
   }
- }
+ },
+ "communityLinks": [
+  {
+   "title": "多元宇宙大肥鱼 · 四套三视图",
+   "author": "XTC",
+   "platform": "GitHub",
+   "href": "https://github.com/TreapGoGo/deepseek-whale-girl/issues/119"
+  },
+  {
+   "title": "站姿鲸鱼娘 · 手绘",
+   "author": "凛生",
+   "platform": "GitHub",
+   "href": "https://github.com/TreapGoGo/deepseek-whale-girl/issues/118"
+  },
+  {
+   "title": "大肥鱼喝大了 · 动画",
+   "author": "织-梦-机",
+   "platform": "哔哩哔哩",
+   "href": "https://www.bilibili.com/video/BV1NvCLz2EnJ/"
+  },
+  {
+   "title": "「DeepSeek」鲸鱼娘篇 · 动态壁纸推荐",
+   "author": "壁纸档案馆",
+   "platform": "哔哩哔哩",
+   "href": "https://www.bilibili.com/video/BV1NtpF6eEJ8/"
+  }
+ ]
 }
