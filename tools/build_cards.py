@@ -304,7 +304,7 @@ def render_author_view(cards: dict, stats: list[dict], by_src: dict) -> str:
     """作者分栏视图：类型 → 作者栏（系列架 + 单张网格）。
 
     卡片**静态地**写在各自的栏目里 —— 禁 JS 时这一屏就是完整可读的。
-    系列是原生 ``<details open>``，无 JS 也能开合；同一作者栏内系列在前
+    系列使用原生 ``<details>``，无 JS 也能开合；同一作者栏内系列在前
     （按投稿号降序），单张在后（投稿号降序，无投稿的最后）。
 
     类型分组里只留「投过 ≥ 2 件」的具名作者；另外两类内容统一收到分区末尾，
@@ -345,8 +345,10 @@ def render_author_view(cards: dict, stats: list[dict], by_src: dict) -> str:
             for k in keys:
                 members = sorted(series_groups[k], key=issue_num)
                 first = members[0]
+                # 同款模型的多角度渲染图默认只展示系列封面。
+                open_attr = "" if first["id"].startswith("aigirls3d-") else " open"
                 shelf.append(
-                    f'        <details class="series" open data-series-key="{esc(k)}" data-type="{esc(first["type"])}"'
+                    f'        <details class="series"{open_attr} data-series-key="{esc(k)}" data-type="{esc(first["type"])}"'
                     f' data-author="{esc(first["author"])}" style="--ac:{author_color(first["author"])}">\n'
                     f"          <summary>\n"
                     f'            <span class="cover">{cover(by_src.get(first["file"]), first)}</span>\n'

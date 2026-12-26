@@ -67,7 +67,7 @@
   function layoutAll() {
     layoutFrame = 0;
     var metrics = grids.concat(myGrids).map(function (grid) {
-      if (grid.closest("#p-sheets, #p-wallpaper")) return null;
+      if (grid.closest("#p-sheets, #p-wallpaper, details:not([open])")) return null;
       var width = grid.getBoundingClientRect().width;
       if (!width) return null;
       var css = getComputedStyle(grid);
@@ -112,7 +112,7 @@
 
   /* ---------------------------------------------------------- 视图 / 筛选（v2 · 契约 page-ux-redesign） */
   /* 页面级筛选：来源 / 类型 / 平铺三种浏览方式 + 类型 + 创作方式 + 作者 + 搜索。
-     无 JS 时：只有来源分区（系列是原生 <details open>，可开合），控件不显示。 */
+     无 JS 时：只有来源分区（系列是原生 <details>，可开合），控件不显示。 */
 
   var body = doc.body;
   var TYPE_LABEL = { character: "立绘与插画", meme: "表情包与梗图", sheet: "设定与参考", scene: "壁纸与场景" };
@@ -291,13 +291,14 @@
   }
 
   var emptyState = doc.getElementById("empty-state");
+  var initiallyClosed = new Set($all("details.series:not([open])"));
   function apply(scroll, announce) {
     var shown = 0, wasQ = !!lastQ;
     allCards.forEach(function (c) { var ok = match(c); c.style.display = ok ? "" : "none"; if (ok) shown++; });
     $all("details.series").forEach(function (d) {
       var v = anyVisible(d); d.style.display = v ? "" : "none";
       if (v && fstate.q) d.open = true;                    /* 搜索命中自动展开 */
-      else if (wasQ && !fstate.q) d.open = true;           /* 清空搜索回到默认（默认展开） */
+      else if (wasQ && !fstate.q) d.open = !initiallyClosed.has(d);
     });
     lastQ = fstate.q;
     $all(".author-row").forEach(function (r) { r.style.display = anyVisible(r) ? "" : "none"; });
