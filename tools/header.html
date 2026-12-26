@@ -1,0 +1,35 @@
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">WHALE GIRL GALLERY</p>
+      <h1>DeepSeek 鲸鱼娘</h1>
+      <p class="stats"><span>角色图集</span><span><b id="stat-count">{total}</b> 张作品</span><a href="#license">许可与署名</a></p>
+      <div class="head-actions">
+        <a class="gh-link" href="https://github.com/Iphsiibl/deepseek-whale-girl-gallery" target="_blank" rel="noopener noreferrer" title="在 GitHub 上查看本仓库">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub 仓库</span>
+        </a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题" title="切换深色 / 浅色主题">
+          <span class="ico" aria-hidden="true">☀</span><span class="txt">浅色</span>
+        </button>
+      </div>
+    </div>
+    <nav class="sections" aria-label="分区导航">
+      <a href="#recent">近期收录</a>
+      <a href="#p-sheets">角色设定</a>
+      <a href="#p-moegirl">萌娘百科</a>
+      <a href="#p-refs">换装参考</a>
+      <a href="#p-wallpaper">壁纸</a>
+      <a href="#p-gallery">社区二创</a>
+    </nav>
+  </header>
+  <nav class="jump" aria-label="筛选与导航"></nav>
+  <section id="recent" aria-labelledby="recent-title">
+    <h2 id="recent-title">近期收录</h2>
+    <div class="recent-grid">
+{recent}
+    </div>
+    <details class="source-list">
+      <summary>更多社区原帖</summary>
+{links}
+    </details>
+  </section>

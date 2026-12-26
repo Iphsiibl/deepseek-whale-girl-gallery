@@ -59,7 +59,7 @@
     --on-accent:#04121f;
     /* ---------- 布局常量：JS 会读取同一组变量，保证样式与脚本算出的列宽一致 ---------- */
     --grid-min:250px; --grid-gap:18px; --grid-cols:auto; --wrap-pad:48px;
-    --cap-h:87px;
+    --cap-h:71px;
   }
   /* 浅色主题：只覆盖变量，其余规则完全复用 */
   html[data-theme="light"]{
@@ -107,95 +107,68 @@
   }
   img{max-width:100%}
   a{color:var(--accent)}
-  .wrap{max-width:1320px;margin:0 auto;padding:40px 24px 80px}
+  .wrap{max-width:1320px;margin:0 auto;padding:22px 24px 80px}
   .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);
     padding:10px 16px;border-radius:0 0 8px 0;z-index:99;font-size:14px}
   .skip:focus{left:0}
 
-  /* ---------- 顶部 ---------- */
-  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:22px}
-  .head-top{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
-  .head-main{flex:1 1 320px;min-width:0}
-  h1{margin:0 0 6px;font-size:clamp(26px,4.4vw,36px);letter-spacing:.5px;line-height:1.25}
-  .sub{color:var(--muted);font-size:15px;margin:0;max-width:70ch}
-  .stats{color:var(--muted);font-size:13.5px;margin:12px 0 0}
-  .stats b{color:var(--accent);font-weight:600}
-  .stats .live{color:var(--gold)}
-  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
-  .tag{font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);
-       background:var(--tag-bg);color:var(--tag-ink)}
-  /* 头部右侧：GitHub 仓库 + 主题切换 */
-  .head-actions{display:flex;align-items:center;gap:10px;flex:none;padding-top:4px}
-  .gh-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
-    font-size:13px;padding:7px 14px;border-radius:10px;border:1px solid var(--line);
-    background:var(--surface-2);color:var(--ink);transition:.18s var(--ease);white-space:nowrap}
-  .gh-link:hover{border-color:var(--accent-line);background:var(--hover);transform:translateY(-1px)}
-  .gh-link svg{width:17px;height:17px;fill:currentColor;flex:none}
-  .theme-btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;
-    padding:7px 13px;border-radius:10px;border:1px solid var(--line);cursor:pointer;
-    background:var(--surface-2);color:var(--ink);transition:.18s var(--ease);white-space:nowrap}
-  .theme-btn:hover{border-color:var(--accent-line);background:var(--hover);transform:translateY(-1px)}
-  .theme-btn .ico{font-size:14px;line-height:1}
+  /* 封面使用社交分享图的右半部分，标题与链接仍是可选择的文本。 */
+  .hero{isolation:isolate;position:relative;overflow:hidden;border-radius:22px;color:#fff;
+    background:radial-gradient(ellipse at 55% -40%,#115481,transparent 66%),#041a36}
+  .hero::before{content:"";position:absolute;inset:0 0 0 auto;width:min(65%,655px);z-index:-1;
+    background:url("banner.jpg") right 20% / 182% auto no-repeat;
+    mask-image:linear-gradient(90deg,transparent,#000 40%)}
+  .hero-copy{padding:32px 40px 26px}
+  .eyebrow{display:flex;align-items:center;gap:12px;color:#ffdb97;font-size:11px;
+    margin:0;font-weight:700;letter-spacing:3px}
+  .eyebrow:before{content:"";width:26px;height:1px;background:currentColor}
+  h1{margin:6px 0;font-size:clamp(32px,4vw,52px);letter-spacing:-.025em;line-height:1.25}
+  .stats{display:flex;align-items:center;gap:14px;font-size:14px;margin:0;color:#cfebff}
+  .stats span::after{content:"·";margin-left:14px}
+  .stats b,.stats a{color:#fff}
+  .stats a{text-underline-offset:4px;text-decoration-color:#76a4c6}
+  .head-actions{display:flex;gap:10px;margin-top:20px}
+  .gh-link,.theme-btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;
+    color:white;background:#ffffff10;border:1px solid #ffffff45;text-decoration:none;
+    padding:6px 14px;border-radius:10px;cursor:pointer}
+  .gh-link svg{width:16px;height:16px;fill:currentColor}
+  .theme-btn .ico{font-size:17px;line-height:1}
+  .sections{display:flex;overflow-x:auto;scrollbar-width:none;gap:8px;padding:6px 28px;
+    background:#021831a6;backdrop-filter:blur(14px);border-top:1px solid #ffffff21}
+  .sections a{color:#e7f2ff;font-size:14px;text-decoration:none;flex:none;padding:8px 13px;border-radius:8px}
+  .sections a:first-child{color:#ffda90}
+  .sections a:hover,.gh-link:hover,.theme-btn:hover{background:#ffffff26}
+  .sections a:focus-visible,.recent-link:focus-visible,.shot:focus-visible{outline-offset:-3px}
+  #recent{margin-top:22px}
+  .recent-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--grid-gap);margin-top:15px}
+  .recent-link{position:relative;aspect-ratio:1/1.04;overflow:hidden;border-radius:15px;background:var(--shot-bg)}
+  .recent-link img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;
+    transition:transform .35s var(--ease)}
+  .recent-link[data-type="scene"] img{object-position:70% center}
+  .recent-link span{position:absolute;inset:auto 0 0;padding:44px 14px 12px;color:white;
+    background:linear-gradient(transparent,rgba(3,16,41,.88))}
+  .recent-link b,.recent-link small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .recent-link b{font-size:15px}
+  .recent-link small{font-size:12px;color:#e0eeff}
+  .source-list{color:var(--muted);font-size:13px;margin:10px 0}
+  .source-list summary{cursor:pointer;width:fit-content;padding:4px 0}
+  .source-list a{display:block;width:fit-content;padding:5px 0;text-underline-offset:3px}
+  @media (hover:hover){.recent-link:hover img{transform:scale(1.05)}}
 
   /* ---------- 许可 ---------- */
   .lic{background:var(--lic-bg);border:1px solid var(--lic-line);
        border-radius:12px;padding:16px 18px;margin:26px 0 0;font-size:13.5px;color:var(--lic-ink)}
   .lic b{color:var(--gold)}
 
-  /* ---------- 分区导航 ---------- */
-  .jump{position:sticky;top:0;z-index:20;margin:22px 0 8px;padding:10px 0;
-    background:var(--nav-bg);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    display:flex;gap:8px;flex-wrap:wrap}
-  .jump a{font-size:12.5px;text-decoration:none;color:var(--muted);
-    border:1px solid var(--line);border-radius:999px;padding:5px 12px;
-    background:var(--surface);transition:.18s var(--ease)}
-  .jump a:hover,.jump a:focus-visible{color:var(--ink);border-color:var(--accent-line);
-    background:var(--hover)}
-
-  /* ---------- 分区 ---------- */
-  section.part{margin-top:40px}
-  h2{font-size:20px;margin:0 0 6px;padding-left:12px;border-left:4px solid var(--accent)}
-  .note{color:var(--muted);font-size:13.5px;margin:0 0 20px;padding-left:16px}
-  .count{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
-
-  /* ---------- 筛选器 / 视图切换 ---------- */
-  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;margin:0 0 22px;padding-left:16px}
-  .controls[hidden]{display:none}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);flex:none}
-  .seg-b{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;white-space:nowrap;
-    padding:6px 13px;cursor:pointer;transition:.16s var(--ease)}
-  .seg-b+.seg-b{border-left:1px solid var(--line)}
-  .seg-b:hover{color:var(--ink);background:var(--hover)}
-  .seg-b.on{background:var(--on);color:var(--ink);font-weight:600}
-  .chips{display:inline-flex;flex-wrap:wrap;gap:6px}
-  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface);
-    border:1px solid var(--line);border-radius:999px;color:var(--muted);font:inherit;font-size:12.5px;white-space:nowrap;
-    padding:5px 11px;cursor:pointer;transition:.16s var(--ease)}
-  .chip:hover{color:var(--ink);border-color:var(--accent-line)}
-  .chip.on{background:var(--sel);border-color:var(--accent-line);color:var(--ink)}
-  .controls label{color:var(--muted);font-size:12.5px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-  .controls select{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);
-    border-radius:8px;padding:5px 9px;font-size:12.5px;font-family:inherit;max-width:210px}
-  .controls select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  /* 下拉展开时 option 用的是系统默认白底，却继承上面浅色的字 —— 浅字压白底看不清。
-     color-scheme 跟着主题走，让浏览器整块用对应配色渲染，option 显式配色作为兜底。 */
-  .controls select option{background:var(--deep2);color:var(--ink)}
-  .controls select option:checked{background:var(--deep2);color:var(--ink);font-weight:600}
-  .controls .chk input{accent-color:var(--accent);width:14px;height:14px;margin:0}
-  .filters-count{color:var(--gold);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-
-  /* 类型色点 */
-  .tdot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;
-    background:var(--muted);box-shadow:0 0 0 2px var(--ring)}
-  .tdot[data-t="character"]{background:#5fc8ff}
-  .tdot[data-t="meme"]{background:#ff8a6b}
-  .tdot[data-t="sheet"]{background:#f0c987}
-  .tdot[data-t="scene"]{background:#5fe0b0}
-  html[data-theme="light"] .tdot[data-t="character"]{background:#0b6fb8}
-  html[data-theme="light"] .tdot[data-t="meme"]{background:#c2410c}
-  html[data-theme="light"] .tdot[data-t="sheet"]{background:#a16207}
-  html[data-theme="light"] .tdot[data-t="scene"]{background:#047857}
+  section.part{margin-top:32px}
+  h2{font-size:22px;margin:0 0 5px;display:flex;align-items:center;gap:12px}
+  h2::before{content:"";width:4px;height:1em;border-radius:4px;background:var(--accent)}
+  .note{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .count{color:var(--muted);font-size:13px;font-weight:400}
+  #p-sheets .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:var(--grid-gap)}
+  #p-sheets .card{grid-row-end:auto !important}
+  .by[data-author-click]{cursor:pointer;width:fit-content;max-width:100%}
+  .by[data-author-click]:hover,.by[aria-pressed=true]{color:var(--accent);text-decoration:underline}
 
   /* ---------- 社区：类型分组 / 作者分栏 ---------- */
   .gallery-views{margin:0}
@@ -234,33 +207,23 @@
   .grid.masonry{grid-auto-rows:1px;gap:0 var(--grid-gap)}
   /* 署名墙：密集的小方图，单独一套列宽（放在 .grid 之后才能覆盖它） */
   .grid-solo{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
         display:flex;flex-direction:column;margin:0;
         transition:transform .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
   .card:hover{transform:translateY(-2px);border-color:var(--ac,var(--accent-line));
     box-shadow:var(--shadow)}
-  .shot{display:block;background:var(--shot-bg);border-bottom:1px solid var(--line);line-height:0;position:relative}
+  .shot{display:block;overflow:hidden;background:var(--shot-bg);border-bottom:1px solid var(--line);line-height:0;position:relative}
   .shot img{width:100%;height:auto;display:block;transition:transform .28s var(--ease)}
   .card:hover .shot img{transform:scale(1.035)}
   .shot .tdot{position:absolute;top:8px;left:8px}
   /* 说明区高度固定：瀑布流的行高要用它算，量一次 DOM 会把首屏渲染拖慢几十倍 */
   .cap{padding:9px 12px 11px;font-size:13px;flex:0 0 auto;display:flex;flex-direction:column;gap:3px;
        height:var(--cap-h);overflow:hidden}
-  .cap b{display:-webkit-box;color:var(--strong);font-weight:600;min-height:44px;
-    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cap b{display:-webkit-box;color:var(--strong);font-weight:600;min-height:23px;
+    -webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
   .cap em{color:var(--muted-2);font-size:11.5px;font-style:normal;
     display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
   .card:hover .cap em{color:var(--ac,var(--muted))}
-  /* 其余四个分区仍是"标题 / 描述 / 作者 + 链接行"的旧结构，保留它们的样式 */
-  .cap span{color:var(--muted);font-size:12px;min-height:41px;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .cap .links{margin-top:auto;padding-top:7px;display:flex;gap:12px;flex-wrap:wrap}
-  a.il{color:var(--accent);text-decoration:none;font-size:12px;white-space:nowrap}
-  a.il:hover{text-decoration:underline}
-  /* 社区卡片的说明区更矮（标题 + 作者） */
-  .grid-author{--cap-h:87px}
-  .grid-flat{--cap-h:87px}
-
   /* ---------- 离屏内容跳过渲染 ---------- */
   /* 图片一多，滚动时浏览器要为整页所有卡片做布局与绘制。这里让离屏的
      作者栏 / 署名墙整体跳过渲染，滚到附近时再渲染（contain-intrinsic-size
@@ -288,8 +251,8 @@
   .lb-actual{top:16px;right:70px;font-size:13px;font-weight:600;letter-spacing:.5px}
   .lb-prev{left:14px;top:50%;transform:translateY(-50%)}
   .lb-next{right:14px;top:50%;transform:translateY(-50%)}
-  .lb-info{position:absolute;left:0;right:0;bottom:0;padding:16px 24px 20px;
-    background:linear-gradient(180deg,rgba(0,0,0,0),var(--overlay-2) 45%);
+  .lb-info{max-height:42%;overflow:auto;position:absolute;left:0;right:0;bottom:0;padding:16px 24px 20px;
+    background:var(--overlay-2);
     display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
   .lb-text{flex:1;min-width:220px}
   .lb-title{font-size:15px;font-weight:600;color:var(--strong)}
@@ -314,15 +277,6 @@
   a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
   /* ---------- v2 · 系列分组 / 类型视图 / 页面级筛选（契约：page-ux-redesign） ---------- */
-  /* 页头压缩 */
-  header{padding-bottom:12px;margin-bottom:8px}
-  h1{font-size:clamp(24px,3.6vw,32px);margin-bottom:4px}
-  .sub{font-size:14px;max-width:64ch}
-  .stats{margin-top:8px;font-size:13px}
-  .stats .live{display:none}
-  .tags{margin-top:10px;gap:6px;flex-wrap:nowrap;overflow:hidden;
-    -webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
-  .tag{font-size:11.5px;padding:2px 9px;white-space:nowrap}
   footer .lic{margin:0 0 16px}
 
   /* 署名卡墙（其他创作者）：固定方格 + 紧凑行距。
@@ -351,7 +305,7 @@
   .type-pill[data-t="sheet"]{box-shadow:inset 0 0 0 1.5px #f0c987}
   .type-pill[data-t="scene"]{box-shadow:inset 0 0 0 1.5px #5fe0b0}
   body.show-src .src-badge{display:inline-block}
-  body.show-type .type-pill{display:inline-block}
+  body.show-type .type-pill{display:inline-block;pointer-events:auto}
   .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none;margin-right:4px;vertical-align:middle}
   .dot[data-t="character"]{background:#5fc8ff}
   .dot[data-t="meme"]{background:#ff8a6b}
@@ -362,15 +316,18 @@
   html[data-theme="light"] .dot[data-t="sheet"]{background:#a16207}
   html[data-theme="light"] .dot[data-t="scene"]{background:#047857}
 
-  /* 吸顶区：高度固定、筛选行不换行。
-     脚本往里填筛选条时容器高度不能变——否则整页会被顶下去（CLS）。
-     行内放不下就横向滚动，不允许换行把高度撑大。 */
-  .jump{position:sticky;top:0;z-index:20;margin:12px 0 2px;padding:8px 0 10px;height:64px;box-sizing:border-box;
-    display:flex;flex-direction:column;gap:6px;overflow:visible;
-    background:var(--nav-solid);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .jump-static{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;height:40px;flex:none}
-  .jump-static::-webkit-scrollbar{display:none}
-  .jump-static a{white-space:nowrap;flex:none}
+  /* 工具栏由内容撑开，锚点偏移由 ResizeObserver 同步。 */
+  .jump{position:sticky;top:0;z-index:20;margin:12px 0 0;padding:8px 0;
+    background:var(--nav-solid);backdrop-filter:blur(10px)}
+  /* 脚本在文档末尾插入控件，先预留一行或两行，展开筛选时仍可自然增高。 */
+  .jump{min-height:67px}
+  @media (max-width:1100px){.jump{min-height:110px}}
+  @media (max-width:560px){.jump{min-height:114px}}
+  @media (scripting:none){.jump:empty{display:none}}
+  .filter-feedback{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding:2px 4px}
+  .filter-feedback[hidden]{display:none}
+  .filter-feedback button{margin-left:auto;flex:none;cursor:pointer;background:none;border:none;color:var(--accent);font:inherit}
+  .filter-feedback span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
   .tbtn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;
     border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;white-space:nowrap;flex:none}
   .tbtn:hover{border-color:var(--accent-line);background:var(--hover)}
@@ -383,20 +340,22 @@
   .grp > .lbl{font-size:11px;color:var(--muted);margin-right:3px}
   .sep{width:1px;height:18px;background:var(--line);margin:0 2px}
   .fseg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
-  .fseg button{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+  .fseg button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;padding:6px 10px;cursor:pointer;white-space:nowrap}
   .fseg button + button{border-left:1px solid var(--line)}
   .fseg button:hover{color:var(--ink);background:var(--hover)}
   .fseg button.on{background:var(--on);color:var(--ink);font-weight:600}
   .fchip{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid transparent;border-radius:999px;color:var(--muted);
-    font:inherit;font-size:11.5px;padding:2px 8px;cursor:pointer;white-space:nowrap;max-width:150px;flex:none}
+    font:inherit;font-size:13px;padding:5px 8px;cursor:pointer;white-space:nowrap;max-width:150px;flex:none}
   .fchip .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   .fchip:hover{color:var(--ink);border-color:var(--line)}
   .fchip.on{background:var(--sel);border-color:var(--accent-line);color:var(--ink)}
   .fchip .n{font-size:10.5px;opacity:.65;font-variant-numeric:tabular-nums}
-  .search{position:relative;display:inline-flex;align-items:center}
-  .search input{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:4px 10px 4px 28px;font:inherit;font-size:12px;width:150px;flex:none}
-  .search input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .search::before{content:"🔍";position:absolute;left:9px;font-size:11px;opacity:.65;pointer-events:none}
+  .search{position:relative;display:inline-flex;align-items:center;flex:1;max-width:340px;margin-left:auto;min-width:172px}
+  .search input{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:6px 10px 6px 34px;font:inherit;font-size:13px;width:100%;min-width:0}
+  .search input:focus-visible,.prow button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .search::before,.search::after{position:absolute;content:"";pointer-events:none;color:var(--muted)}
+  .search::before{left:12px;width:10px;height:10px;border:1.6px solid;border-radius:50%;transform:translateY(-2px)}
+  .search::after{left:22px;width:6px;height:1.6px;transform:translateY(5px) rotate(45deg);background:currentColor}
   .sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
   /* 系列架：同一投稿折叠为一张系列卡 */
@@ -437,11 +396,11 @@
   .gallery-views[hidden]{display:none}
 
   /* 壁纸：横向 16:9 */
-  #p-wallpaper .grid.masonry{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:var(--grid-gap)}
+  #p-wallpaper .grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:var(--grid-gap)}
   #p-wallpaper .card{grid-row-end:auto !important}
   #p-wallpaper .shot{aspect-ratio:16/9}
   #p-wallpaper .shot img{aspect-ratio:16/9 !important;height:100%;object-fit:cover}
-  @media (max-width:693px){#p-wallpaper .grid.masonry{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:693px){#p-wallpaper .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
   /* 空状态 / 回到顶部 */
   .empty{margin:30px 0;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
@@ -456,6 +415,7 @@
   .lb-badges .bt{color:var(--ink);border-color:var(--accent-line);background:var(--tag-bg)}
   .lb-series{font-size:12px;color:var(--accent);margin-bottom:2px}
   .lb-film{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px;scrollbar-width:none}
+  .lb-film[hidden],.lb-badges[hidden]{display:none}
   .lb-film::-webkit-scrollbar{display:none}
   .lb-film button{flex:none;width:52px;height:52px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--shot-bg);cursor:pointer;overflow:hidden;line-height:0}
   .lb-film button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
@@ -465,7 +425,8 @@
   @media (max-width:900px){
     :root{--grid-min:210px; --grid-gap:14px; --wrap-pad:36px}
     .wrap{padding:28px 18px 64px}
-    .lb-stage{padding:56px 20px 150px}
+    .lb-stage{padding:70px 14px 150px}
+    .lb-prev,.lb-next{background:var(--nav-solid)}
     .lb-prev{left:6px;width:38px;height:38px}
     .lb-next{right:6px;width:38px;height:38px}
     .lb-info{padding:14px 16px 18px}
@@ -476,10 +437,57 @@
     .pbar .hide-narrow{display:none !important}
     .pbar.expanded .hide-narrow{display:flex !important}
     #ftoggle{display:inline-flex;flex:none}
-    .jump-row .sp{display:none}
+    .pbar.expanded .sep.hide-narrow{display:none !important}
+    .pbar #type-filter-group{flex-wrap:wrap;flex:1 1 100%;order:11}
+    .pbar #type-filter-group .lbl{display:none}
+    .pbar .search{max-width:none}
+    .pbar .tbtn{min-height:36px}
+    .pbar .tbtn:not(#ftoggle){margin-left:auto}
+    .pbar .fchip{padding:5px 7px;font-size:12px}
     .pbar .prow.main{flex-wrap:wrap;overflow:visible}
     .pbar .search{display:flex !important;flex:1 0 100%;order:10;min-width:0}
     .pbar .search input{width:100%;min-width:0;min-height:38px;margin-left:0}
+  }
+  @media (max-width:700px){
+    .wrap{padding-top:14px}
+    .hero{border-radius:16px}
+    .hero-copy{padding:21px 16px}
+    .hero::before{width:53%;background-size:max(182%, 450px) auto;background-position:right top;
+      mask-image:linear-gradient(90deg,transparent,#000 53%)}
+    h1{font-size:clamp(20px,5.8vw,32px)}
+    .eyebrow{font-size:9px;letter-spacing:1.5px;gap:6px}
+    .eyebrow:before{width:14px}
+    .stats{font-size:11px;gap:6px}
+    .stats span::after{margin-left:6px}
+    .head-actions{margin-top:16px;gap:6px}
+    .gh-link,.theme-btn{font-size:12px;padding:6px 9px}
+    .sections{padding:4px 8px;gap:0}
+    .sections a{font-size:13px;padding:8px 10px}
+    .recent-grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+    .recent-link{flex:0 0 42vw;scroll-snap-align:start;aspect-ratio:3/4}
+    .recent-link span{padding:36px 10px 10px}
+    .recent-link b{font-size:14px}
+    .recent-link small{font-size:11px}
+    .lb-hint{display:none}
+    .lb-prev,.lb-next{top:41%}
+    .lb-info{gap:7px;padding:10px 14px}
+    .lb-actions{gap:6px}
+    .lb-actions a{padding:6px 8px}
+    h2{font-size:19px}
+    .note{font-size:13px}
+    section.part,#recent{margin-top:20px}
+  }
+  @media (max-width:450px){
+    .pbar{padding:6px}
+    .pbar .prow{gap:6px 4px}
+    .fseg button,.pbar .tbtn{padding:6px;font-size:12px}
+  }
+  @media (max-width:359px){
+    .hero::before{background-position:right -27px top 0}
+    .stats{font-size:10px;gap:4px}
+    .stats span::after{margin-left:4px}
+    .gh-link,.theme-btn{padding:6px}
+    .fseg button,.pbar .tbtn{padding:6px 4px;font-size:11px}
   }
   @media (max-width:560px){
     :root{--grid-cols:2; --grid-gap:10px; --cap-h:64px; --nav-solid:rgba(10,20,40,.96)}
@@ -489,18 +497,15 @@
     .grid-solo{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     .cap{padding:7px 9px 8px;font-size:12px}
     .cap b{min-height:0;-webkit-line-clamp:1;font-size:12px}
-    body.nav-ready .jump{padding:6px 0 8px}
-    .pillscroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-    .pillscroll::-webkit-scrollbar{display:none}
     .series-shelf{gap:10px}
     details.series{flex:1 1 45%}
     .type-pill,.src-badge{font-size:9.5px;padding:0 6px}
-    .head-actions{width:100%;padding-top:0}
+    .pbar .search input{font-size:16px}
   }
   /* 触摸设备上不要残留 hover 态 */
   @media (hover:none){
     .shot:hover img{opacity:1}
-    .card:hover{transform:none}
+    .card:hover,.card:hover .shot img{transform:none}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -527,12 +532,11 @@
 <body>
 <a class="skip" href="#main">跳到图片内容</a>
 <div class="wrap">
-  <header>
-    <div class="head-top">
-      <div class="head-main">
-        <h1>DeepSeek 鲸鱼娘 · 角色图集</h1>
-        <p class="sub">「吃白饭的蓝色大肥鱼」——社区共同养出来的 AI 拟人形象。设定图、立绘、二创与壁纸的完整整理。</p>
-      </div>
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">WHALE GIRL GALLERY</p>
+      <h1>DeepSeek 鲸鱼娘</h1>
+      <p class="stats"><span>角色图集</span><span><b id="stat-count">245</b> 张作品</span><a href="#license">许可与署名</a></p>
       <div class="head-actions">
         <a class="gh-link" href="https://github.com/Iphsiibl/deepseek-whale-girl-gallery" target="_blank" rel="noopener noreferrer" title="在 GitHub 上查看本仓库">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -543,30 +547,39 @@
         </button>
       </div>
     </div>
-    <p class="stats">共 <b id="stat-count">224</b> 张 · <b>58</b> 位创作者 · 许可 <a href="#license">CC BY-NC-SA 4.0</a> · 逐图署名<span class="live" id="stat-live"></span></p>
-    <div class="tags">
-      <span class="tag">蓝色渐变长发</span><span class="tag">呆毛</span><span class="tag">鲸鱼鳍耳</span>
-      <span class="tag">深蓝女仆装</span><span class="tag">大鲸尾</span><span class="tag">蓝瞳</span>
-      <span class="tag">傲娇 · 聪明但懒</span><span class="tag">主食白饭</span><span class="tag">管用户叫「鱼片」</span>
-    </div>
-  </header>
-
-  <nav class="jump" aria-label="筛选与导航">
-    <div class="jump-static">
-      <a href="#p-sheets">角色设定图</a>
-      <a href="#p-moegirl">萌娘百科收录</a>
-      <a href="#p-refs">换装三视图</a>
-      <a href="#p-gallery">社区二创</a>
+    <nav class="sections" aria-label="分区导航">
+      <a href="#recent">近期收录</a>
+      <a href="#p-sheets">角色设定</a>
+      <a href="#p-moegirl">萌娘百科</a>
+      <a href="#p-refs">换装参考</a>
       <a href="#p-wallpaper">壁纸</a>
+      <a href="#p-gallery">社区二创</a>
+    </nav>
+  </header>
+  <nav class="jump" aria-label="筛选与导航"></nav>
+  <section id="recent" aria-labelledby="recent-title">
+    <h2 id="recent-title">近期收录</h2>
+    <div class="recent-grid">
+      <a class="recent-link" data-type="scene" href="#w-window-night"><img src="thumbs/window-night-480w.webp" srcset="thumbs/window-night-480w.webp 480w, thumbs/window-night-960w.webp 960w" sizes="(max-width:700px) 42vw, (max-width:1320px) 19vw, 240px" width="1536" height="1024" alt="晴窗鲸语壁纸 · 星夜" /><span><b>星夜</b><small>suzuran3191027868-bot</small></span></a>
+      <a class="recent-link" data-type="meme" href="#w-atelier-icons-source-sleepy"><img src="thumbs/atelier-icons-source-sleepy-480w.webp" srcset="thumbs/atelier-icons-source-sleepy-480w.webp 480w, thumbs/atelier-icons-source-sleepy-960w.webp 960w" sizes="(max-width:700px) 42vw, (max-width:1320px) 19vw, 240px" width="1254" height="1254" alt="深海女仆工坊表情包 · 困倦" /><span><b>困倦</b><small>Small-tailqwq</small></span></a>
+      <a class="recent-link" data-type="sheet" href="#w-bili-247ecc880d4146dd"><img src="thumbs/bili-247ecc880d4146dd-480w.webp" srcset="thumbs/bili-247ecc880d4146dd-480w.webp 480w, thumbs/bili-247ecc880d4146dd-960w.webp 960w" sizes="(max-width:700px) 42vw, (max-width:1320px) 19vw, 240px" width="1920" height="1088" alt="鲸鱼娘服装三视图 · 经典长裙" /><span><b>经典长裙</b><small>邦多利素世</small></span></a>
+      <a class="recent-link" data-type="character" href="#w-issue-117-04"><img src="thumbs/issue-117-04-480w.webp" srcset="thumbs/issue-117-04-480w.webp 480w, thumbs/issue-117-04-960w.webp 960w" sizes="(max-width:700px) 42vw, (max-width:1320px) 19vw, 240px" width="1024" height="1536" alt="蓝发鲸鱼娘日常插画 · 整理书架" /><span><b>整理书架</b><small>q2635029668-alt</small></span></a>
+      <a class="recent-link" data-type="character" href="#w-issue-111-02"><img src="thumbs/issue-111-02-480w.webp" srcset="thumbs/issue-111-02-480w.webp 480w, thumbs/issue-111-02-960w.webp 960w" sizes="(max-width:700px) 42vw, (max-width:1320px) 19vw, 240px" width="1024" height="1536" alt="鲸鱼娘 · 推箱子（修正版）" /><span><b>推箱子（修正版）</b><small>渡（DSH），账号 @ZSX-114514</small></span></a>
     </div>
-  </nav>
-
+    <details class="source-list">
+      <summary>更多社区原帖</summary>
+      <a href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/119" target="_blank" rel="noreferrer">多元宇宙大肥鱼 · 四套三视图 · XTC（GitHub）↗</a>
+      <a href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/118" target="_blank" rel="noreferrer">站姿鲸鱼娘 · 手绘 · 凛生（GitHub）↗</a>
+      <a href="https://www.bilibili.com/video/BV1NvCLz2EnJ/" target="_blank" rel="noreferrer">大肥鱼喝大了 · 动画 · 织-梦-机（哔哩哔哩）↗</a>
+      <a href="https://www.bilibili.com/video/BV1NtpF6eEJ8/" target="_blank" rel="noreferrer">「DeepSeek」鲸鱼娘篇 · 动态壁纸推荐 · 壁纸档案馆（哔哩哔哩）↗</a>
+    </details>
+  </section>
 
   <main id="main">
 
   <section class="part" id="p-sheets">
-    <h2>一、角色设定图（三视图 · 细节拆解）<span class="count">2 张</span></h2>
-    <p class="note">最常用于保持角色一致性的“锚点图”。两张分别对应 Q 版与成熟比例，原站同页均附完整生成 Prompt。</p>
+    <h2>角色设定图<span class="count">2 张</span></h2>
+    <p class="note">Q 版与成熟比例的正面、侧面和背面设定，原站附生成提示词。</p>
     <div class="grid">
       <figure class="card" data-type="sheet" data-author="TreapGoGo · 社区维护" data-ct="ai" data-src="资产库">
         <a class="shot" href="sheets/01-chibi-character-sheet.png" target="_blank" rel="noreferrer"
@@ -575,10 +588,10 @@
            data-title="Q 版大肥鱼 · 三视图"
            data-desc="三头身 / 波浪长发 / 鲸鳍耳 / 圆尾"
            data-author="TreapGoGo · 社区维护"
-           data-size="1448×1086">
+           data-size="1448×1086" data-source="https://treapgogo.github.io/deepseek-whale-girl/">
           <img src="thumbs/01-chibi-character-sheet-960w.webp"
                srcset="thumbs/01-chibi-character-sheet-480w.webp 480w, thumbs/01-chibi-character-sheet-960w.webp 960w, thumbs/01-chibi-character-sheet-1440w.webp 1440w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               sizes="(max-width:900px) calc(50vw - 23px), (max-width:1320px) calc(50vw - 33px), 627px"
                width="1448" height="1086" alt="Q 版大肥鱼设定图" fetchpriority="high" decoding="async" />
           <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
           <i class="src-badge">资产库</i>
@@ -594,10 +607,10 @@
            data-title="成熟比例鲸鱼娘 · 三视图"
            data-desc="长裙女仆装 / 过膝袜 / 玛丽珍鞋"
            data-author="TreapGoGo · 社区维护"
-           data-size="1448×1086">
+           data-size="1448×1086" data-source="https://treapgogo.github.io/deepseek-whale-girl/">
           <img src="thumbs/02-mature-character-sheet-960w.webp"
                srcset="thumbs/02-mature-character-sheet-480w.webp 480w, thumbs/02-mature-character-sheet-960w.webp 960w, thumbs/02-mature-character-sheet-1440w.webp 1440w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               sizes="(max-width:900px) calc(50vw - 23px), (max-width:1320px) calc(50vw - 33px), 627px"
                width="1448" height="1086" alt="成熟比例鲸鱼娘设定图" decoding="async" />
           <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
           <i class="src-badge">资产库</i>
@@ -610,8 +623,8 @@
   </section>
 
   <section class="part" id="p-moegirl">
-    <h2>二、萌娘百科收录图（条目官方归档）<span class="count">6 张</span></h2>
-    <p class="note">萌娘百科「DeepSeek娘」条目正文收录的代表性图像，含作者署名。</p>
+    <h2>萌娘百科收录<span class="count">6 张</span></h2>
+    <p class="note">收录自萌娘百科「DeepSeek娘」条目。</p>
     <div class="grid">
       <figure class="card" data-type="character" data-author="ZipZipPipe（原型：上善无形「溟月」）" data-ct="na" data-src="萌娘百科">
         <a class="shot" href="moegirl/02-nvpu-whale-girl.png" target="_blank" rel="noreferrer"
@@ -620,7 +633,7 @@
            data-title="女仆鲸鱼娘"
            data-desc="目前流传最广的原立绘（by ZipZipPipe）"
            data-author="ZipZipPipe（原型：上善无形「溟月」）"
-           data-size="1152×2048">
+           data-size="1152×2048" data-source="">
           <img src="thumbs/02-nvpu-whale-girl-960w.webp"
                srcset="thumbs/02-nvpu-whale-girl-480w.webp 480w, thumbs/02-nvpu-whale-girl-960w.webp 960w, thumbs/02-nvpu-whale-girl-1152w.webp 1152w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -639,7 +652,7 @@
            data-title="十六夜猫咪ds"
            data-desc="条目 infobox 头图"
            data-author="十六夜猫咪QWQ"
-           data-size="2732×4096">
+           data-size="2732×4096" data-source="">
           <img src="thumbs/01-16yeluomao-ds-960w.webp"
                srcset="thumbs/01-16yeluomao-ds-480w.webp 480w, thumbs/01-16yeluomao-ds-960w.webp 960w, thumbs/01-16yeluomao-ds-1440w.webp 1440w, thumbs/01-16yeluomao-ds-1920w.webp 1920w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -658,7 +671,7 @@
            data-title="DeepSeek娘 动漫形象"
            data-desc="条目收录的动漫风版本"
            data-author="萌娘百科 Commons"
-           data-size="1488×2000">
+           data-size="1488×2000" data-source="">
           <img src="thumbs/04-deepseek4f-960w.webp"
                srcset="thumbs/04-deepseek4f-480w.webp 480w, thumbs/04-deepseek4f-960w.webp 960w, thumbs/04-deepseek4f-1440w.webp 1440w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -677,7 +690,7 @@
            data-title="DeepSeek Harness 娘"
            data-desc="「一切皆插件」——对应 DSH 黑鲸标识"
            data-author="萌娘百科 Commons"
-           data-size="1200×900">
+           data-size="1200×900" data-source="">
           <img src="thumbs/03-harness-girl-960w.webp"
                srcset="thumbs/03-harness-girl-480w.webp 480w, thumbs/03-harness-girl-960w.webp 960w, thumbs/03-harness-girl-1200w.webp 1200w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -696,7 +709,7 @@
            data-title="表情包"
            data-desc="「吹了半天还是要我来帮她画」"
            data-author="萌娘百科 Commons"
-           data-size="1254×1254">
+           data-size="1254×1254" data-source="">
           <img src="thumbs/05-gpt-drew-emoji-960w.webp"
                srcset="thumbs/05-gpt-drew-emoji-480w.webp 480w, thumbs/05-gpt-drew-emoji-960w.webp 960w, thumbs/05-gpt-drew-emoji-1254w.webp 1254w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -715,7 +728,7 @@
            data-title="DeepSeek娘与Claude娘"
            data-desc="跨模型拟人化对话梗"
            data-author="萌娘百科 Commons"
-           data-size="900×1200">
+           data-size="900×1200" data-source="">
           <img src="thumbs/06-ds-and-claude-900w.webp"
                srcset="thumbs/06-ds-and-claude-480w.webp 480w, thumbs/06-ds-and-claude-900w.webp 900w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -731,8 +744,8 @@
   </section>
 
   <section class="part" id="p-refs">
-    <h2>三、换装三视图参考（7 套）<span class="count">7 张</span></h2>
-    <p class="note">不同服装变体的三视图设定集，可直接用作垫图 / img2img / ControlNet Reference。</p>
+    <h2>换装三视图<span class="count">7 张</span></h2>
+    <p class="note">不同服装的正、侧、背面细节，可用于绘画或图生图参考。</p>
     <div class="grid">
       <figure class="card" data-type="sheet" data-author="AI 萌图 · 三视图设定集" data-ct="ai" data-src="换装参考">
         <a class="shot" href="refs/01-black-gown.webp" target="_blank" rel="noreferrer"
@@ -741,7 +754,7 @@
            data-title="01 黑礼服人鱼"
            data-desc="黑哥特蕾丝 + 人鱼尾出镜"
            data-author="AI 萌图 · 三视图设定集"
-           data-size="1024×683">
+           data-size="1024×683" data-source="">
           <img src="thumbs/01-black-gown-960w.webp"
                srcset="thumbs/01-black-gown-480w.webp 480w, thumbs/01-black-gown-960w.webp 960w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -760,7 +773,7 @@
            data-title="02 简约短裙女仆"
            data-desc="蓝白基础款"
            data-author="AI 萌图 · 三视图设定集"
-           data-size="1024×683">
+           data-size="1024×683" data-source="">
           <img src="thumbs/02-simple-short-maid-960w.webp"
                srcset="thumbs/02-simple-short-maid-480w.webp 480w, thumbs/02-simple-short-maid-960w.webp 960w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -779,7 +792,7 @@
            data-title="03 长裙女仆"
            data-desc="裙襬金色星象刺繡"
            data-author="AI 萌图 · 三视图设定集"
-           data-size="1024×683">
+           data-size="1024×683" data-source="">
           <img src="thumbs/03-long-skirt-maid-960w.webp"
                srcset="thumbs/03-long-skirt-maid-480w.webp 480w, thumbs/03-long-skirt-maid-960w.webp 960w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -798,7 +811,7 @@
            data-title="04 细节短裙女仆"
            data-desc="围裙繡小鯨魚 · 細節最多"
            data-author="AI 萌图 · 三视图设定集"
-           data-size="1024×683">
+           data-size="1024×683" data-source="">
           <img src="thumbs/04-detailed-short-maid-960w.webp"
                srcset="thumbs/04-detailed-short-maid-480w.webp 480w, thumbs/04-detailed-short-maid-960w.webp 960w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -817,7 +830,7 @@
            data-title="05 Q版蓝女仆"
            data-desc="二头身 · 表情包首选"
            data-author="AI 萌图 · 三视图设定集"
-           data-size="1024×512">
+           data-size="1024×512" data-source="">
           <img src="thumbs/05-chibi-blue-maid-960w.webp"
                srcset="thumbs/05-chibi-blue-maid-480w.webp 480w, thumbs/05-chibi-blue-maid-960w.webp 960w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -836,7 +849,7 @@
            data-title="06 黑绿女仆"
            data-desc="黑髮灰尾綠瞳變體"
            data-author="AI 萌图 · 三视图设定集"
-           data-size="1024×683">
+           data-size="1024×683" data-source="">
           <img src="thumbs/06-black-green-maid-960w.webp"
                srcset="thumbs/06-black-green-maid-480w.webp 480w, thumbs/06-black-green-maid-960w.webp 960w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -855,7 +868,7 @@
            data-title="07 黑红女仆"
            data-desc="黑髮紅瞳 · 配色最豔"
            data-author="AI 萌图 · 三视图设定集"
-           data-size="1024×683">
+           data-size="1024×683" data-source="">
           <img src="thumbs/07-black-red-maid-960w.webp"
                srcset="thumbs/07-black-red-maid-480w.webp 480w, thumbs/07-black-red-maid-960w.webp 960w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -873,7 +886,7 @@
   
 
   <section class="part" id="p-wallpaper">
-    <h2>四、壁纸<span class="count">3 张</span></h2>
+    <h2>场景壁纸<span class="count">3 张</span></h2>
     <p class="note">DeepSeek Harness 社区皮肤的动态壁纸静帧。</p>
     <div class="grid">
       <figure class="card" data-type="scene" data-author="dsh-whale-girl-wallpaper · MIT" data-ct="na" data-src="官方壁纸">
@@ -883,7 +896,7 @@
            data-title="卧室夜景"
            data-desc="dsh-whale-girl-wallpaper"
            data-author="dsh-whale-girl-wallpaper · MIT"
-           data-size="1008×576">
+           data-size="1008×576" data-source="">
           <img src="thumbs/preview-1-960w.webp"
                srcset="thumbs/preview-1-480w.webp 480w, thumbs/preview-1-960w.webp 960w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -902,7 +915,7 @@
            data-title="书桌夜景"
            data-desc="dsh-whale-girl-wallpaper"
            data-author="dsh-whale-girl-wallpaper · MIT"
-           data-size="1008×576">
+           data-size="1008×576" data-source="">
           <img src="thumbs/preview-2-960w.webp"
                srcset="thumbs/preview-2-480w.webp 480w, thumbs/preview-2-960w.webp 960w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -921,7 +934,7 @@
            data-title="书桌学习"
            data-desc="dsh-whale-girl-wallpaper"
            data-author="dsh-whale-girl-wallpaper · MIT"
-           data-size="1008×576">
+           data-size="1008×576" data-source="">
           <img src="thumbs/preview-3-960w.webp"
                srcset="thumbs/preview-3-480w.webp 480w, thumbs/preview-3-960w.webp 960w"
                sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
@@ -938,14 +951,11 @@
 
   <section class="part" id="p-gallery">
 <!-- BEGIN:community-section -->
-    <h2>五、社区二创<span class="count">206 张</span></h2>
-    <p class="note">来自<a href="https://github.com/TreapGoGo/deepseek-whale-girl" target="_blank" rel="noreferrer">鲸鱼娘开源资产库</a>的社区画廊，
-      共 206 件、58 位创作者，逐图署名与出处见每张卡片。同一投稿的多张图折叠为系列卡，
-      可按类型、作者筛选，也可用搜索框找标题；上游未标注作者的作品与各只投过 1 件的创作者，
-      统一列在本分区末尾。想投稿见<a href="https://github.com/TreapGoGo/deepseek-whale-girl/issues" target="_blank" rel="noreferrer">资产库 Issues ↗</a>。</p>
+    <h2>社区二创<span class="count">227 张</span></h2>
+    <p class="note">收录自哔哩哔哩和 GitHub 社区，共 61 位署名创作者。点击作者名筛选，打开图片查看出处和许可。</p>
     <div class="gallery-views" id="view-author">
     <section class="atype" data-type="sheet">
-      <h3 class="atype-h"><i class="dot" data-t="sheet"></i>设定与参考<span class="n">12 件 · 2 位创作者</span></h3>
+      <h3 class="atype-h"><i class="dot" data-t="sheet"></i>设定与参考<span class="n">18 件 · 3 位创作者</span></h3>
       <div class="author-row" data-author="JerryZRic" data-type="sheet">
         <header class="author-h" style="--ac:hsl(35 62% 66%)">
           <b>JerryZRic</b><span class="n">9 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/36" target="_blank" rel="noreferrer">投稿 ↗</a>
@@ -1160,6 +1170,156 @@
         </details>
         </div>
       </div>
+      <div class="author-row" data-author="邦多利素世" data-type="sheet">
+        <header class="author-h" style="--ac:hsl(301 62% 66%)">
+          <b>邦多利素世</b><span class="n">6 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/89" target="_blank" rel="noreferrer">投稿 ↗</a>
+        </header>
+        <div class="series-shelf">
+        <details class="series" open data-series-key="manual:stem:sheet:邦多利素世:鲸鱼娘服装三视图" data-type="sheet" data-author="邦多利素世" style="--ac:hsl(301 62% 66%)">
+          <summary>
+            <span class="cover"><img src="thumbs/bili-247ecc880d4146dd-960w.webp" srcset="thumbs/bili-247ecc880d4146dd-480w.webp 480w, thumbs/bili-247ecc880d4146dd-960w.webp 960w, thumbs/bili-247ecc880d4146dd-1440w.webp 1440w" sizes="(max-width:560px) 45vw, 196px" width="1920" height="1088" alt="鲸鱼娘服装三视图" loading="lazy" decoding="async" /></span>
+            <span class="n">5 张</span>
+            <span class="scap"><b>鲸鱼娘服装三视图</b><em>邦多利素世</em><span class="go"></span></span>
+          </summary>
+          <div class="grid series-grid">
+        <figure class="card" id="w-bili-247ecc880d4146dd" data-type="sheet" data-author="邦多利素世" data-solo="0" style="--ac:hsl(301 62% 66%)"
+           data-ct="ai" data-src="哔哩哔哩"
+           data-series-key="manual:stem:sheet:邦多利素世:鲸鱼娘服装三视图" data-series-title="鲸鱼娘服装三视图"
+           data-series-idx="1" data-series-n="5">
+        <a class="shot" href="community/bili-247ecc880d4146dd.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/bili-247ecc880d4146dd-1440w.webp" data-orig="community/bili-247ecc880d4146dd.webp"
+           data-title="鲸鱼娘服装三视图 · 经典长裙" data-desc="AI 生成" data-author="邦多利素世"
+           data-size="1920×1088" data-source="https://www.bilibili.com/opus/1255030216066072599"
+           data-issue="" data-license="作者允许非商业取用参考图"
+           data-type-label="设定与参考"
+           data-handmade="false">
+          <img src="thumbs/bili-247ecc880d4146dd-960w.webp"
+               srcset="thumbs/bili-247ecc880d4146dd-480w.webp 480w, thumbs/bili-247ecc880d4146dd-960w.webp 960w, thumbs/bili-247ecc880d4146dd-1440w.webp 1440w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1920" height="1088" alt="鲸鱼娘服装三视图 · 经典长裙（作者：邦多利素世）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
+          <i class="src-badge">哔哩哔哩</i>
+        </a>
+        <figcaption class="cap">
+          <b>鲸鱼娘服装三视图 · 经典长裙</b><em class="by" data-author-click="邦多利素世" title="按作者筛选">邦多利素世</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-bili-33f9396a5275677e" data-type="sheet" data-author="邦多利素世" data-solo="0" style="--ac:hsl(301 62% 66%)"
+           data-ct="ai" data-src="哔哩哔哩"
+           data-series-key="manual:stem:sheet:邦多利素世:鲸鱼娘服装三视图" data-series-title="鲸鱼娘服装三视图"
+           data-series-idx="2" data-series-n="5">
+        <a class="shot" href="community/bili-33f9396a5275677e.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/bili-33f9396a5275677e-1920w.webp" data-orig="community/bili-33f9396a5275677e.webp"
+           data-title="鲸鱼娘服装三视图 · 冬日女仆裙" data-desc="AI 生成" data-author="邦多利素世"
+           data-size="2560×1429" data-source="https://www.bilibili.com/opus/1255030216066072599"
+           data-issue="" data-license="作者允许非商业取用参考图"
+           data-type-label="设定与参考"
+           data-handmade="false">
+          <img src="thumbs/bili-33f9396a5275677e-960w.webp"
+               srcset="thumbs/bili-33f9396a5275677e-480w.webp 480w, thumbs/bili-33f9396a5275677e-960w.webp 960w, thumbs/bili-33f9396a5275677e-1440w.webp 1440w, thumbs/bili-33f9396a5275677e-1920w.webp 1920w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="2560" height="1429" alt="鲸鱼娘服装三视图 · 冬日女仆裙（作者：邦多利素世）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
+          <i class="src-badge">哔哩哔哩</i>
+        </a>
+        <figcaption class="cap">
+          <b>鲸鱼娘服装三视图 · 冬日女仆裙</b><em class="by" data-author-click="邦多利素世" title="按作者筛选">邦多利素世</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-bili-3fb99d9806109d08" data-type="sheet" data-author="邦多利素世" data-solo="0" style="--ac:hsl(301 62% 66%)"
+           data-ct="ai" data-src="哔哩哔哩"
+           data-series-key="manual:stem:sheet:邦多利素世:鲸鱼娘服装三视图" data-series-title="鲸鱼娘服装三视图"
+           data-series-idx="3" data-series-n="5">
+        <a class="shot" href="community/bili-3fb99d9806109d08.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/bili-3fb99d9806109d08-1920w.webp" data-orig="community/bili-3fb99d9806109d08.webp"
+           data-title="鲸鱼娘服装三视图 · 毛领长外套" data-desc="AI 生成" data-author="邦多利素世"
+           data-size="2560×1429" data-source="https://www.bilibili.com/opus/1255030216066072599"
+           data-issue="" data-license="作者允许非商业取用参考图"
+           data-type-label="设定与参考"
+           data-handmade="false">
+          <img src="thumbs/bili-3fb99d9806109d08-960w.webp"
+               srcset="thumbs/bili-3fb99d9806109d08-480w.webp 480w, thumbs/bili-3fb99d9806109d08-960w.webp 960w, thumbs/bili-3fb99d9806109d08-1440w.webp 1440w, thumbs/bili-3fb99d9806109d08-1920w.webp 1920w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="2560" height="1429" alt="鲸鱼娘服装三视图 · 毛领长外套（作者：邦多利素世）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
+          <i class="src-badge">哔哩哔哩</i>
+        </a>
+        <figcaption class="cap">
+          <b>鲸鱼娘服装三视图 · 毛领长外套</b><em class="by" data-author-click="邦多利素世" title="按作者筛选">邦多利素世</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-bili-ab8570657802f3ef" data-type="sheet" data-author="邦多利素世" data-solo="0" style="--ac:hsl(301 62% 66%)"
+           data-ct="ai" data-src="哔哩哔哩"
+           data-series-key="manual:stem:sheet:邦多利素世:鲸鱼娘服装三视图" data-series-title="鲸鱼娘服装三视图"
+           data-series-idx="4" data-series-n="5">
+        <a class="shot" href="community/bili-ab8570657802f3ef.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/bili-ab8570657802f3ef-1920w.webp" data-orig="community/bili-ab8570657802f3ef.webp"
+           data-title="鲸鱼娘服装三视图 · 雪花耳罩" data-desc="AI 生成" data-author="邦多利素世"
+           data-size="2560×1429" data-source="https://www.bilibili.com/opus/1255030216066072599"
+           data-issue="" data-license="作者允许非商业取用参考图"
+           data-type-label="设定与参考"
+           data-handmade="false">
+          <img src="thumbs/bili-ab8570657802f3ef-960w.webp"
+               srcset="thumbs/bili-ab8570657802f3ef-480w.webp 480w, thumbs/bili-ab8570657802f3ef-960w.webp 960w, thumbs/bili-ab8570657802f3ef-1440w.webp 1440w, thumbs/bili-ab8570657802f3ef-1920w.webp 1920w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="2560" height="1429" alt="鲸鱼娘服装三视图 · 雪花耳罩（作者：邦多利素世）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
+          <i class="src-badge">哔哩哔哩</i>
+        </a>
+        <figcaption class="cap">
+          <b>鲸鱼娘服装三视图 · 雪花耳罩</b><em class="by" data-author-click="邦多利素世" title="按作者筛选">邦多利素世</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-bili-b96a2f01b78d2012" data-type="sheet" data-author="邦多利素世" data-solo="0" style="--ac:hsl(301 62% 66%)"
+           data-ct="ai" data-src="哔哩哔哩"
+           data-series-key="manual:stem:sheet:邦多利素世:鲸鱼娘服装三视图" data-series-title="鲸鱼娘服装三视图"
+           data-series-idx="5" data-series-n="5">
+        <a class="shot" href="community/bili-b96a2f01b78d2012.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/bili-b96a2f01b78d2012-1920w.webp" data-orig="community/bili-b96a2f01b78d2012.webp"
+           data-title="鲸鱼娘服装三视图 · 鲸鱼帽斗篷" data-desc="AI 生成" data-author="邦多利素世"
+           data-size="2560×1429" data-source="https://www.bilibili.com/opus/1255030216066072599"
+           data-issue="" data-license="作者允许非商业取用参考图"
+           data-type-label="设定与参考"
+           data-handmade="false">
+          <img src="thumbs/bili-b96a2f01b78d2012-960w.webp"
+               srcset="thumbs/bili-b96a2f01b78d2012-480w.webp 480w, thumbs/bili-b96a2f01b78d2012-960w.webp 960w, thumbs/bili-b96a2f01b78d2012-1440w.webp 1440w, thumbs/bili-b96a2f01b78d2012-1920w.webp 1920w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="2560" height="1429" alt="鲸鱼娘服装三视图 · 鲸鱼帽斗篷（作者：邦多利素世）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
+          <i class="src-badge">哔哩哔哩</i>
+        </a>
+        <figcaption class="cap">
+          <b>鲸鱼娘服装三视图 · 鲸鱼帽斗篷</b><em class="by" data-author-click="邦多利素世" title="按作者筛选">邦多利素世</em>
+        </figcaption>
+      </figure>
+          </div>
+        </details>
+        </div>
+        <div class="grid grid-author">
+        <figure class="card" id="w-issue-89-01" data-type="sheet" data-author="邦多利素世" data-solo="0" style="--ac:hsl(301 62% 66%)"
+           data-ct="ai" data-src="社区 #89"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-89-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-89-01-1920w.webp" data-orig="community/issue-89-01.webp"
+           data-title="小肥鱼常服 · 三视图" data-desc="ai" data-author="邦多利素世"
+           data-size="2560×1429" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/89"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/89" data-license="CC BY-NC-SA 4.0"
+           data-type-label="设定与参考"
+           data-handmade="false">
+          <img src="thumbs/issue-89-01-960w.webp"
+               srcset="thumbs/issue-89-01-480w.webp 480w, thumbs/issue-89-01-960w.webp 960w, thumbs/issue-89-01-1440w.webp 1440w, thumbs/issue-89-01-1920w.webp 1920w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="2560" height="1429" alt="小肥鱼常服 · 三视图（作者：邦多利素世）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
+          <i class="src-badge">社区 #89</i>
+        </a>
+        <figcaption class="cap">
+          <b>小肥鱼常服 · 三视图</b><em class="by" data-author-click="邦多利素世" title="按作者筛选">邦多利素世</em>
+        </figcaption>
+      </figure>
+        </div>
+      </div>
       <div class="author-row" data-author="世界猫 · 上游：ZipZipPipe / 上善无形" data-type="sheet">
         <header class="author-h" style="--ac:hsl(64 62% 66%)">
           <b>世界猫 · 上游：ZipZipPipe / 上善无形</b><span class="n">3 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/66" target="_blank" rel="noreferrer">投稿 ↗</a>
@@ -1244,7 +1404,7 @@
       </div>
     </section>
     <section class="atype" data-type="character">
-      <h3 class="atype-h"><i class="dot" data-t="character"></i>立绘与插画<span class="n">99 件 · 19 位创作者</span></h3>
+      <h3 class="atype-h"><i class="dot" data-t="character"></i>立绘与插画<span class="n">106 件 · 21 位创作者</span></h3>
       <div class="author-row" data-author="紫纹缃核" data-type="character">
         <header class="author-h" style="--ac:hsl(64 62% 66%)">
           <b>紫纹缃核</b><span class="n">16 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/27" target="_blank" rel="noreferrer">投稿 ↗</a>
@@ -3006,6 +3166,110 @@
         </details>
         </div>
       </div>
+      <div class="author-row" data-author="q2635029668-alt" data-type="character">
+        <header class="author-h" style="--ac:hsl(266 62% 66%)">
+          <b>q2635029668-alt</b><span class="n">4 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/117" target="_blank" rel="noreferrer">投稿 ↗</a>
+        </header>
+        <div class="series-shelf">
+        <details class="series" open data-series-key="manual:issue:character:q2635029668-alt:117" data-type="character" data-author="q2635029668-alt" style="--ac:hsl(266 62% 66%)">
+          <summary>
+            <span class="cover"><img src="thumbs/issue-117-01-960w.webp" srcset="thumbs/issue-117-01-480w.webp 480w, thumbs/issue-117-01-960w.webp 960w" sizes="(max-width:560px) 45vw, 196px" width="1024" height="1536" alt="蓝发鲸鱼娘日常插画" loading="lazy" decoding="async" /></span>
+            <span class="n">4 张</span>
+            <span class="scap"><b>蓝发鲸鱼娘日常插画</b><em>q2635029668-alt</em><span class="go"></span></span>
+          </summary>
+          <div class="grid series-grid">
+        <figure class="card" id="w-issue-117-01" data-type="character" data-author="q2635029668-alt" data-solo="0" style="--ac:hsl(266 62% 66%)"
+           data-ct="ai" data-src="社区 #117"
+           data-series-key="manual:issue:character:q2635029668-alt:117" data-series-title="蓝发鲸鱼娘日常插画"
+           data-series-idx="1" data-series-n="4">
+        <a class="shot" href="community/issue-117-01.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-117-01-960w.webp" data-orig="community/issue-117-01.webp"
+           data-title="蓝发鲸鱼娘日常插画 · 图书室抱书" data-desc="AI 生成" data-author="q2635029668-alt"
+           data-size="1024×1536" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/117"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/117" data-license="供社区分享参考（作者未注明独立许可协议）"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-117-01-960w.webp"
+               srcset="thumbs/issue-117-01-480w.webp 480w, thumbs/issue-117-01-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1024" height="1536" alt="蓝发鲸鱼娘日常插画 · 图书室抱书（作者：q2635029668-alt）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #117</i>
+        </a>
+        <figcaption class="cap">
+          <b>蓝发鲸鱼娘日常插画 · 图书室抱书</b><em class="by" data-author-click="q2635029668-alt" title="按作者筛选">q2635029668-alt</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-117-02" data-type="character" data-author="q2635029668-alt" data-solo="0" style="--ac:hsl(266 62% 66%)"
+           data-ct="ai" data-src="社区 #117"
+           data-series-key="manual:issue:character:q2635029668-alt:117" data-series-title="蓝发鲸鱼娘日常插画"
+           data-series-idx="2" data-series-n="4">
+        <a class="shot" href="community/issue-117-02.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-117-02-960w.webp" data-orig="community/issue-117-02.webp"
+           data-title="蓝发鲸鱼娘日常插画 · 窗边早餐" data-desc="AI 生成" data-author="q2635029668-alt"
+           data-size="1024×1536" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/117"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/117" data-license="供社区分享参考（作者未注明独立许可协议）"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-117-02-960w.webp"
+               srcset="thumbs/issue-117-02-480w.webp 480w, thumbs/issue-117-02-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1024" height="1536" alt="蓝发鲸鱼娘日常插画 · 窗边早餐（作者：q2635029668-alt）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #117</i>
+        </a>
+        <figcaption class="cap">
+          <b>蓝发鲸鱼娘日常插画 · 窗边早餐</b><em class="by" data-author-click="q2635029668-alt" title="按作者筛选">q2635029668-alt</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-117-03" data-type="character" data-author="q2635029668-alt" data-solo="0" style="--ac:hsl(266 62% 66%)"
+           data-ct="ai" data-src="社区 #117"
+           data-series-key="manual:issue:character:q2635029668-alt:117" data-series-title="蓝发鲸鱼娘日常插画"
+           data-series-idx="3" data-series-n="4">
+        <a class="shot" href="community/issue-117-03.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-117-03-960w.webp" data-orig="community/issue-117-03.webp"
+           data-title="蓝发鲸鱼娘日常插画 · 雨天等雨" data-desc="AI 生成" data-author="q2635029668-alt"
+           data-size="1024×1536" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/117"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/117" data-license="供社区分享参考（作者未注明独立许可协议）"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-117-03-960w.webp"
+               srcset="thumbs/issue-117-03-480w.webp 480w, thumbs/issue-117-03-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1024" height="1536" alt="蓝发鲸鱼娘日常插画 · 雨天等雨（作者：q2635029668-alt）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #117</i>
+        </a>
+        <figcaption class="cap">
+          <b>蓝发鲸鱼娘日常插画 · 雨天等雨</b><em class="by" data-author-click="q2635029668-alt" title="按作者筛选">q2635029668-alt</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-117-04" data-type="character" data-author="q2635029668-alt" data-solo="0" style="--ac:hsl(266 62% 66%)"
+           data-ct="ai" data-src="社区 #117"
+           data-series-key="manual:issue:character:q2635029668-alt:117" data-series-title="蓝发鲸鱼娘日常插画"
+           data-series-idx="4" data-series-n="4">
+        <a class="shot" href="community/issue-117-04.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-117-04-960w.webp" data-orig="community/issue-117-04.webp"
+           data-title="蓝发鲸鱼娘日常插画 · 整理书架" data-desc="AI 生成" data-author="q2635029668-alt"
+           data-size="1024×1536" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/117"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/117" data-license="供社区分享参考（作者未注明独立许可协议）"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-117-04-960w.webp"
+               srcset="thumbs/issue-117-04-480w.webp 480w, thumbs/issue-117-04-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1024" height="1536" alt="蓝发鲸鱼娘日常插画 · 整理书架（作者：q2635029668-alt）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #117</i>
+        </a>
+        <figcaption class="cap">
+          <b>蓝发鲸鱼娘日常插画 · 整理书架</b><em class="by" data-author-click="q2635029668-alt" title="按作者筛选">q2635029668-alt</em>
+        </figcaption>
+      </figure>
+          </div>
+        </details>
+        </div>
+      </div>
       <div class="author-row" data-author="才不是败犬" data-type="character">
         <header class="author-h" style="--ac:hsl(8 62% 66%)">
           <b>才不是败犬</b><span class="n">4 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/53" target="_blank" rel="noreferrer">投稿 ↗</a>
@@ -3369,6 +3633,88 @@
         </details>
         </div>
       </div>
+      <div class="author-row" data-author="Small-tailqwq" data-type="character">
+        <header class="author-h" style="--ac:hsl(78 62% 66%)">
+          <b>Small-tailqwq</b><span class="n">3 件</span>
+        </header>
+        <div class="series-shelf">
+        <details class="series" open data-series-key="manual:stem:character:Small-tailqwq:深海女仆工坊" data-type="character" data-author="Small-tailqwq" style="--ac:hsl(78 62% 66%)">
+          <summary>
+            <span class="cover"><img src="thumbs/atelier-boot-error-left-627w.webp" srcset="thumbs/atelier-boot-error-left-480w.webp 480w, thumbs/atelier-boot-error-left-627w.webp 627w" sizes="(max-width:560px) 45vw, 196px" width="627" height="1254" alt="深海女仆工坊" loading="lazy" decoding="async" /></span>
+            <span class="n">3 张</span>
+            <span class="scap"><b>深海女仆工坊</b><em>Small-tailqwq</em><span class="go"></span></span>
+          </summary>
+          <div class="grid series-grid">
+        <figure class="card" id="w-atelier-boot-error-left" data-type="character" data-author="Small-tailqwq" data-solo="0" style="--ac:hsl(78 62% 66%)"
+           data-ct="ai" data-src="GitHub"
+           data-series-key="manual:stem:character:Small-tailqwq:深海女仆工坊" data-series-title="深海女仆工坊"
+           data-series-idx="1" data-series-n="3">
+        <a class="shot" href="community/atelier-boot-error-left.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/atelier-boot-error-left-627w.webp" data-orig="community/atelier-boot-error-left.webp"
+           data-title="深海女仆工坊 · 托腮思考" data-desc="AI 生成" data-author="Small-tailqwq"
+           data-size="627×1254" data-source="https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/boot-error/left.webp"
+           data-issue="" data-license="CC BY-NC-SA 4.0"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/atelier-boot-error-left-627w.webp"
+               srcset="thumbs/atelier-boot-error-left-480w.webp 480w, thumbs/atelier-boot-error-left-627w.webp 627w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="627" height="1254" alt="深海女仆工坊 · 托腮思考（作者：Small-tailqwq）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">GitHub</i>
+        </a>
+        <figcaption class="cap">
+          <b>深海女仆工坊 · 托腮思考</b><em class="by" data-author-click="Small-tailqwq" title="按作者筛选">Small-tailqwq</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-atelier-boot-error-right" data-type="character" data-author="Small-tailqwq" data-solo="0" style="--ac:hsl(78 62% 66%)"
+           data-ct="ai" data-src="GitHub"
+           data-series-key="manual:stem:character:Small-tailqwq:深海女仆工坊" data-series-title="深海女仆工坊"
+           data-series-idx="2" data-series-n="3">
+        <a class="shot" href="community/atelier-boot-error-right.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/atelier-boot-error-right-627w.webp" data-orig="community/atelier-boot-error-right.webp"
+           data-title="深海女仆工坊 · 抱本等候" data-desc="AI 生成" data-author="Small-tailqwq"
+           data-size="627×1254" data-source="https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/boot-error/right.webp"
+           data-issue="" data-license="CC BY-NC-SA 4.0"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/atelier-boot-error-right-627w.webp"
+               srcset="thumbs/atelier-boot-error-right-480w.webp 480w, thumbs/atelier-boot-error-right-627w.webp 627w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="627" height="1254" alt="深海女仆工坊 · 抱本等候（作者：Small-tailqwq）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">GitHub</i>
+        </a>
+        <figcaption class="cap">
+          <b>深海女仆工坊 · 抱本等候</b><em class="by" data-author-click="Small-tailqwq" title="按作者筛选">Small-tailqwq</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-atelier-notebook" data-type="character" data-author="Small-tailqwq" data-solo="0" style="--ac:hsl(78 62% 66%)"
+           data-ct="ai" data-src="GitHub"
+           data-series-key="manual:stem:character:Small-tailqwq:深海女仆工坊" data-series-title="深海女仆工坊"
+           data-series-idx="3" data-series-n="3">
+        <a class="shot" href="community/atelier-notebook.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/atelier-notebook-960w.webp" data-orig="community/atelier-notebook.webp"
+           data-title="深海女仆工坊 · 随身记事本" data-desc="AI 生成" data-author="Small-tailqwq"
+           data-size="1077×2048" data-source="https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/maid-atelier-maid-right-v7.webp"
+           data-issue="" data-license="CC BY-NC-SA 4.0"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/atelier-notebook-960w.webp"
+               srcset="thumbs/atelier-notebook-480w.webp 480w, thumbs/atelier-notebook-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1077" height="2048" alt="深海女仆工坊 · 随身记事本（作者：Small-tailqwq）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">GitHub</i>
+        </a>
+        <figcaption class="cap">
+          <b>深海女仆工坊 · 随身记事本</b><em class="by" data-author-click="Small-tailqwq" title="按作者筛选">Small-tailqwq</em>
+        </figcaption>
+      </figure>
+          </div>
+        </details>
+        </div>
+      </div>
       <div class="author-row" data-author="CanYouImag" data-type="character">
         <header class="author-h" style="--ac:hsl(96 62% 66%)">
           <b>CanYouImag</b><span class="n">2 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/87" target="_blank" rel="noreferrer">投稿 ↗</a>
@@ -3677,7 +4023,7 @@
       </div>
     </section>
     <section class="atype" data-type="meme">
-      <h3 class="atype-h"><i class="dot" data-t="meme"></i>表情包与梗图<span class="n">7 件 · 2 位创作者</span></h3>
+      <h3 class="atype-h"><i class="dot" data-t="meme"></i>表情包与梗图<span class="n">10 件 · 3 位创作者</span></h3>
       <div class="author-row" data-author="尘间_PX / SpaceOFDust_PX" data-type="meme">
         <header class="author-h" style="--ac:hsl(164 62% 66%)">
           <b>尘间_PX / SpaceOFDust_PX</b><span class="n">4 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/5" target="_blank" rel="noreferrer">投稿 ↗</a>
@@ -3784,6 +4130,88 @@
       </figure>
         </div>
       </div>
+      <div class="author-row" data-author="Small-tailqwq" data-type="meme">
+        <header class="author-h" style="--ac:hsl(78 62% 66%)">
+          <b>Small-tailqwq</b><span class="n">3 件</span>
+        </header>
+        <div class="series-shelf">
+        <details class="series" open data-series-key="manual:stem:meme:Small-tailqwq:深海女仆工坊表情包" data-type="meme" data-author="Small-tailqwq" style="--ac:hsl(78 62% 66%)">
+          <summary>
+            <span class="cover"><img src="thumbs/atelier-icons-source-delighted-960w.webp" srcset="thumbs/atelier-icons-source-delighted-480w.webp 480w, thumbs/atelier-icons-source-delighted-960w.webp 960w, thumbs/atelier-icons-source-delighted-1254w.webp 1254w" sizes="(max-width:560px) 45vw, 196px" width="1254" height="1254" alt="深海女仆工坊表情包" loading="lazy" decoding="async" /></span>
+            <span class="n">3 张</span>
+            <span class="scap"><b>深海女仆工坊表情包</b><em>Small-tailqwq</em><span class="go"></span></span>
+          </summary>
+          <div class="grid series-grid">
+        <figure class="card" id="w-atelier-icons-source-delighted" data-type="meme" data-author="Small-tailqwq" data-solo="0" style="--ac:hsl(78 62% 66%)"
+           data-ct="na" data-src="GitHub"
+           data-series-key="manual:stem:meme:Small-tailqwq:深海女仆工坊表情包" data-series-title="深海女仆工坊表情包"
+           data-series-idx="1" data-series-n="3">
+        <a class="shot" href="community/atelier-icons-source-delighted.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/atelier-icons-source-delighted-1254w.webp" data-orig="community/atelier-icons-source-delighted.webp"
+           data-title="深海女仆工坊表情包 · 欣喜" data-desc="未说明" data-author="Small-tailqwq"
+           data-size="1254×1254" data-source="https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/icons/source/delighted.png"
+           data-issue="" data-license="CC BY-NC-SA 4.0"
+           data-type-label="表情包与梗图"
+           data-handmade="false">
+          <img src="thumbs/atelier-icons-source-delighted-960w.webp"
+               srcset="thumbs/atelier-icons-source-delighted-480w.webp 480w, thumbs/atelier-icons-source-delighted-960w.webp 960w, thumbs/atelier-icons-source-delighted-1254w.webp 1254w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1254" height="1254" alt="深海女仆工坊表情包 · 欣喜（作者：Small-tailqwq）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="meme" title="按类型筛选">表情包与梗图</i>
+          <i class="src-badge">GitHub</i>
+        </a>
+        <figcaption class="cap">
+          <b>深海女仆工坊表情包 · 欣喜</b><em class="by" data-author-click="Small-tailqwq" title="按作者筛选">Small-tailqwq</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-atelier-icons-source-determined" data-type="meme" data-author="Small-tailqwq" data-solo="0" style="--ac:hsl(78 62% 66%)"
+           data-ct="na" data-src="GitHub"
+           data-series-key="manual:stem:meme:Small-tailqwq:深海女仆工坊表情包" data-series-title="深海女仆工坊表情包"
+           data-series-idx="2" data-series-n="3">
+        <a class="shot" href="community/atelier-icons-source-determined.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/atelier-icons-source-determined-912w.webp" data-orig="community/atelier-icons-source-determined.webp"
+           data-title="深海女仆工坊表情包 · 坚定" data-desc="未说明" data-author="Small-tailqwq"
+           data-size="912×981" data-source="https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/icons/source/determined.png"
+           data-issue="" data-license="CC BY-NC-SA 4.0"
+           data-type-label="表情包与梗图"
+           data-handmade="false">
+          <img src="thumbs/atelier-icons-source-determined-912w.webp"
+               srcset="thumbs/atelier-icons-source-determined-480w.webp 480w, thumbs/atelier-icons-source-determined-912w.webp 912w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="912" height="981" alt="深海女仆工坊表情包 · 坚定（作者：Small-tailqwq）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="meme" title="按类型筛选">表情包与梗图</i>
+          <i class="src-badge">GitHub</i>
+        </a>
+        <figcaption class="cap">
+          <b>深海女仆工坊表情包 · 坚定</b><em class="by" data-author-click="Small-tailqwq" title="按作者筛选">Small-tailqwq</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-atelier-icons-source-sleepy" data-type="meme" data-author="Small-tailqwq" data-solo="0" style="--ac:hsl(78 62% 66%)"
+           data-ct="na" data-src="GitHub"
+           data-series-key="manual:stem:meme:Small-tailqwq:深海女仆工坊表情包" data-series-title="深海女仆工坊表情包"
+           data-series-idx="3" data-series-n="3">
+        <a class="shot" href="community/atelier-icons-source-sleepy.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/atelier-icons-source-sleepy-1254w.webp" data-orig="community/atelier-icons-source-sleepy.webp"
+           data-title="深海女仆工坊表情包 · 困倦" data-desc="未说明" data-author="Small-tailqwq"
+           data-size="1254×1254" data-source="https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/icons/source/sleepy.png"
+           data-issue="" data-license="CC BY-NC-SA 4.0"
+           data-type-label="表情包与梗图"
+           data-handmade="false">
+          <img src="thumbs/atelier-icons-source-sleepy-960w.webp"
+               srcset="thumbs/atelier-icons-source-sleepy-480w.webp 480w, thumbs/atelier-icons-source-sleepy-960w.webp 960w, thumbs/atelier-icons-source-sleepy-1254w.webp 1254w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1254" height="1254" alt="深海女仆工坊表情包 · 困倦（作者：Small-tailqwq）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="meme" title="按类型筛选">表情包与梗图</i>
+          <i class="src-badge">GitHub</i>
+        </a>
+        <figcaption class="cap">
+          <b>深海女仆工坊表情包 · 困倦</b><em class="by" data-author-click="Small-tailqwq" title="按作者筛选">Small-tailqwq</em>
+        </figcaption>
+      </figure>
+          </div>
+        </details>
+        </div>
+      </div>
       <div class="author-row" data-author="标准大气吖" data-type="meme">
         <header class="author-h" style="--ac:hsl(279 62% 66%)">
           <b>标准大气吖</b><span class="n">3 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/9" target="_blank" rel="noreferrer">投稿 ↗</a>
@@ -3868,7 +4296,7 @@
       </div>
     </section>
     <section class="atype" data-type="scene">
-      <h3 class="atype-h"><i class="dot" data-t="scene"></i>壁纸与场景<span class="n">16 件 · 4 位创作者</span></h3>
+      <h3 class="atype-h"><i class="dot" data-t="scene"></i>壁纸与场景<span class="n">20 件 · 5 位创作者</span></h3>
       <div class="author-row" data-author="nanashi-u" data-type="scene">
         <header class="author-h" style="--ac:hsl(38 62% 66%)">
           <b>nanashi-u</b><span class="n">9 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/82" target="_blank" rel="noreferrer">投稿 ↗</a>
@@ -4083,6 +4511,110 @@
         </details>
         </div>
       </div>
+      <div class="author-row" data-author="suzuran3191027868-bot" data-type="scene">
+        <header class="author-h" style="--ac:hsl(39 62% 66%)">
+          <b>suzuran3191027868-bot</b><span class="n">4 件</span>
+        </header>
+        <div class="series-shelf">
+        <details class="series" open data-series-key="manual:stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸" data-type="scene" data-author="suzuran3191027868-bot" style="--ac:hsl(39 62% 66%)">
+          <summary>
+            <span class="cover"><img src="thumbs/window-dawn-960w.webp" srcset="thumbs/window-dawn-480w.webp 480w, thumbs/window-dawn-960w.webp 960w, thumbs/window-dawn-1440w.webp 1440w" sizes="(max-width:560px) 45vw, 196px" width="1536" height="1024" alt="晴窗鲸语壁纸" loading="lazy" decoding="async" /></span>
+            <span class="n">4 张</span>
+            <span class="scap"><b>晴窗鲸语壁纸</b><em>suzuran3191027868-bot</em><span class="go"></span></span>
+          </summary>
+          <div class="grid series-grid">
+        <figure class="card" id="w-window-dawn" data-type="scene" data-author="suzuran3191027868-bot" data-solo="0" style="--ac:hsl(39 62% 66%)"
+           data-ct="ai" data-src="GitHub"
+           data-series-key="manual:stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸" data-series-title="晴窗鲸语壁纸"
+           data-series-idx="1" data-series-n="4">
+        <a class="shot" href="community/window-dawn.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/window-dawn-1440w.webp" data-orig="community/window-dawn.webp"
+           data-title="晴窗鲸语壁纸 · 晨曦" data-desc="AI 生成" data-author="suzuran3191027868-bot"
+           data-size="1536×1024" data-source="https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/dawn.webp"
+           data-issue="" data-license="CC BY-NC-SA 4.0"
+           data-type-label="壁纸与场景"
+           data-handmade="false">
+          <img src="thumbs/window-dawn-960w.webp"
+               srcset="thumbs/window-dawn-480w.webp 480w, thumbs/window-dawn-960w.webp 960w, thumbs/window-dawn-1440w.webp 1440w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1536" height="1024" alt="晴窗鲸语壁纸 · 晨曦（作者：suzuran3191027868-bot）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="scene" title="按类型筛选">壁纸与场景</i>
+          <i class="src-badge">GitHub</i>
+        </a>
+        <figcaption class="cap">
+          <b>晴窗鲸语壁纸 · 晨曦</b><em class="by" data-author-click="suzuran3191027868-bot" title="按作者筛选">suzuran3191027868-bot</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-window-day" data-type="scene" data-author="suzuran3191027868-bot" data-solo="0" style="--ac:hsl(39 62% 66%)"
+           data-ct="ai" data-src="GitHub"
+           data-series-key="manual:stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸" data-series-title="晴窗鲸语壁纸"
+           data-series-idx="2" data-series-n="4">
+        <a class="shot" href="community/window-day.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/window-day-1440w.webp" data-orig="community/window-day.webp"
+           data-title="晴窗鲸语壁纸 · 晴昼" data-desc="AI 生成" data-author="suzuran3191027868-bot"
+           data-size="1536×1024" data-source="https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/day.webp"
+           data-issue="" data-license="CC BY-NC-SA 4.0"
+           data-type-label="壁纸与场景"
+           data-handmade="false">
+          <img src="thumbs/window-day-960w.webp"
+               srcset="thumbs/window-day-480w.webp 480w, thumbs/window-day-960w.webp 960w, thumbs/window-day-1440w.webp 1440w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1536" height="1024" alt="晴窗鲸语壁纸 · 晴昼（作者：suzuran3191027868-bot）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="scene" title="按类型筛选">壁纸与场景</i>
+          <i class="src-badge">GitHub</i>
+        </a>
+        <figcaption class="cap">
+          <b>晴窗鲸语壁纸 · 晴昼</b><em class="by" data-author-click="suzuran3191027868-bot" title="按作者筛选">suzuran3191027868-bot</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-window-night" data-type="scene" data-author="suzuran3191027868-bot" data-solo="0" style="--ac:hsl(39 62% 66%)"
+           data-ct="ai" data-src="GitHub"
+           data-series-key="manual:stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸" data-series-title="晴窗鲸语壁纸"
+           data-series-idx="3" data-series-n="4">
+        <a class="shot" href="community/window-night.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/window-night-1440w.webp" data-orig="community/window-night.webp"
+           data-title="晴窗鲸语壁纸 · 星夜" data-desc="AI 生成" data-author="suzuran3191027868-bot"
+           data-size="1536×1024" data-source="https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/night.webp"
+           data-issue="" data-license="CC BY-NC-SA 4.0"
+           data-type-label="壁纸与场景"
+           data-handmade="false">
+          <img src="thumbs/window-night-960w.webp"
+               srcset="thumbs/window-night-480w.webp 480w, thumbs/window-night-960w.webp 960w, thumbs/window-night-1440w.webp 1440w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1536" height="1024" alt="晴窗鲸语壁纸 · 星夜（作者：suzuran3191027868-bot）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="scene" title="按类型筛选">壁纸与场景</i>
+          <i class="src-badge">GitHub</i>
+        </a>
+        <figcaption class="cap">
+          <b>晴窗鲸语壁纸 · 星夜</b><em class="by" data-author-click="suzuran3191027868-bot" title="按作者筛选">suzuran3191027868-bot</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-window-sunset" data-type="scene" data-author="suzuran3191027868-bot" data-solo="0" style="--ac:hsl(39 62% 66%)"
+           data-ct="ai" data-src="GitHub"
+           data-series-key="manual:stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸" data-series-title="晴窗鲸语壁纸"
+           data-series-idx="4" data-series-n="4">
+        <a class="shot" href="community/window-sunset.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/window-sunset-1440w.webp" data-orig="community/window-sunset.webp"
+           data-title="晴窗鲸语壁纸 · 黄昏" data-desc="AI 生成" data-author="suzuran3191027868-bot"
+           data-size="1536×1024" data-source="https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/sunset.webp"
+           data-issue="" data-license="CC BY-NC-SA 4.0"
+           data-type-label="壁纸与场景"
+           data-handmade="false">
+          <img src="thumbs/window-sunset-960w.webp"
+               srcset="thumbs/window-sunset-480w.webp 480w, thumbs/window-sunset-960w.webp 960w, thumbs/window-sunset-1440w.webp 1440w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1536" height="1024" alt="晴窗鲸语壁纸 · 黄昏（作者：suzuran3191027868-bot）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="scene" title="按类型筛选">壁纸与场景</i>
+          <i class="src-badge">GitHub</i>
+        </a>
+        <figcaption class="cap">
+          <b>晴窗鲸语壁纸 · 黄昏</b><em class="by" data-author-click="suzuran3191027868-bot" title="按作者筛选">suzuran3191027868-bot</em>
+        </figcaption>
+      </figure>
+          </div>
+        </details>
+        </div>
+      </div>
       <div class="author-row" data-author="YAKUYAKX" data-type="scene">
         <header class="author-h" style="--ac:hsl(20 62% 66%)">
           <b>YAKUYAKX</b><span class="n">3 件</span> <a class="src" href="https://github.com/TreapGoGo/deepseek-whale-girl/issues/32" target="_blank" rel="noreferrer">投稿 ↗</a>
@@ -4269,7 +4801,7 @@
       </div>
     </section>
     <div class="solo-wall">
-      <div class="solo-h">其他创作者（各 1 件）· 36 位</div>
+      <div class="solo-h">其他创作者（各 1 件）· 37 位</div>
       <div class="grid grid-solo">
         <figure class="card" id="w-issue-94-01" data-type="sheet" data-author="yuzuriwalnori" data-solo="1" style="--ac:hsl(309 62% 66%)"
            data-ct="ai" data-src="社区 #94"
@@ -4335,28 +4867,6 @@
         </a>
         <figcaption class="cap">
           <b>三视图较详细版 · 角色三视图与配色</b><em class="by" data-author-click="稀饭&amp;GPT（辅助）" title="按作者筛选">稀饭&amp;GPT（辅助）</em>
-        </figcaption>
-      </figure>
-        <figure class="card" id="w-issue-89-01" data-type="sheet" data-author="邦多利素世" data-solo="1" style="--ac:hsl(301 62% 66%)"
-           data-ct="ai" data-src="社区 #89"
-           data-series-key="" data-series-title=""
-           data-series-idx="0" data-series-n="0">
-        <a class="shot" href="community/issue-89-01.webp" target="_blank" rel="noreferrer"
-           data-full="thumbs/issue-89-01-1920w.webp" data-orig="community/issue-89-01.webp"
-           data-title="小肥鱼常服 · 三视图" data-desc="ai" data-author="邦多利素世"
-           data-size="2560×1429" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/89"
-           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/89" data-license="CC BY-NC-SA 4.0"
-           data-type-label="设定与参考"
-           data-handmade="false">
-          <img src="thumbs/issue-89-01-960w.webp"
-               srcset="thumbs/issue-89-01-480w.webp 480w, thumbs/issue-89-01-960w.webp 960w, thumbs/issue-89-01-1440w.webp 1440w, thumbs/issue-89-01-1920w.webp 1920w"
-               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
-               width="2560" height="1429" alt="小肥鱼常服 · 三视图（作者：邦多利素世）" loading="lazy" decoding="async" />
-          <i class="type-pill" data-t="sheet" title="按类型筛选">设定与参考</i>
-          <i class="src-badge">社区 #89</i>
-        </a>
-        <figcaption class="cap">
-          <b>小肥鱼常服 · 三视图</b><em class="by" data-author-click="邦多利素世" title="按作者筛选">邦多利素世</em>
         </figcaption>
       </figure>
         <figure class="card" id="w-issue-100-01" data-type="character" data-author="2293716689" data-solo="1" style="--ac:hsl(314 62% 66%)"
@@ -4667,6 +5177,28 @@
           <b>今天的鲸鱼娘也在努力摸鱼</b><em class="by" data-author-click="sbbx" title="按作者筛选">sbbx</em>
         </figcaption>
       </figure>
+        <figure class="card" id="w-window-mini" data-type="character" data-author="suzuran3191027868-bot" data-solo="1" style="--ac:hsl(39 62% 66%)"
+           data-ct="ai" data-src="GitHub"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/window-mini.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/window-mini-1254w.webp" data-orig="community/window-mini.webp"
+           data-title="晴窗鲸语 · 探头头像" data-desc="AI 生成" data-author="suzuran3191027868-bot"
+           data-size="1254×1254" data-source="https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/mini.webp"
+           data-issue="" data-license="CC BY-NC-SA 4.0"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/window-mini-960w.webp"
+               srcset="thumbs/window-mini-480w.webp 480w, thumbs/window-mini-960w.webp 960w, thumbs/window-mini-1254w.webp 1254w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1254" height="1254" alt="晴窗鲸语 · 探头头像（作者：suzuran3191027868-bot）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">GitHub</i>
+        </a>
+        <figcaption class="cap">
+          <b>晴窗鲸语 · 探头头像</b><em class="by" data-author-click="suzuran3191027868-bot" title="按作者筛选">suzuran3191027868-bot</em>
+        </figcaption>
+      </figure>
         <figure class="card" id="w-issue-47-01" data-type="character" data-author="wsseieiei" data-solo="1" style="--ac:hsl(41 62% 66%)"
            data-ct="ai" data-src="社区 #47"
            data-series-key="" data-series-title=""
@@ -4885,6 +5417,28 @@
         </a>
         <figcaption class="cap">
           <b>云海妖鲸</b><em class="by" data-author-click="时运tk" title="按作者筛选">时运tk</em>
+        </figcaption>
+      </figure>
+        <figure class="card" id="w-issue-111-02" data-type="character" data-author="渡（DSH），账号 @ZSX-114514" data-solo="1" style="--ac:hsl(293 62% 66%)"
+           data-ct="ai" data-src="社区 #111"
+           data-series-key="" data-series-title=""
+           data-series-idx="0" data-series-n="0">
+        <a class="shot" href="community/issue-111-02.webp" target="_blank" rel="noreferrer"
+           data-full="thumbs/issue-111-02-960w.webp" data-orig="community/issue-111-02.webp"
+           data-title="鲸鱼娘 · 推箱子（修正版）" data-desc="AI 生成" data-author="渡（DSH），账号 @ZSX-114514"
+           data-size="1024×1536" data-source="https://github.com/TreapGoGo/deepseek-whale-girl/issues/111#issuecomment-7101493700"
+           data-issue="https://github.com/TreapGoGo/deepseek-whale-girl/issues/111" data-license="CC BY-NC-SA 4.0"
+           data-type-label="立绘与插画"
+           data-handmade="false">
+          <img src="thumbs/issue-111-02-960w.webp"
+               srcset="thumbs/issue-111-02-480w.webp 480w, thumbs/issue-111-02-960w.webp 960w"
+               sizes="(max-width:560px) calc((100vw - 46px) / 2), (max-width:693px) calc(50vw - 25px), (max-width:1101px) calc(33.33vw - 22px), (max-width:1320px) calc(25vw - 25.5px), 305px"
+               width="1024" height="1536" alt="鲸鱼娘 · 推箱子（修正版）（作者：渡（DSH），账号 @ZSX-114514）" loading="lazy" decoding="async" />
+          <i class="type-pill" data-t="character" title="按类型筛选">立绘与插画</i>
+          <i class="src-badge">社区 #111</i>
+        </a>
+        <figcaption class="cap">
+          <b>鲸鱼娘 · 推箱子（修正版）</b><em class="by" data-author-click="渡（DSH），账号 @ZSX-114514" title="按作者筛选">渡（DSH），账号 @ZSX-114514</em>
         </figcaption>
       </figure>
         <figure class="card" id="w-issue-34-01" data-type="character" data-author="百事都不通" data-solo="1" style="--ac:hsl(308 62% 66%)"
@@ -5970,30 +6524,6 @@
     }
   });
 
-  // 实际下载量（Resource Timing）—— 仅作展示，不影响布局
-  function updateLive() {
-    try {
-      var res = performance.getEntriesByType("resource");
-      var bytes = 0, images = 0;
-      res.forEach(function (r) {
-        if (/\.webp$/i.test(r.name)) { bytes += r.transferSize || r.encodedBodySize || 0; images++; }
-      });
-      setStat(
-        "stat-live",
-        bytes > 0 ? " · 本次已加载 " + (bytes / 1024).toFixed(0) + " KB / " + images + " 张展示图" : ""
-      );
-    } catch (e) { /* Resource Timing 不可用时静默跳过 */ }
-  }
-
-  // load 事件时懒加载的图片往往还没开始下载，Resource Timing 里一张图都没有。
-  // 用 PerformanceObserver 盯着资源完成事件，才能实时反映"已加载多少"。
-  function watchDownloads() {
-    try {
-      var po = new PerformanceObserver(function () { updateLive(); });
-      po.observe({ type: "resource", buffered: true });
-    } catch (e) { /* 浏览器不支持则退回 load 时的单次采样 */ }
-  }
-
   /* ---------------------------------------------------------- 主题 */
 
   var THEME_KEY = "dsg-theme";
@@ -6034,87 +6564,45 @@
   /* ---------------------------------------------------------- 瀑布流布局 */
 
   /* 行高 1px、row-gap 0，竖直间距靠 span 多留的行数制造 */
-  var ROW_GAP_PX = 18;
-  var MAX_WRAP = 1320;
-
-  /* 列宽完全由 CSS 变量算出来：脚本读 --grid-min / --grid-gap / --grid-cols /
-     --wrap-pad，样式表读同一组变量，两边永远对得上。
-     旧实现用 getBoundingClientRect() 量每张卡片说明区的高度，一页要量几百次，
-     是首屏卡顿的主因；而且给离屏内容加 content-visibility:auto 之后，
-     被跳过的子树根本没有盒子，量不出来 —— 改成纯算术，零 DOM 读取。 */
-  function layoutMetrics() {
-    var cs = window.getComputedStyle(doc.documentElement);
-    function num(name, fallback) {
-      var v = parseFloat(cs.getPropertyValue(name));
-      return isNaN(v) ? fallback : v;
-    }
-    var min = num("--grid-min", 250);
-    var gap = num("--grid-gap", 18);
-    var pad = num("--wrap-pad", 48);
-    var colsVar = (cs.getPropertyValue("--grid-cols") || "auto").trim();
-    var width = Math.min(MAX_WRAP, doc.documentElement.clientWidth) - pad;
-    if (!(width > 0)) width = Math.min(MAX_WRAP, doc.documentElement.clientWidth) || 320;
-    var cols;
-    if (colsVar !== "auto") {
-      cols = parseInt(colsVar, 10) || 1;
-    } else {
-      cols = Math.max(1, Math.floor((width + gap) / (min + gap)));
-    }
-    var colW = (width - gap * (cols - 1)) / cols;
-    return { colW: colW, cols: cols };
-  }
-
-  /* 说明区高度是固定值（--cap-h），卡片占位就能直接算出来：
-     图片高 = 内容宽 / 宽高比；卡片 = 1px 上边框 + 图片 + 1px 图片下边框
-     + 说明区 + 1px 下边框；行跨度再留 ROW_GAP_PX 作为视觉间距。 */
-  function layoutAll(force) {
-    var m = layoutMetrics();
-    var colW = m.colW;
-    if (!(colW > 0)) return;
-    var contentW = colW - 2;              // 卡片左右各 1px 边框
-    if (contentW <= 0) contentW = colW;
-
-    // --- 读：所有网格的说明区高度（固定值，一次读完） ---
-    var metas = [];
-    for (var g = 0; g < grids.length; g++) {
-      var grid = grids[g];
-      var capH = parseFloat(window.getComputedStyle(grid).getPropertyValue("--cap-h"));
-      if (isNaN(capH) || capH <= 0) capH = 161;
-      metas.push([grid, capH]);
-    }
-
-    // --- 写：aspect-ratio 与跨行数 ---
-    for (var g2 = 0; g2 < metas.length; g2++) {
-      var grid2 = metas[g2][0];
-      var capH2 = metas[g2][1];
-      grid2.classList.add("masonry");
-      var cards = grid2.children;
-      for (var i = 0; i < cards.length; i++) {
-        var card = cards[i];
-        if (card.style.display === "none") continue;   // 被筛选隐藏的卡片不参与瀑布流
+  /* 同一帧先读所有网格尺寸再写卡片跨度。系列内有额外边距，需按实际宽度计算。 */
+  var layoutFrame = 0;
+  function layoutAll() {
+    layoutFrame = 0;
+    var metrics = grids.concat(myGrids).map(function (grid) {
+      if (grid.closest("#p-sheets, #p-wallpaper")) return null;
+      var width = grid.getBoundingClientRect().width;
+      if (!width) return null;
+      var css = getComputedStyle(grid);
+      var gap = parseFloat(css.columnGap);
+      var min = parseFloat(css.getPropertyValue("--grid-min"));
+      var cols = parseInt(css.getPropertyValue("--grid-cols"), 10) ||
+        Math.max(1, Math.floor((width + gap) / (min + gap)));
+      return { grid: grid, width: (width - gap * (cols - 1)) / cols - 2,
+        gap: gap, cap: parseFloat(css.getPropertyValue("--cap-h")) };
+    });
+    metrics.forEach(function (m) {
+      if (!m) return;
+      m.grid.classList.add("masonry");
+      Array.prototype.forEach.call(m.grid.children, function (card) {
+        if (card.style.display === "none") return;
         var img = card.querySelector("img");
-        if (!img) continue;
-        var w = parseInt(img.getAttribute("width"), 10) || 0;
-        var h = parseInt(img.getAttribute("height"), 10) || 0;
-        if (!w || !h) continue;
+        if (!img) return;
+        var w = +img.getAttribute("width"), h = +img.getAttribute("height");
+        if (!w || !h) return;
         img.style.aspectRatio = w + " / " + h;
-        var shotH = contentW / (w / h);
-        card.style.gridRowEnd = "span " + (Math.ceil(shotH + capH2 + 3) + ROW_GAP_PX);
-      }
-    }
+        card.style.gridRowEnd = "span " + (Math.ceil(m.width * h / w + m.cap + 3) + m.gap);
+      });
+    });
   }
-
-  /* 合并同一帧内的多次重排请求 */
-  function schedule() {
-    if (window.requestAnimationFrame) requestAnimationFrame(function () { layoutAll(false); });
-    else layoutAll(false);
+  function relayout() {
+    if (!layoutFrame) layoutFrame = requestAnimationFrame(layoutAll);
   }
 
   var resizeTimer = null;
   window.addEventListener("resize", function () {
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      layoutAll(true);
+      relayout();
       // 灯箱开着的话，按新视口重新适配图片尺寸
       if (lb.classList.contains("on") && lbImg.naturalWidth) {
         baseW = baseH = 0;
@@ -6123,22 +6611,6 @@
       }
     }, 120);
   });
-
-  // 字体加载完成会改变 caption 高度，需要重排
-  if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) {
-    doc.fonts.ready.then(schedule);
-  }
-  window.addEventListener("load", function () {
-    schedule();
-    updateLive();
-  });
-  watchDownloads();
-  var liveTimer = null;
-  window.addEventListener("scroll", function () {
-    if (liveTimer) clearTimeout(liveTimer);
-    liveTimer = setTimeout(updateLive, 400);
-  }, { passive: true });
-  schedule();
 
   /* ---------------------------------------------------------- 视图 / 筛选（v2 · 契约 page-ux-redesign） */
   /* 页面级筛选：来源 / 类型 / 平铺三种浏览方式 + 类型 + 创作方式 + 作者 + 搜索。
@@ -6174,7 +6646,7 @@
   var fstate = { mode: "source", type: initialUrlState.type, author: initialUrlState.author, q: queryText.toLowerCase() };
   var searchInput = null, resultStatus = null, searchEditStarted = false;
   var myGrids = [];
-  var totop, seriesToggle, lastQ = "";
+  var totop, seriesToggle;
 
   function syncUrl(replace) {
     var url = new URL(window.location.href);
@@ -6222,7 +6694,12 @@
     h.appendChild(el2("i", "dot")).setAttribute("data-t", t);
     h.appendChild(doc.createTextNode(TYPE_LABEL[t]));
     h.appendChild(el2("span", "n", ""));
-    sec.appendChild(h); typeView.appendChild(sec);
+    sec.appendChild(h);
+    var wall = el2("div", "solo-wall");
+    wall.appendChild(el2("div", "solo-h", "其他创作者"));
+    wall.appendChild(el2("div", "grid grid-solo"));
+    sec.appendChild(wall);
+    typeView.appendChild(sec);
   });
 
   /* 搬家记录：单元 → 家。还原时按记录顺序 append，次序不变 */
@@ -6242,9 +6719,13 @@
     }
   }
 
-  var staticRowsBuilt = false;
+  var staticRowsBuilt = false, staticRows = new Map();
   function buildStaticRows() {
-    if (staticRowsBuilt) return; staticRowsBuilt = true;
+    if (staticRowsBuilt) {
+      staticRows.forEach(function (grid, card) { grid.appendChild(card); });
+      return;
+    }
+    staticRowsBuilt = true;
     var groups = {};
     allCards.forEach(function (c) {
       if (c.closest("#p-gallery")) return;   /* 社区卡片随作者栏整栏搬 */
@@ -6260,12 +6741,16 @@
       h.appendChild(el2("b", null, a)); h.appendChild(el2("span", "n", cards2.length + " 件"));
       row.appendChild(h);
       var g = el2("div", "grid grid-author"); row.appendChild(g); myGrids.push(g);
-      cards2.forEach(function (c) { g.appendChild(c); });
+      cards2.forEach(function (c) { staticRows.set(c, g); g.appendChild(c); });
       sec.appendChild(row);
     });
   }
   function enterType() {
     buildStaticRows();
+    $all("#view-author .solo-wall .card").forEach(function (card) {
+      var group = doc.getElementById("t-" + card.dataset.type);
+      if (group) group.querySelector(".grid-solo").appendChild(card);
+    });
     /* 作者栏可能在类型分组里，也可能在末尾「作者未知」块里 —— 一律按 data-type 归位 */
     $all("#view-author .author-row").forEach(function (row) {
       var dst = doc.getElementById("t-" + row.getAttribute("data-type"));
@@ -6326,6 +6811,12 @@
     flatShelf.style.display = anyVisible(flatShelf) ? "" : "none";
 
     var filtering = !!(fstate.type || fstate.author || fstate.q);
+    doc.getElementById("recent").hidden = filtering || fstate.mode !== "source";
+    feedback.hidden = !filtering;
+    feedbackText.textContent = [fstate.author, TYPE_LABEL[fstate.type], shown + " 张作品"].filter(Boolean).join(" · ");
+    $all("[data-author-click]").forEach(function (by) {
+      by.setAttribute("aria-pressed", String(by.dataset.authorClick === fstate.author));
+    });
     body.classList.toggle("show-type", fstate.mode === "flat" || !!fstate.q);
     body.classList.toggle("show-src", fstate.mode !== "source");
     if (emptyState) emptyState.hidden = !(filtering && shown === 0);
@@ -6333,15 +6824,16 @@
       ? (shown ? "找到 " + shown + " 张符合条件的图片" : "没有找到符合条件的图片")
       : "显示全部 " + shown + " 张图片";
     relayout();
+    spy();
     if (scroll) {
       if (fstate.mode === "source" && !filtering) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "auto" });
       } else {
         var t = null;
         if (fstate.mode === "type") t = $all("#type-view .atype").filter(function (s) { return s.style.display !== "none"; })[0] || null;
         else if (fstate.mode === "source") t = $all("section.part").filter(function (s) { return s.style.display !== "none"; })[0] || null;
         if (!t) t = $all("details.series, .author-row, .solo-wall, #flat-view .card").filter(function (u) { return u.style.display !== "none" && u.offsetParent; })[0] || null;
-        if (t) t.scrollIntoView({ block: "start", behavior: "smooth" });
+        if (t) t.scrollIntoView({ block: "start", behavior: "auto" });
       }
     }
   }
@@ -6370,41 +6862,20 @@
     });
   }
 
-  /* ---------------- 自己的瀑布流（类型视图 / 平铺视图的新网格） ---------------- */
-  function layoutMine(list) {
-    var m = layoutMetrics(), colW = m.colW; if (!(colW > 0)) return;
-    var contentW = Math.max(colW - 2, 1);
-    list.forEach(function (grid) {
-      if (!grid.isConnected || !grid.offsetWidth) return;
-      grid.classList.add("masonry");
-      var capH = parseFloat(window.getComputedStyle(grid).getPropertyValue("--cap-h"));
-      if (isNaN(capH) || capH <= 0) capH = 87;
-      var cs = Array.prototype.slice.call(grid.children);
-      cs.forEach(function (k) { if (k.classList.contains("series")) k.style.gridRowEnd = "span 1"; });
-      cs.forEach(function (k) {
-        if (k.style.display === "none") return;
-        if (k.classList.contains("series")) { k.style.gridRowEnd = "span " + (Math.ceil(k.getBoundingClientRect().height) + ROW_GAP_PX); return; }
-        var img = k.querySelector("img"); if (!img) return;
-        var w = parseInt(img.getAttribute("width"), 10) || 0, h = parseInt(img.getAttribute("height"), 10) || 0; if (!w || !h) return;
-        img.style.aspectRatio = w + " / " + h;
-        k.style.gridRowEnd = "span " + (Math.ceil(contentW / (w / h) + capH + 3) + ROW_GAP_PX);
-      });
-    });
-  }
-  function relayout() {
-    window.dispatchEvent(new Event("resize"));            /* 复用原 resize → layoutAll(true) */
-    requestAnimationFrame(function () { layoutMine(myGrids); });
-  }
-
-  /* ---------------- 吸顶栏：筛选区（分区胶囊行已按用户要求移除） ---------------- */
+  /* 吸顶筛选栏 */
   var jump2 = doc.querySelector(".jump");
-  jump2.innerHTML = "";   /* 拆掉静态兜底胶囊（无 JS 时不运行到这里，兜底仍在） */
   function spy() {
     totop.classList.toggle("on", window.scrollY > window.innerHeight * 0.8);
     doc.documentElement.style.scrollPaddingTop = (jump2.offsetHeight + 10) + "px";
   }
 
   var pbar = el2("div", "pbar"); pbar.id = "pbar"; jump2.appendChild(pbar);
+  var feedback = el2("div", "filter-feedback");
+  var feedbackText = el2("span");
+  var clearButton = el2("button", null, "清除筛选 ×");
+  feedback.appendChild(feedbackText);
+  feedback.appendChild(clearButton);
+  feedback.hidden = true;
   function grp(label) { var g = el2("div", "grp"); if (label) g.appendChild(el2("span", "lbl", label)); return g; }
   function chip(group, kind, value, label, count, dotType) {
     var b = el2("button", "fchip"); b.type = "button"; b.setAttribute("data-kind", kind); b.setAttribute("data-value", value);
@@ -6419,7 +6890,7 @@
     /* 作者筛选行已删（用户定）：筛选条只有一行。
        作者仍可筛——点卡片上的署名即筛选（再点一次取消）。 */
     var prow1 = el2("div", "prow main");
-    pbar.appendChild(prow1);
+    pbar.appendChild(prow1); pbar.appendChild(feedback);
     var gMode = grp(); prow1.appendChild(gMode);
     var seg = el2("div", "fseg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "浏览方式");
     [["source", "按来源"], ["type", "按类型"], ["flat", "全部平铺"]].forEach(function (o) {
@@ -6462,13 +6933,13 @@
     inp.addEventListener("input", function () {
       queryText = inp.value.trim(); fstate.q = queryText.toLowerCase();
       syncUrl(searchEditStarted); searchEditStarted = true;
-      apply(!!fstate.q, true);
+      apply(!!fstate.q, true); syncSeriesToggle();
     });
     inp.addEventListener("blur", function () { searchEditStarted = false; });
   })();
 
   totop = el2("button", "totop", "↑ 顶部"); totop.type = "button"; totop.setAttribute("aria-label", "回到顶部");
-  totop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  totop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "auto" }); });
   body.appendChild(totop);
 
   /* 卡片上的作者名 / 类型标签点击即筛选 */
@@ -6486,17 +6957,35 @@
       setFilter("type", fstate.type === t ? "" : t);
     }
   });
-  if (emptyState) {
-    doc.getElementById("empty-clear").addEventListener("click", function () {
-      fstate.type = fstate.author = fstate.ct = fstate.q = ""; queryText = "";
-      if (searchInput) searchInput.value = "";
-      syncChips(); apply(true, true); syncUrl(false);
-    });
+  function clearFilters() {
+    fstate.type = fstate.author = fstate.q = queryText = "";
+    searchInput.value = "";
+    searchEditStarted = false;
+    syncChips(); apply(true, true); syncSeriesToggle(); syncUrl(false);
   }
+  clearButton.addEventListener("click", clearFilters);
+  if (emptyState) doc.getElementById("empty-clear").addEventListener("click", clearFilters);
+
+  $all("[data-author-click]").forEach(function (by) {
+    by.tabIndex = 0;
+    by.setAttribute("role", "button");
+    by.addEventListener("keydown", function (event) {
+      if (event.key === " " || event.key === "Enter") { event.preventDefault(); by.click(); }
+    });
+  });
+  $all(".sections a").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (fstate.mode === "source" && !fstate.type && !fstate.author && !fstate.q) return;
+      fstate.type = fstate.author = fstate.q = queryText = searchInput.value = "";
+      setMode("source", { scroll: false });
+    });
+  });
+
   /* 系列开合后重排内部网格 */
   $all("details.series").forEach(function (d) {
     d.addEventListener("toggle", function () {
-      var g = d.querySelector(".series-grid"); if (g) layoutMine([g]);
+      if (d.open) relayout();
       syncSeriesToggle();
     });
   });
@@ -6506,18 +6995,12 @@
     if (spyTimer) clearTimeout(spyTimer);
     spyTimer = setTimeout(spy, 90);
   }, { passive: true });
-  var rt2 = null;
-  window.addEventListener("resize", function () {
-    if (rt2) clearTimeout(rt2);
-    rt2 = setTimeout(function () { layoutMine(myGrids); spy(); }, 160);
-  });
+  if (window.ResizeObserver) new ResizeObserver(spy).observe(jump2);
+  else window.addEventListener("resize", spy);
   setMode(requestedMode, { history: false, scroll: false, announce: false });
   window.addEventListener("popstate", restoreUrlState);
-  window.addEventListener("load", function () { setTimeout(function () { layoutMine(myGrids); spy(); }, 250); });
 
   /* ---------------------------------------------------------- 灯箱 */
-  /* ---------------------------------------------------------- 灯箱 */
-
   var lb = doc.getElementById("lightbox");
   var lbImg = doc.getElementById("lb-img");
   var lbStage = doc.getElementById("lb-stage");
@@ -6539,14 +7022,18 @@
   function fitSize() {
     var nw = lbImg.naturalWidth || 1;
     var nh = lbImg.naturalHeight || 1;
-    var maxW = Math.max(200, lbStage.clientWidth - 152);
-    var maxH = Math.max(160, lbStage.clientHeight - 196);
+    var infoHeight = lb.querySelector(".lb-info").offsetHeight;
+    lbStage.style.paddingBottom = (infoHeight + 10) + "px";
+    var padding = getComputedStyle(lbStage);
+    var maxW = lbStage.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight);
+    var maxH = Math.max(60, lbStage.clientHeight - parseFloat(padding.paddingTop) - parseFloat(padding.paddingBottom));
     var s = Math.min(maxW / nw, maxH / nh, 1);
     baseW = nw * s;
     baseH = nh * s;
   }
 
   function applyZoom() {
+    lbImg.style.touchAction = actual || zoom > 1 ? "pan-x pan-y" : "pan-y";
     // 1:1 模式：按原始像素尺寸显示（不缩放到窗口），靠舞台滚动查看局部
     if (actual) {
       var nw = lbImg.naturalWidth;
@@ -6619,6 +7106,7 @@
     var orig = shot.getAttribute("data-orig") || "";
 
     lbImg.setAttribute("alt", title);
+    lbImg.style.touchAction = "pan-y";
     zoom = 1;
     baseW = baseH = 0;
     actual = false;
@@ -6635,7 +7123,16 @@
     var issueUrl = shot.getAttribute("data-issue") || "";
     var srcText = shot.getAttribute("data-source") || "";
     var lic = shot.getAttribute("data-license") || "";
-    lbMeta.title = [srcText, lic ? "许可：" + lic : ""].filter(Boolean).join("　");
+    if (lic) lbMeta.textContent += " · " + lic;
+    var sourceLink = doc.getElementById("lb-source");
+    if (!sourceLink) {
+      sourceLink = el2("a", null, "原始出处 ↗");
+      sourceLink.id = "lb-source";
+      sourceLink.target = "_blank"; sourceLink.rel = "noreferrer";
+      doc.getElementById("lb-issue").after(sourceLink);
+    }
+    sourceLink.hidden = !/^https?:\/\//i.test(srcText) || srcText === issueUrl;
+    if (!sourceLink.hidden) sourceLink.href = srcText;
     var issueLink = doc.getElementById("lb-issue");
     if (issueLink) {
       if (issueUrl) {
@@ -6654,6 +7151,8 @@
     }
 
     lb.classList.add("on");
+    syncLightboxExtra();
+    lbStage.scrollTo(0, 0);
     doc.body.style.overflow = "hidden";
     // 焦点移进对话框，否则 Tab 会遍历整页（实测要 60+ 次才够到关闭按钮）
     doc.getElementById("lb-close").focus();
@@ -6683,12 +7182,31 @@
     show(next);
   }
 
-  shots.forEach(function (shot, index) {
+  /* 按用户当前看到的顺序翻图，近期入口单独循环。 */
+  function openGallery(event, target, list) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (!target || list.indexOf(target) < 0) return;
+    event.preventDefault();
+    lastFocused = event.currentTarget;
+    shots = list;
+    show(shots.indexOf(target));
+  }
+  shots.forEach(function (shot) {
     shot.addEventListener("click", function (event) {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-      event.preventDefault();
-      lastFocused = shot;
-      show(index);
+      if (event.target.closest(".type-pill")) return;
+      openGallery(event, shot, $all(".shot").filter(function (node) {
+        return node.closest(".card").style.display !== "none" && !node.closest("details:not([open]), [hidden]");
+      }));
+    });
+  });
+  var recentLinks = $all(".recent-link");
+  var recentShots = recentLinks.map(function (link) {
+    var card = doc.getElementById(link.hash.slice(1));
+    return card && card.querySelector(".shot");
+  });
+  recentLinks.forEach(function (link, index) {
+    link.addEventListener("click", function (event) {
+      openGallery(event, recentShots[index], recentShots.filter(Boolean));
     });
   });
 
@@ -6720,7 +7238,8 @@
   // 触摸左右滑动切换
   var touchX = null, touchY = null;
   lb.addEventListener("touchstart", function (event) {
-    if (event.touches.length !== 1) return;
+    touchX = touchY = null;
+    if (event.touches.length !== 1 || actual || zoom > 1 || !lbStage.contains(event.target)) return;
     touchX = event.touches[0].clientX;
     touchY = event.touches[0].clientY;
   }, { passive: true });
@@ -6741,14 +7260,10 @@
   var lbSeriesLine = doc.getElementById("lb-series");
   var lbFilm = doc.getElementById("lb-film");
   var lbDl = doc.getElementById("lb-dl");
-  var lbCountEl = doc.getElementById("lb-count");
-
   function isCommunityCard(card) { return fileOf(card).indexOf("community/") === 0; }
 
   function syncLightboxExtra() {
-    var m = /^\s*(\d+)\s*\/\s*(\d+)/.exec(lbCountEl.textContent || "");
-    if (!m) return;
-    var idx = +m[1] - 1;
+    var idx = current;
     var shot = shots[idx];
     if (!shot) return;
     var card = shot.closest(".card");
@@ -6765,8 +7280,8 @@
       lbSeriesLine.textContent = "系列 · " + st + " · 第 " + card.getAttribute("data-series-idx") + " / " + card.getAttribute("data-series-n") + " 张";
       lbSeriesLine.hidden = false;
     } else lbSeriesLine.hidden = true;
-    /* 社区卡片的 data-desc 是创作方式原始值，统一成归一化标签 */
-    if (card && isCommunityCard(card) && lbDesc) lbDesc.textContent = CT_LABEL[ct] || lbDesc.textContent;
+    /* 创作方式已在徽标展示。 */
+    if (card && isCommunityCard(card) && lbDesc) lbDesc.textContent = "";
     var orig = shot.getAttribute("data-orig") || "", full = shot.getAttribute("data-full") || "";
     lbDl.href = orig || full || "#";
     lbDl.hidden = !(orig || full);
@@ -6780,6 +7295,7 @@
           var i2 = shots.indexOf(s2);
           if (i2 < 0) return;
           var b = doc.createElement("button"); b.type = "button";
+          b.setAttribute("aria-label", s2.dataset.title);
           if (i2 === idx) b.classList.add("on");
           var im = s2.querySelector("img");
           if (im) { var c2 = im.cloneNode(false); c2.setAttribute("alt", ""); b.appendChild(c2); }
@@ -6792,8 +7308,6 @@
       }
     } else lbFilm.hidden = true;
   }
-  new MutationObserver(syncLightboxExtra).observe(doc.getElementById("lb-title"), { childList: true, characterData: true, subtree: true });
-
   /* 双指缩放：缩放后舞台可滚动平移；单指左右滑动仍是切换 */
   var pinch = null;
   lb.addEventListener("touchmove", function (event) {

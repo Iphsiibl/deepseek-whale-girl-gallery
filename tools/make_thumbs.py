@@ -205,6 +205,26 @@ def clean_legacy() -> list[str]:
     return removed
 
 
+def cached_item(src: Path, group: str, cached: dict) -> dict | None:
+    """仅查文件状态。未变的原图及其完整展示档位不再交给 Pillow 解码。"""
+    item = cached.get(f"{group}/{src.name}")
+    if not item or not item.get("files"):
+        return None
+    stat = src.stat()
+    if item["origBytes"] != stat.st_size:
+        return None
+    if [f["w"] for f in item["files"]] != target_sizes(item["origW"]):
+        return None
+    for f in item["files"]:
+        try:
+            thumb = (DOCS_DIR / f["path"]).stat()
+        except FileNotFoundError:
+            return None
+        if thumb.st_size != f["bytes"] or thumb.st_mtime_ns < stat.st_mtime_ns:
+            return None
+    return item
+
+
 def build(force: bool, clean: bool) -> dict:
     if clean and THUMB_DIR.is_dir():
         # 逐个删除而不是 shutil.rmtree 一把梭：
@@ -218,6 +238,21 @@ def build(force: bool, clean: bool) -> dict:
     THUMB_DIR.mkdir(parents=True, exist_ok=True)
 
     sources = collect_sources()
+    previous = THUMB_DIR / "_manifest.json"
+    cached = {}
+    if previous.exists() and not force:
+        try:
+            old = json.loads(previous.read_text(encoding="utf-8"))
+            if (old["quality"], old["method"], old["sizes"]) == (QUALITY, METHOD, list(SIZES)):
+                cached = {item["src"]: item for item in old["items"]}
+            else:
+                force = True
+        except (ValueError, KeyError, TypeError):
+            force = True
+
+    def process(src: Path, group: str) -> dict:
+        return cached_item(src, group, cached) or make_one(src, group, force)
+
     items: list[dict] = []
     # Pillow 的编码在 C 层执行、编码时会释放 GIL，线程能真正并行。
     # 图一多（本作 150+ 张 × 4 档 ≈ 600 个文件），串行编码要十几分钟，
@@ -225,13 +260,13 @@ def build(force: bool, clean: bool) -> dict:
     workers = min(8, max(1, os.cpu_count() or 2))
     if len(sources) > 1 and workers > 1:
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            futures = [pool.submit(make_one, src, group, force) for group, src in sources]
+            futures = [pool.submit(process, src, group) for group, src in sources]
             for index, future in enumerate(futures, 1):
                 items.append(future.result())
                 if index % 25 == 0 or index == len(futures):
                     print(f"  已处理 {index}/{len(futures)} 张原图", flush=True)
     else:
-        items = [make_one(src, group, force) for group, src in sources]
+        items = [process(src, group) for group, src in sources]
     manifest = {
         "sizes": list(SIZES),
         "quality": QUALITY,

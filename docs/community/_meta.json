@@ -1,7 +1,7 @@
 {
  "source": "https://github.com/TreapGoGo/deepseek-whale-girl",
  "sourceLicense": "MIT（网站代码；作品许可逐件记录于 license 字段）",
- "manifestUpdated": "2026-11-16",
+ "manifestUpdated": "2026-12-26",
  "works": {
   "issue-31-01": {
    "id": "issue-31-01",
@@ -21,7 +21,8 @@
    "sha256": "dbb305a3f84a19f76b0a32d9e5294816ec0f34348a6ef73888632fb8c2e1f4b4",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-6a1006cd562bc4de6b427dea"
   },
   "issue-53-01": {
    "id": "issue-53-01",
@@ -46,7 +47,8 @@
     "n": 4,
     "idx": 1
    },
-   "series": "issue:character:才不是败犬:53"
+   "series": "issue:character:才不是败犬:53",
+   "imageId": "img-c9d93b53a600df8e0f36c539"
   },
   "issue-53-02": {
    "id": "issue-53-02",
@@ -71,7 +73,8 @@
     "n": 4,
     "idx": 2
    },
-   "series": "issue:character:才不是败犬:53"
+   "series": "issue:character:才不是败犬:53",
+   "imageId": "img-bc06033d890e58f5d3373672"
   },
   "issue-53-03": {
    "id": "issue-53-03",
@@ -96,7 +99,8 @@
     "n": 4,
     "idx": 3
    },
-   "series": "issue:character:才不是败犬:53"
+   "series": "issue:character:才不是败犬:53",
+   "imageId": "img-04d8e8836044b6d805935a81"
   },
   "issue-53-04": {
    "id": "issue-53-04",
@@ -121,7 +125,8 @@
     "n": 4,
     "idx": 4
    },
-   "series": "issue:character:才不是败犬:53"
+   "series": "issue:character:才不是败犬:53",
+   "imageId": "img-68ef084e482fad11f93c5d2a"
   },
   "issue-54-01": {
    "id": "issue-54-01",
@@ -141,7 +146,8 @@
    "sha256": "1ea7f69d131aa5287e7ccd93d18a3ee030136870c89df2eb3b65b6d1b26a9e9d",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-340d922f9fb6421f6251cbf6"
   },
   "issue-55-01": {
    "id": "issue-55-01",
@@ -166,7 +172,8 @@
     "n": 3,
     "idx": 1
    },
-   "series": "issue:character:SOFD_PX / SpaceOFDust_PX:55"
+   "series": "issue:character:SOFD_PX / SpaceOFDust_PX:55",
+   "imageId": "img-2949159ad34f803b605f0eda"
   },
   "issue-55-02": {
    "id": "issue-55-02",
@@ -191,7 +198,8 @@
     "n": 3,
     "idx": 2
    },
-   "series": "issue:character:SOFD_PX / SpaceOFDust_PX:55"
+   "series": "issue:character:SOFD_PX / SpaceOFDust_PX:55",
+   "imageId": "img-0fe4a4f2e3736b202f8c116a"
   },
   "issue-55-03": {
    "id": "issue-55-03",
@@ -216,7 +224,8 @@
     "n": 3,
     "idx": 3
    },
-   "series": "issue:character:SOFD_PX / SpaceOFDust_PX:55"
+   "series": "issue:character:SOFD_PX / SpaceOFDust_PX:55",
+   "imageId": "img-4b199144cb81f9d969071595"
   },
   "issue-56-01": {
    "id": "issue-56-01",
@@ -236,7 +245,8 @@
    "sha256": "6d9779dd2380b0b5065657ec623a36cb022ffd567af005fd02744cf853d5a275",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-9a031626cc6fc9c41040c61f"
   },
   "issue-57-01": {
    "id": "issue-57-01",
@@ -256,7 +266,8 @@
    "sha256": "209e50440fab9173384c7e6b3e04ae58c434153455f31aed1c11b8b0900fd6d5",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-20166fab4b7dc40b18092f0e"
   },
   "issue-60-01": {
    "id": "issue-60-01",
@@ -276,7 +287,8 @@
    "sha256": "a1bee9cb522550b1dfac8bea94536b5ecf5c7a478707023c7038c5c7ac57cc26",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-2e54022c3b36701486ad0c81"
   },
   "issue-60-02": {
    "id": "issue-60-02",
@@ -296,7 +308,8 @@
    "sha256": "41e47e0db637b090d607c9e8a6e5f3afda16bea7ba79f862e461dbeea7023715",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-64fa27b4d3e513b49ad4a0de"
   },
   "issue-62-01": {
    "id": "issue-62-01",
@@ -316,7 +329,8 @@
    "sha256": "75febec7eb812201e38b036b649e4a2e97fad9907418decc774933d15d23ccee",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-e11864033ac42b752e5781f9"
   },
   "issue-64-01": {
    "id": "issue-64-01",
@@ -336,7 +350,8 @@
    "sha256": "98b4ae6c8cdcfa82b85180907d020548af52603ebc581a22f522efeaa673b003",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-17462f9ba3b6b34fe1147cd4"
   },
   "issue-66-01": {
    "id": "issue-66-01",
@@ -361,7 +376,8 @@
     "n": 3,
     "idx": 1
    },
-   "series": "issue:sheet:世界猫 · 上游：ZipZipPipe / 上善无形:66"
+   "series": "issue:sheet:世界猫 · 上游：ZipZipPipe / 上善无形:66",
+   "imageId": "img-ab143c03e59d83814979fefa"
   },
   "issue-66-02": {
    "id": "issue-66-02",
@@ -386,7 +402,8 @@
     "n": 3,
     "idx": 2
    },
-   "series": "issue:sheet:世界猫 · 上游：ZipZipPipe / 上善无形:66"
+   "series": "issue:sheet:世界猫 · 上游：ZipZipPipe / 上善无形:66",
+   "imageId": "img-d29d7ec1dfbd737b81a7a69e"
   },
   "issue-66-03": {
    "id": "issue-66-03",
@@ -411,7 +428,8 @@
     "n": 3,
     "idx": 3
    },
-   "series": "issue:sheet:世界猫 · 上游：ZipZipPipe / 上善无形:66"
+   "series": "issue:sheet:世界猫 · 上游：ZipZipPipe / 上善无形:66",
+   "imageId": "img-5ce790d1e6ccba9971b9b0e8"
   },
   "issue-68-01": {
    "id": "issue-68-01",
@@ -431,7 +449,8 @@
    "sha256": "85e0bfe47a3510f055caf7a693f87818535100bb40ee2ffeecbd03a66e1364e8",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-36f44daba43740cdb280f184"
   },
   "issue-69-01": {
    "id": "issue-69-01",
@@ -451,7 +470,8 @@
    "sha256": "905aa2dcbb735a11977ac5412dfbebf3365a952c28c1677528159a7427acbd90",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-fd02be57fd7e755d95014f22"
   },
   "issue-72-01": {
    "id": "issue-72-01",
@@ -471,7 +491,8 @@
    "sha256": "d3da76e3d201a7e0b9fc5f070375ee1e0d09742e84fe778f7612505ebf2a7fa3",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-561a259eb349c246bbd9688b"
   },
   "issue-73-01": {
    "id": "issue-73-01",
@@ -491,7 +512,8 @@
    "sha256": "da223ca7d57d443b1d263f97548f45356f1de4e83e88ca1777996ad5ddc4d67f",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-d4f5944749d07924589b5044"
   },
   "issue-16-01": {
    "id": "issue-16-01",
@@ -511,7 +533,8 @@
    "sha256": "64cb7204d7095406b121aa442b9c9e87c24ffeafd6d640a2480d2f34a7af8887",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-30f4f745e349ee855493ae1d"
   },
   "issue-11-01": {
    "id": "issue-11-01",
@@ -531,7 +554,8 @@
    "sha256": "d118e4ebdc3c21c29fc0980665d66a0fa9d52fe576d34bdd3568f10d78c4106f",
    "type": "scene",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-15f681846abd670d330c7fa1"
   },
   "issue-12-01": {
    "id": "issue-12-01",
@@ -551,7 +575,8 @@
    "sha256": "e552ec514b5b007adbef478350275104e3bca7a6c1d47fedc3a895e8d2b75799",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-17dd30615b7f0407393b65ec"
   },
   "meme-01": {
    "id": "meme-01",
@@ -576,7 +601,8 @@
     "n": 25,
     "idx": 1
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-e69edf9a1abc904914f54e5d"
   },
   "meme-02": {
    "id": "meme-02",
@@ -601,7 +627,8 @@
     "n": 25,
     "idx": 2
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-f84f6f887b7790539adc7201"
   },
   "meme-03": {
    "id": "meme-03",
@@ -626,7 +653,8 @@
     "n": 25,
     "idx": 3
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-001263f6256b829f8ff7b840"
   },
   "meme-04": {
    "id": "meme-04",
@@ -651,7 +679,8 @@
     "n": 25,
     "idx": 4
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-a3f9fab689cff4868c28217a"
   },
   "meme-05": {
    "id": "meme-05",
@@ -676,7 +705,8 @@
     "n": 25,
     "idx": 5
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-403a372591d8576b59b49d04"
   },
   "meme-06": {
    "id": "meme-06",
@@ -701,7 +731,8 @@
     "n": 25,
     "idx": 6
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-d97b053543e142d76b4ea615"
   },
   "meme-07": {
    "id": "meme-07",
@@ -726,7 +757,8 @@
     "n": 25,
     "idx": 7
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-c9f35eff840e6a09d03ed45d"
   },
   "meme-08": {
    "id": "meme-08",
@@ -751,7 +783,8 @@
     "n": 25,
     "idx": 8
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-7cb583927e8490d8057440fc"
   },
   "meme-09": {
    "id": "meme-09",
@@ -776,7 +809,8 @@
     "n": 25,
     "idx": 9
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-796ad0d6dca5badd456a96ff"
   },
   "meme-10": {
    "id": "meme-10",
@@ -801,7 +835,8 @@
     "n": 25,
     "idx": 10
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-3e1c4f18b68edc6d31d47ac9"
   },
   "meme-11": {
    "id": "meme-11",
@@ -826,7 +861,8 @@
     "n": 25,
     "idx": 11
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-41dfd31952b9c8722d095ba1"
   },
   "meme-12": {
    "id": "meme-12",
@@ -851,7 +887,8 @@
     "n": 25,
     "idx": 12
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-3c6f15b83c0651ae2dfd336d"
   },
   "meme-13": {
    "id": "meme-13",
@@ -876,7 +913,8 @@
     "n": 25,
     "idx": 13
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-e0c3bd412510060ec69c351a"
   },
   "meme-14": {
    "id": "meme-14",
@@ -901,7 +939,8 @@
     "n": 25,
     "idx": 14
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-37a689118c3ea18abbde767d"
   },
   "meme-15": {
    "id": "meme-15",
@@ -926,7 +965,8 @@
     "n": 25,
     "idx": 15
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-5cdcd82f54ad19f9e85bd2bf"
   },
   "meme-16": {
    "id": "meme-16",
@@ -951,7 +991,8 @@
     "n": 25,
     "idx": 16
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-c99896765710dd83e0c1ec36"
   },
   "meme-17": {
    "id": "meme-17",
@@ -976,7 +1017,8 @@
     "n": 25,
     "idx": 17
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-a37382ff19aaab2a34ef93ac"
   },
   "meme-18": {
    "id": "meme-18",
@@ -1001,7 +1043,8 @@
     "n": 25,
     "idx": 18
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-3c1040bdf6da3dabe937eff7"
   },
   "meme-19": {
    "id": "meme-19",
@@ -1026,7 +1069,8 @@
     "n": 25,
     "idx": 19
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-4e65b5bd36eb9240a1643786"
   },
   "meme-20": {
    "id": "meme-20",
@@ -1051,7 +1095,8 @@
     "n": 25,
     "idx": 20
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-a6635fbea282b2eb646243d0"
   },
   "meme-21": {
    "id": "meme-21",
@@ -1076,7 +1121,8 @@
     "n": 25,
     "idx": 21
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-236412f8228ce706616e967f"
   },
   "meme-22": {
    "id": "meme-22",
@@ -1101,7 +1147,8 @@
     "n": 25,
     "idx": 22
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-4985c20ef8866ec3167305b6"
   },
   "meme-23": {
    "id": "meme-23",
@@ -1126,7 +1173,8 @@
     "n": 25,
     "idx": 23
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-4eaf87f95c28edffa097c59c"
   },
   "meme-24": {
    "id": "meme-24",
@@ -1151,7 +1199,8 @@
     "n": 25,
     "idx": 24
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-be3b0e5e23ab5213df71d711"
   },
   "meme-25": {
    "id": "meme-25",
@@ -1176,7 +1225,8 @@
     "n": 25,
     "idx": 25
    },
-   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图"
+   "series": "stem:meme:作者未知:鲸鱼娘社区二创梗图",
+   "imageId": "img-9903f0f3e0d9837eeacd89a1"
   },
   "meme-26": {
    "id": "meme-26",
@@ -1196,7 +1246,8 @@
    "sha256": "9986b25dc5f839a3db468d8c35ad7d061ca607ef2791ee76397f9d9ff75a4146",
    "type": "meme",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-b1e4fe7161eae18bcedc40aa"
   },
   "meme-27": {
    "id": "meme-27",
@@ -1216,7 +1267,8 @@
    "sha256": "ccc2b81e9618262b9f5534e71c20ad79a6fd8806a54722f5dc2f50031caa7374",
    "type": "meme",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-309a0d9ed1f37b37996c1d80"
   },
   "meme-28": {
    "id": "meme-28",
@@ -1236,7 +1288,8 @@
    "sha256": "4edf2ca45debc512d6908d117b1d9597fae502cbad9bfeef7afbff783a70bac3",
    "type": "meme",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-1cd2c32095ecc5e618aa322d"
   },
   "meme-29": {
    "id": "meme-29",
@@ -1256,7 +1309,8 @@
    "sha256": "1d0612d39326f7e34e2c6af9496e44aabd66d7c9761212ab21ae404ee5994ca9",
    "type": "meme",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-803c897064c1f6265b71c595"
   },
   "meme-30": {
    "id": "meme-30",
@@ -1276,7 +1330,8 @@
    "sha256": "50776d5522e9a2ec7921896f34a322affc1bc3feaecf1831fb5d8a21dad15bf6",
    "type": "meme",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-61cad770243d75e205fcef22"
   },
   "meme-31": {
    "id": "meme-31",
@@ -1296,7 +1351,8 @@
    "sha256": "7260c48384fcadbfd469feda940016354cdde2edcf79532478eebdcc7be5aedd",
    "type": "meme",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-cdabc1c4767fdca334b4ea04"
   },
   "meme-32": {
    "id": "meme-32",
@@ -1316,7 +1372,8 @@
    "sha256": "033aa6d6901915b51e1bdb8e278e46b56c8431737626588d9b09b6a238d1b992",
    "type": "meme",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-98d387970b5ca7a7b76cf946"
   },
   "meme-33": {
    "id": "meme-33",
@@ -1341,7 +1398,8 @@
     "n": 3,
     "idx": 1
    },
-   "series": "issue:meme:尘间_PX / SpaceOFDust_PX:4"
+   "series": "issue:meme:尘间_PX / SpaceOFDust_PX:4",
+   "imageId": "img-294a5936aecb3545015edd56"
   },
   "meme-34": {
    "id": "meme-34",
@@ -1366,7 +1424,8 @@
     "n": 3,
     "idx": 2
    },
-   "series": "issue:meme:尘间_PX / SpaceOFDust_PX:4"
+   "series": "issue:meme:尘间_PX / SpaceOFDust_PX:4",
+   "imageId": "img-71998f9fe69ee653545b93f5"
   },
   "meme-35": {
    "id": "meme-35",
@@ -1391,7 +1450,8 @@
     "n": 3,
     "idx": 3
    },
-   "series": "issue:meme:尘间_PX / SpaceOFDust_PX:4"
+   "series": "issue:meme:尘间_PX / SpaceOFDust_PX:4",
+   "imageId": "img-794a7275ec5d46c9f69a69d3"
   },
   "meme-36": {
    "id": "meme-36",
@@ -1411,7 +1471,8 @@
    "sha256": "cc2d9ba0cdc70d52e13ae498b59034146074b4cf60c2f0598a08ffcb54b860c3",
    "type": "meme",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-2a0abe98a8c016b16835cbc9"
   },
   "meme-37": {
    "id": "meme-37",
@@ -1431,7 +1492,8 @@
    "sha256": "b19f33b7dacc5ece6b415f69f6604bd7e8ca6bdd34a5316122af77e785fb709a",
    "type": "meme",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-9f08b08111be4b0c104eb0d0"
   },
   "meme-38": {
    "id": "meme-38",
@@ -1456,7 +1518,8 @@
     "n": 3,
     "idx": 1
    },
-   "series": "issue:meme:标准大气吖:9"
+   "series": "issue:meme:标准大气吖:9",
+   "imageId": "img-77423455b8fdcff337220eac"
   },
   "meme-39": {
    "id": "meme-39",
@@ -1481,7 +1544,8 @@
     "n": 3,
     "idx": 2
    },
-   "series": "issue:meme:标准大气吖:9"
+   "series": "issue:meme:标准大气吖:9",
+   "imageId": "img-c990fa41e29a0c092587df77"
   },
   "meme-40": {
    "id": "meme-40",
@@ -1506,7 +1570,8 @@
     "n": 3,
     "idx": 3
    },
-   "series": "issue:meme:标准大气吖:9"
+   "series": "issue:meme:标准大气吖:9",
+   "imageId": "img-5acab1e96cc365265fdbc5b0"
   },
   "issue-02-01": {
    "id": "issue-02-01",
@@ -1531,7 +1596,8 @@
     "n": 5,
     "idx": 1
    },
-   "series": "issue:character:hyq13886640:2"
+   "series": "issue:character:hyq13886640:2",
+   "imageId": "img-165c17cd977581b6ba5cfcf7"
   },
   "issue-02-02": {
    "id": "issue-02-02",
@@ -1556,7 +1622,8 @@
     "n": 5,
     "idx": 2
    },
-   "series": "issue:character:hyq13886640:2"
+   "series": "issue:character:hyq13886640:2",
+   "imageId": "img-55fdf422e1dbf38d3eebcd84"
   },
   "issue-02-03": {
    "id": "issue-02-03",
@@ -1581,7 +1648,8 @@
     "n": 5,
     "idx": 3
    },
-   "series": "issue:character:hyq13886640:2"
+   "series": "issue:character:hyq13886640:2",
+   "imageId": "img-ea5e59ddcd760123f45b2047"
   },
   "issue-02-04": {
    "id": "issue-02-04",
@@ -1606,7 +1674,8 @@
     "n": 5,
     "idx": 4
    },
-   "series": "issue:character:hyq13886640:2"
+   "series": "issue:character:hyq13886640:2",
+   "imageId": "img-e1fa5d2edacf8eb4ce2c3d95"
   },
   "issue-02-05": {
    "id": "issue-02-05",
@@ -1631,7 +1700,8 @@
     "n": 5,
     "idx": 5
    },
-   "series": "issue:character:hyq13886640:2"
+   "series": "issue:character:hyq13886640:2",
+   "imageId": "img-2dad25c92a2520aeb486ce99"
   },
   "issue-15-01": {
    "id": "issue-15-01",
@@ -1651,7 +1721,8 @@
    "sha256": "2badba75088a6b8e5f011f6adbf74281dfaa7e24b83b937bf64647522bf571c9",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-8af570d5aefb37e38bf8e4b4"
   },
   "issue-17-01": {
    "id": "issue-17-01",
@@ -1671,7 +1742,8 @@
    "sha256": "13ce86ce3bd67c6c77239408b290ccf89712d263ec288e4dc004081deeacfd2b",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-8595615ebbc37915aece793f"
   },
   "issue-18-01": {
    "id": "issue-18-01",
@@ -1691,7 +1763,8 @@
    "sha256": "b9b4432bcab01c63b6933e4a3c246e6c30f67075fc5f547bd03bc7b76e9013c3",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-0426cf12a864517ff510664d"
   },
   "issue-18-02": {
    "id": "issue-18-02",
@@ -1711,7 +1784,8 @@
    "sha256": "efa97c554298d9899a2d59949f27f6bf3d3ef164bdb946938ba0e03249aa0c26",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-306b7945f7b1b2b4a6790211"
   },
   "issue-19-01": {
    "id": "issue-19-01",
@@ -1731,7 +1805,8 @@
    "sha256": "044c75ec35c29874e8343faad04b1ef1c5591051d410e85443f1078d6201c12c",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-ec5a0608ca6c115bc2d35d18"
   },
   "issue-20-01": {
    "id": "issue-20-01",
@@ -1751,7 +1826,8 @@
    "sha256": "ee8173263bbb606c924700beb783157a5c9c52b09eef2834c2a94133c479d36b",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-7a8657980eb91e86edb974ad"
   },
   "issue-20-02": {
    "id": "issue-20-02",
@@ -1771,7 +1847,8 @@
    "sha256": "afd3ec310d05126a113082a1d4e867e84a714709b92340e8b647d59723d5ff1a",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-1ebb9dfcb85df51a4a0741c3"
   },
   "issue-21-01": {
    "id": "issue-21-01",
@@ -1791,7 +1868,8 @@
    "sha256": "901d4f39466eb2dfe89cf8533e6ee74ba3314b914951e2f0bbf8af096f5577a6",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-fb10ba4b1b975aa9c2719cf4"
   },
   "issue-23-01": {
    "id": "issue-23-01",
@@ -1811,7 +1889,8 @@
    "sha256": "bcab93486c536bb3369f9eeec64d46e142c8f750bba589c45cbc6350d3eacc92",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-b09a1db8aeadbf1b69921e9e"
   },
   "issue-25-01": {
    "id": "issue-25-01",
@@ -1831,7 +1910,8 @@
    "sha256": "973ccd741edc408b698e4aaecabe757bd6027a5d10281a6d373690a46aa18be6",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-7f30183c54d60eebcad60310"
   },
   "issue-26-02": {
    "id": "issue-26-02",
@@ -1856,7 +1936,8 @@
     "n": 8,
     "idx": 1
    },
-   "series": "issue:character:紫纹缃核:26"
+   "series": "issue:character:紫纹缃核:26",
+   "imageId": "img-cefd32ed946479e2da9d0e2d"
   },
   "issue-26-03": {
    "id": "issue-26-03",
@@ -1881,7 +1962,8 @@
     "n": 8,
     "idx": 2
    },
-   "series": "issue:character:紫纹缃核:26"
+   "series": "issue:character:紫纹缃核:26",
+   "imageId": "img-1540debc51a6037983cad2a8"
   },
   "issue-26-04": {
    "id": "issue-26-04",
@@ -1906,7 +1988,8 @@
     "n": 8,
     "idx": 3
    },
-   "series": "issue:character:紫纹缃核:26"
+   "series": "issue:character:紫纹缃核:26",
+   "imageId": "img-125066140bc8c1e0e0224382"
   },
   "issue-26-05": {
    "id": "issue-26-05",
@@ -1931,7 +2014,8 @@
     "n": 8,
     "idx": 4
    },
-   "series": "issue:character:紫纹缃核:26"
+   "series": "issue:character:紫纹缃核:26",
+   "imageId": "img-4fbdfdede9ea2d621f7e3375"
   },
   "issue-26-06": {
    "id": "issue-26-06",
@@ -1956,7 +2040,8 @@
     "n": 8,
     "idx": 5
    },
-   "series": "issue:character:紫纹缃核:26"
+   "series": "issue:character:紫纹缃核:26",
+   "imageId": "img-01acb68fe502d53cbce08f27"
   },
   "issue-26-07": {
    "id": "issue-26-07",
@@ -1981,7 +2066,8 @@
     "n": 8,
     "idx": 6
    },
-   "series": "issue:character:紫纹缃核:26"
+   "series": "issue:character:紫纹缃核:26",
+   "imageId": "img-039e08132bcae56f590e64bf"
   },
   "issue-26-08": {
    "id": "issue-26-08",
@@ -2006,7 +2092,8 @@
     "n": 8,
     "idx": 7
    },
-   "series": "issue:character:紫纹缃核:26"
+   "series": "issue:character:紫纹缃核:26",
+   "imageId": "img-56555bd119e6c533754d0b80"
   },
   "issue-26-09": {
    "id": "issue-26-09",
@@ -2031,7 +2118,8 @@
     "n": 8,
     "idx": 8
    },
-   "series": "issue:character:紫纹缃核:26"
+   "series": "issue:character:紫纹缃核:26",
+   "imageId": "img-378b09c9f0a3d18fb89ad7e2"
   },
   "issue-27-02": {
    "id": "issue-27-02",
@@ -2056,7 +2144,8 @@
     "n": 8,
     "idx": 1
    },
-   "series": "issue:character:紫纹缃核:27"
+   "series": "issue:character:紫纹缃核:27",
+   "imageId": "img-cadcd5860635b375c63e2975"
   },
   "issue-27-03": {
    "id": "issue-27-03",
@@ -2081,7 +2170,8 @@
     "n": 8,
     "idx": 2
    },
-   "series": "issue:character:紫纹缃核:27"
+   "series": "issue:character:紫纹缃核:27",
+   "imageId": "img-46e5d8a4413a38aaa85436ec"
   },
   "issue-27-04": {
    "id": "issue-27-04",
@@ -2106,7 +2196,8 @@
     "n": 8,
     "idx": 3
    },
-   "series": "issue:character:紫纹缃核:27"
+   "series": "issue:character:紫纹缃核:27",
+   "imageId": "img-7b31cf5bccd07f1b34453628"
   },
   "issue-27-05": {
    "id": "issue-27-05",
@@ -2131,7 +2222,8 @@
     "n": 8,
     "idx": 4
    },
-   "series": "issue:character:紫纹缃核:27"
+   "series": "issue:character:紫纹缃核:27",
+   "imageId": "img-182a44ff9c951418af5f006f"
   },
   "issue-27-06": {
    "id": "issue-27-06",
@@ -2156,7 +2248,8 @@
     "n": 8,
     "idx": 5
    },
-   "series": "issue:character:紫纹缃核:27"
+   "series": "issue:character:紫纹缃核:27",
+   "imageId": "img-8587f95731c9bda943ad950e"
   },
   "issue-27-07": {
    "id": "issue-27-07",
@@ -2181,7 +2274,8 @@
     "n": 8,
     "idx": 6
    },
-   "series": "issue:character:紫纹缃核:27"
+   "series": "issue:character:紫纹缃核:27",
+   "imageId": "img-2aeadfec4376edc66ea872f6"
   },
   "issue-27-08": {
    "id": "issue-27-08",
@@ -2206,7 +2300,8 @@
     "n": 8,
     "idx": 7
    },
-   "series": "issue:character:紫纹缃核:27"
+   "series": "issue:character:紫纹缃核:27",
+   "imageId": "img-4880d4e59bca4d4680cb7006"
   },
   "issue-27-09": {
    "id": "issue-27-09",
@@ -2231,7 +2326,8 @@
     "n": 8,
     "idx": 8
    },
-   "series": "issue:character:紫纹缃核:27"
+   "series": "issue:character:紫纹缃核:27",
+   "imageId": "img-9a41c34da61dfbe65fde2953"
   },
   "issue-29-01": {
    "id": "issue-29-01",
@@ -2251,7 +2347,8 @@
    "sha256": "3f8951192d8dd5051230faf3804540e5648678b16ddc786c0a2b433e5c15f523",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-19c52c8ab68fa1e6391004ea"
   },
   "issue-30-01": {
    "id": "issue-30-01",
@@ -2271,7 +2368,8 @@
    "sha256": "9fc6d1a43a252f49bed2589e97d553683fb1152e7d66f4ca534bc179248e4233",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-d6faca496602792c662d2824"
   },
   "issue-32-01": {
    "id": "issue-32-01",
@@ -2296,7 +2394,8 @@
     "n": 3,
     "idx": 1
    },
-   "series": "issue:scene:YAKUYAKX:32"
+   "series": "issue:scene:YAKUYAKX:32",
+   "imageId": "img-87d9884aa6e2760313f21a50"
   },
   "issue-32-02": {
    "id": "issue-32-02",
@@ -2316,7 +2415,8 @@
    "sha256": "801567ff12355d151f8d280dff37ebd2dc97736d0605d2b818e2dcce16913594",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-7bd19e6828cf6e8305229cca"
   },
   "issue-32-03": {
    "id": "issue-32-03",
@@ -2336,7 +2436,8 @@
    "sha256": "5e38439ff51b7056dc63cb3092e9038c7e051feb2044e5117c4704c5b1534571",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-7cca020cacb92069f7f976dd"
   },
   "issue-32-04": {
    "id": "issue-32-04",
@@ -2361,7 +2462,8 @@
     "n": 3,
     "idx": 2
    },
-   "series": "issue:scene:YAKUYAKX:32"
+   "series": "issue:scene:YAKUYAKX:32",
+   "imageId": "img-e62d1814edb3a7292f43f443"
   },
   "issue-32-05": {
    "id": "issue-32-05",
@@ -2386,7 +2488,8 @@
     "n": 3,
     "idx": 3
    },
-   "series": "issue:scene:YAKUYAKX:32"
+   "series": "issue:scene:YAKUYAKX:32",
+   "imageId": "img-bf115bcdce694387b2d7ef1c"
   },
   "issue-34-01": {
    "id": "issue-34-01",
@@ -2406,7 +2509,8 @@
    "sha256": "1ad6126707ed43ac502ec0f9e2ba27edb4bedba35a64852d80d6945afc7c310b",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-0164bd115b6c04cecea7fbac"
   },
   "issue-36-01": {
    "id": "issue-36-01",
@@ -2431,7 +2535,8 @@
     "n": 9,
     "idx": 1
    },
-   "series": "issue:sheet:JerryZRic:36"
+   "series": "issue:sheet:JerryZRic:36",
+   "imageId": "img-a22325025683e04499657725"
   },
   "issue-36-02": {
    "id": "issue-36-02",
@@ -2456,7 +2561,8 @@
     "n": 9,
     "idx": 2
    },
-   "series": "issue:sheet:JerryZRic:36"
+   "series": "issue:sheet:JerryZRic:36",
+   "imageId": "img-bf0265f2f563923a6a98b986"
   },
   "issue-36-03": {
    "id": "issue-36-03",
@@ -2481,7 +2587,8 @@
     "n": 9,
     "idx": 3
    },
-   "series": "issue:sheet:JerryZRic:36"
+   "series": "issue:sheet:JerryZRic:36",
+   "imageId": "img-95bc4cd594a3aabb0ed9e5d3"
   },
   "issue-36-04": {
    "id": "issue-36-04",
@@ -2506,7 +2613,8 @@
     "n": 9,
     "idx": 4
    },
-   "series": "issue:sheet:JerryZRic:36"
+   "series": "issue:sheet:JerryZRic:36",
+   "imageId": "img-0a4fae802f42241dd47b4716"
   },
   "issue-36-05": {
    "id": "issue-36-05",
@@ -2531,7 +2639,8 @@
     "n": 9,
     "idx": 5
    },
-   "series": "issue:sheet:JerryZRic:36"
+   "series": "issue:sheet:JerryZRic:36",
+   "imageId": "img-b9f3a0015ae119cace338804"
   },
   "issue-36-06": {
    "id": "issue-36-06",
@@ -2556,7 +2665,8 @@
     "n": 9,
     "idx": 6
    },
-   "series": "issue:sheet:JerryZRic:36"
+   "series": "issue:sheet:JerryZRic:36",
+   "imageId": "img-468b803c9600d7c4a556e110"
   },
   "issue-36-07": {
    "id": "issue-36-07",
@@ -2581,7 +2691,8 @@
     "n": 9,
     "idx": 7
    },
-   "series": "issue:sheet:JerryZRic:36"
+   "series": "issue:sheet:JerryZRic:36",
+   "imageId": "img-659426e9de499cd761038189"
   },
   "issue-36-08": {
    "id": "issue-36-08",
@@ -2606,7 +2717,8 @@
     "n": 9,
     "idx": 8
    },
-   "series": "issue:sheet:JerryZRic:36"
+   "series": "issue:sheet:JerryZRic:36",
+   "imageId": "img-00af585337a9f5e0994c3271"
   },
   "issue-36-09": {
    "id": "issue-36-09",
@@ -2631,7 +2743,8 @@
     "n": 9,
     "idx": 9
    },
-   "series": "issue:sheet:JerryZRic:36"
+   "series": "issue:sheet:JerryZRic:36",
+   "imageId": "img-a90a4e51f9e7ce7f83f377c2"
   },
   "issue-37-01": {
    "id": "issue-37-01",
@@ -2656,7 +2769,8 @@
     "n": 10,
     "idx": 1
    },
-   "series": "issue:character:AATINF:37"
+   "series": "issue:character:AATINF:37",
+   "imageId": "img-b2312f9953e40d8b0ed0f3e2"
   },
   "issue-37-02": {
    "id": "issue-37-02",
@@ -2681,7 +2795,8 @@
     "n": 10,
     "idx": 2
    },
-   "series": "issue:character:AATINF:37"
+   "series": "issue:character:AATINF:37",
+   "imageId": "img-2954d4a163b0b8e5e96aacad"
   },
   "issue-37-03": {
    "id": "issue-37-03",
@@ -2706,7 +2821,8 @@
     "n": 10,
     "idx": 3
    },
-   "series": "issue:character:AATINF:37"
+   "series": "issue:character:AATINF:37",
+   "imageId": "img-70f08627a8e6abf74fc9683e"
   },
   "issue-37-04": {
    "id": "issue-37-04",
@@ -2731,7 +2847,8 @@
     "n": 10,
     "idx": 4
    },
-   "series": "issue:character:AATINF:37"
+   "series": "issue:character:AATINF:37",
+   "imageId": "img-040d9a9d970f919bf98d1672"
   },
   "issue-37-05": {
    "id": "issue-37-05",
@@ -2756,7 +2873,8 @@
     "n": 10,
     "idx": 5
    },
-   "series": "issue:character:AATINF:37"
+   "series": "issue:character:AATINF:37",
+   "imageId": "img-2da9693dff5b59b2f296a32d"
   },
   "issue-37-06": {
    "id": "issue-37-06",
@@ -2781,7 +2899,8 @@
     "n": 10,
     "idx": 6
    },
-   "series": "issue:character:AATINF:37"
+   "series": "issue:character:AATINF:37",
+   "imageId": "img-c53839002331428bc891eab0"
   },
   "issue-37-07": {
    "id": "issue-37-07",
@@ -2806,7 +2925,8 @@
     "n": 10,
     "idx": 7
    },
-   "series": "issue:character:AATINF:37"
+   "series": "issue:character:AATINF:37",
+   "imageId": "img-0b9c688529c91a5f522baa74"
   },
   "issue-37-08": {
    "id": "issue-37-08",
@@ -2831,7 +2951,8 @@
     "n": 10,
     "idx": 8
    },
-   "series": "issue:character:AATINF:37"
+   "series": "issue:character:AATINF:37",
+   "imageId": "img-5e0fed488d76456727c68ac3"
   },
   "issue-37-09": {
    "id": "issue-37-09",
@@ -2856,7 +2977,8 @@
     "n": 10,
     "idx": 9
    },
-   "series": "issue:character:AATINF:37"
+   "series": "issue:character:AATINF:37",
+   "imageId": "img-19479127973da5562bc5f66e"
   },
   "issue-37-10": {
    "id": "issue-37-10",
@@ -2881,7 +3003,8 @@
     "n": 10,
     "idx": 10
    },
-   "series": "issue:character:AATINF:37"
+   "series": "issue:character:AATINF:37",
+   "imageId": "img-8496fe5085453fe966fa45a7"
   },
   "issue-37-11": {
    "id": "issue-37-11",
@@ -2901,7 +3024,8 @@
    "sha256": "8ccb1baa436604deeaa9ed457123828c007641bea4d4e8fe6c67cdfc4ccb7bef",
    "type": "scene",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-958bcd3c39865ca3070335d8"
   },
   "issue-37-12": {
    "id": "issue-37-12",
@@ -2921,7 +3045,8 @@
    "sha256": "e6ca3ff742ca363aa8d2bbcabd50864c4afe5f316f65fc6a58738fc7323fc478",
    "type": "scene",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-4a51730344141f69a3898a36"
   },
   "issue-38-01": {
    "id": "issue-38-01",
@@ -2941,7 +3066,8 @@
    "sha256": "06f40e03ba53ef474b4467a3e65e8d84a64ec4bc24bd889a70a489fd07d4df9a",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-64eb82d8470238f5dd7ae8e2"
   },
   "issue-39-01": {
    "id": "issue-39-01",
@@ -2961,7 +3087,8 @@
    "sha256": "f5ffd392e17162e2e4bcfb4256be98e3e9e9b692ad84c96c2ec5de1bdac4d672",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-ab39eac966869084edf173f9"
   },
   "issue-40-01": {
    "id": "issue-40-01",
@@ -2981,7 +3108,8 @@
    "sha256": "f685519209c24f9e18ebe7a1a10968ea4949a9543203131598daa6fe84282788",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-fcfcbf644c916ca54449222a"
   },
   "issue-41-01": {
    "id": "issue-41-01",
@@ -3001,7 +3129,8 @@
    "sha256": "ed0b1c9479709dca330a10ff596ab5ce1a5fb811eb6e2b0c00769883cf18a2fa",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-4e1bbe831c658f82ce69946b"
   },
   "issue-42-01": {
    "id": "issue-42-01",
@@ -3021,7 +3150,8 @@
    "sha256": "a95ea730cedfd053bdd66f15bd0f20d01650b33876feb2426c356bde2ea129a8",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-310a7916610f534643db9d39"
   },
   "issue-44-01": {
    "id": "issue-44-01",
@@ -3041,7 +3171,8 @@
    "sha256": "52e4094158edc0b1ce286e4400930e727633d8627b251503dc6372f2ad742eab",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-56aec368a68794b379a86c73"
   },
   "issue-46-01": {
    "id": "issue-46-01",
@@ -3066,7 +3197,8 @@
     "n": 10,
     "idx": 1
    },
-   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46"
+   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46",
+   "imageId": "img-ba9cc46b3f2785b45947644f"
   },
   "issue-46-02": {
    "id": "issue-46-02",
@@ -3091,7 +3223,8 @@
     "n": 10,
     "idx": 2
    },
-   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46"
+   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46",
+   "imageId": "img-dca2ac8bc494dfb7e75ab271"
   },
   "issue-46-03": {
    "id": "issue-46-03",
@@ -3116,7 +3249,8 @@
     "n": 10,
     "idx": 3
    },
-   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46"
+   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46",
+   "imageId": "img-923603e3a0d99c99c19b0f15"
   },
   "issue-46-04": {
    "id": "issue-46-04",
@@ -3141,7 +3275,8 @@
     "n": 10,
     "idx": 4
    },
-   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46"
+   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46",
+   "imageId": "img-69886623c30df8d96dd8c76e"
   },
   "issue-46-05": {
    "id": "issue-46-05",
@@ -3166,7 +3301,8 @@
     "n": 10,
     "idx": 5
    },
-   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46"
+   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46",
+   "imageId": "img-0af5209c4b0aafe784eb8d37"
   },
   "issue-46-06": {
    "id": "issue-46-06",
@@ -3191,7 +3327,8 @@
     "n": 10,
     "idx": 6
    },
-   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46"
+   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46",
+   "imageId": "img-b6e4cb89c6d1ed75b082bb92"
   },
   "issue-46-07": {
    "id": "issue-46-07",
@@ -3216,7 +3353,8 @@
     "n": 10,
     "idx": 7
    },
-   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46"
+   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46",
+   "imageId": "img-07e2e601c0c603859f61099f"
   },
   "issue-46-08": {
    "id": "issue-46-08",
@@ -3241,7 +3379,8 @@
     "n": 10,
     "idx": 8
    },
-   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46"
+   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46",
+   "imageId": "img-5b32828a9878bd0dbafdefcd"
   },
   "issue-46-09": {
    "id": "issue-46-09",
@@ -3266,7 +3405,8 @@
     "n": 10,
     "idx": 9
    },
-   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46"
+   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46",
+   "imageId": "img-febaa2e9de868791a7511728"
   },
   "issue-46-10": {
    "id": "issue-46-10",
@@ -3291,7 +3431,8 @@
     "n": 10,
     "idx": 10
    },
-   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46"
+   "series": "issue:character:夜殇35 · 原画来源：Fukuro袋子（Pixiv ID 4588267）:46",
+   "imageId": "img-a9139d9999472b19d794460d"
   },
   "issue-47-01": {
    "id": "issue-47-01",
@@ -3311,7 +3452,8 @@
    "sha256": "ff1a6fc24a4344cdea2b06caef93ff8d1f7ca97f8d07c423355d4d61780a29ba",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-b5f8fc9d1f8d426f7579a11e"
   },
   "issue-48-01": {
    "id": "issue-48-01",
@@ -3331,7 +3473,8 @@
    "sha256": "1209e308c84a04d30bd9369d31d0180f9e31cfb960f3bb012d15bcfe20325126",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-6b549167db23e9767c4f41b0"
   },
   "issue-50-01": {
    "id": "issue-50-01",
@@ -3351,7 +3494,8 @@
    "sha256": "c638710658d5fd26433f8ddd26f6dad7d28090bcbb71939585e1a34b57c044eb",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-efa1181ea527da3a31e3f423"
   },
   "issue-51-01": {
    "id": "issue-51-01",
@@ -3376,7 +3520,8 @@
     "n": 3,
     "idx": 1
    },
-   "series": "issue:character:辰楹:51"
+   "series": "issue:character:辰楹:51",
+   "imageId": "img-7d9bf67870141a483a3fc6e4"
   },
   "issue-51-02": {
    "id": "issue-51-02",
@@ -3401,7 +3546,8 @@
     "n": 3,
     "idx": 2
    },
-   "series": "issue:character:辰楹:51"
+   "series": "issue:character:辰楹:51",
+   "imageId": "img-782749ad0fa5b3a5f1e00e34"
   },
   "issue-51-03": {
    "id": "issue-51-03",
@@ -3426,7 +3572,8 @@
     "n": 3,
     "idx": 3
    },
-   "series": "issue:character:辰楹:51"
+   "series": "issue:character:辰楹:51",
+   "imageId": "img-4538a971600aad70bd84da98"
   },
   "issue-77-01": {
    "id": "issue-77-01",
@@ -3451,7 +3598,8 @@
     "n": 8,
     "idx": 1
    },
-   "series": "issue:character:SuzakuinAyaka:77"
+   "series": "issue:character:SuzakuinAyaka:77",
+   "imageId": "img-394c1ec0d2ae881eac199b8e"
   },
   "issue-77-02": {
    "id": "issue-77-02",
@@ -3476,7 +3624,8 @@
     "n": 8,
     "idx": 2
    },
-   "series": "issue:character:SuzakuinAyaka:77"
+   "series": "issue:character:SuzakuinAyaka:77",
+   "imageId": "img-7fd1ccfdb32f8fc1f6183ee2"
   },
   "issue-77-03": {
    "id": "issue-77-03",
@@ -3501,7 +3650,8 @@
     "n": 8,
     "idx": 3
    },
-   "series": "issue:character:SuzakuinAyaka:77"
+   "series": "issue:character:SuzakuinAyaka:77",
+   "imageId": "img-36dbef75eab7370dc263d9e2"
   },
   "issue-77-04": {
    "id": "issue-77-04",
@@ -3526,7 +3676,8 @@
     "n": 8,
     "idx": 4
    },
-   "series": "issue:character:SuzakuinAyaka:77"
+   "series": "issue:character:SuzakuinAyaka:77",
+   "imageId": "img-4b0100414b91ff5b0315f1c1"
   },
   "issue-77-05": {
    "id": "issue-77-05",
@@ -3551,7 +3702,8 @@
     "n": 8,
     "idx": 5
    },
-   "series": "issue:character:SuzakuinAyaka:77"
+   "series": "issue:character:SuzakuinAyaka:77",
+   "imageId": "img-62ea9aeee6558d198b45cb4b"
   },
   "issue-77-06": {
    "id": "issue-77-06",
@@ -3576,7 +3728,8 @@
     "n": 8,
     "idx": 6
    },
-   "series": "issue:character:SuzakuinAyaka:77"
+   "series": "issue:character:SuzakuinAyaka:77",
+   "imageId": "img-6f36ce7054f6606f9d236774"
   },
   "issue-77-07": {
    "id": "issue-77-07",
@@ -3596,7 +3749,8 @@
    "sha256": "4ded8104b79d17f39e55a398db59c59103dc26f2af49167d20b36434b26eec28",
    "type": "scene",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-a8de1fea68f16d511c9ed06a"
   },
   "issue-77-08": {
    "id": "issue-77-08",
@@ -3621,7 +3775,8 @@
     "n": 8,
     "idx": 7
    },
-   "series": "issue:character:SuzakuinAyaka:77"
+   "series": "issue:character:SuzakuinAyaka:77",
+   "imageId": "img-97bec1cf751475a547b52ac7"
   },
   "issue-77-09": {
    "id": "issue-77-09",
@@ -3646,7 +3801,8 @@
     "n": 8,
     "idx": 8
    },
-   "series": "issue:character:SuzakuinAyaka:77"
+   "series": "issue:character:SuzakuinAyaka:77",
+   "imageId": "img-a10c0839ea75027c8b6b2d78"
   },
   "issue-78-01": {
    "id": "issue-78-01",
@@ -3666,7 +3822,8 @@
    "sha256": "13c53368e1b029f569046e48a02ae8f3a8a01fec3aa41150554226653276185f",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-7873ca98dc7579ef39b342ea"
   },
   "issue-79-01": {
    "id": "issue-79-01",
@@ -3686,7 +3843,8 @@
    "sha256": "f3d5a622727fe4bb296b844e57c42326a792e5f0923afe57ce92f818adac79d5",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-18b24a39ff01d0b21b567269"
   },
   "issue-79-02": {
    "id": "issue-79-02",
@@ -3706,7 +3864,8 @@
    "sha256": "6443a3008d405ceb1724fa9e4d788125142ee1168974109a1f7e78e3406e8cab",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-856728b6cdcd4b5a93a09c8d"
   },
   "issue-80-01": {
    "id": "issue-80-01",
@@ -3731,7 +3890,8 @@
     "n": 5,
     "idx": 1
    },
-   "series": "issue:character:SlimeNull:80"
+   "series": "issue:character:SlimeNull:80",
+   "imageId": "img-a753d9e99b39d9896f8c859f"
   },
   "issue-80-02": {
    "id": "issue-80-02",
@@ -3756,7 +3916,8 @@
     "n": 5,
     "idx": 2
    },
-   "series": "issue:character:SlimeNull:80"
+   "series": "issue:character:SlimeNull:80",
+   "imageId": "img-81964ce992919072f3cd0375"
   },
   "issue-80-03": {
    "id": "issue-80-03",
@@ -3781,7 +3942,8 @@
     "n": 5,
     "idx": 3
    },
-   "series": "issue:character:SlimeNull:80"
+   "series": "issue:character:SlimeNull:80",
+   "imageId": "img-bfb20797e06bc7f74484a82b"
   },
   "issue-80-04": {
    "id": "issue-80-04",
@@ -3806,7 +3968,8 @@
     "n": 5,
     "idx": 4
    },
-   "series": "issue:character:SlimeNull:80"
+   "series": "issue:character:SlimeNull:80",
+   "imageId": "img-9f194a18e12df11cc133977f"
   },
   "issue-80-05": {
    "id": "issue-80-05",
@@ -3831,7 +3994,8 @@
     "n": 5,
     "idx": 5
    },
-   "series": "issue:character:SlimeNull:80"
+   "series": "issue:character:SlimeNull:80",
+   "imageId": "img-2cac03b87ddcd10f7492d38f"
   },
   "issue-82-01": {
    "id": "issue-82-01",
@@ -3856,7 +4020,8 @@
     "n": 9,
     "idx": 1
    },
-   "series": "issue:scene:nanashi-u:82"
+   "series": "issue:scene:nanashi-u:82",
+   "imageId": "img-fa2e5799650df5f55b1362a1"
   },
   "issue-82-02": {
    "id": "issue-82-02",
@@ -3881,7 +4046,8 @@
     "n": 9,
     "idx": 2
    },
-   "series": "issue:scene:nanashi-u:82"
+   "series": "issue:scene:nanashi-u:82",
+   "imageId": "img-2a788522f596a227fdffce1a"
   },
   "issue-82-03": {
    "id": "issue-82-03",
@@ -3906,7 +4072,8 @@
     "n": 9,
     "idx": 3
    },
-   "series": "issue:scene:nanashi-u:82"
+   "series": "issue:scene:nanashi-u:82",
+   "imageId": "img-12e64349c59c4998f35dbefa"
   },
   "issue-82-04": {
    "id": "issue-82-04",
@@ -3931,7 +4098,8 @@
     "n": 9,
     "idx": 4
    },
-   "series": "issue:scene:nanashi-u:82"
+   "series": "issue:scene:nanashi-u:82",
+   "imageId": "img-ce55b4fb7322cb0c1c700c73"
   },
   "issue-82-05": {
    "id": "issue-82-05",
@@ -3956,7 +4124,8 @@
     "n": 9,
     "idx": 5
    },
-   "series": "issue:scene:nanashi-u:82"
+   "series": "issue:scene:nanashi-u:82",
+   "imageId": "img-739cfa30b14593a791270adb"
   },
   "issue-82-06": {
    "id": "issue-82-06",
@@ -3981,7 +4150,8 @@
     "n": 9,
     "idx": 6
    },
-   "series": "issue:scene:nanashi-u:82"
+   "series": "issue:scene:nanashi-u:82",
+   "imageId": "img-a96a2db22dfea364084f49af"
   },
   "issue-82-07": {
    "id": "issue-82-07",
@@ -4006,7 +4176,8 @@
     "n": 9,
     "idx": 7
    },
-   "series": "issue:scene:nanashi-u:82"
+   "series": "issue:scene:nanashi-u:82",
+   "imageId": "img-745ed82268fadf7069495115"
   },
   "issue-82-08": {
    "id": "issue-82-08",
@@ -4031,7 +4202,8 @@
     "n": 9,
     "idx": 8
    },
-   "series": "issue:scene:nanashi-u:82"
+   "series": "issue:scene:nanashi-u:82",
+   "imageId": "img-7ca2b1066dc788833dbbd2f7"
   },
   "issue-82-09": {
    "id": "issue-82-09",
@@ -4056,7 +4228,8 @@
     "n": 9,
     "idx": 9
    },
-   "series": "issue:scene:nanashi-u:82"
+   "series": "issue:scene:nanashi-u:82",
+   "imageId": "img-f561cc6f76fa7c1bdf317bb5"
   },
   "issue-83-01": {
    "id": "issue-83-01",
@@ -4076,7 +4249,8 @@
    "sha256": "3980e7c210d0a1978fe59e8738b7aea075da681201bf320f01894ac86f5a4975",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-883be77334dd76857de4a885"
   },
   "issue-84-01": {
    "id": "issue-84-01",
@@ -4096,7 +4270,8 @@
    "sha256": "1263c7d4aea7afee69003eced0df6fea0c341040a1d535b4f32efc0e8fe02de5",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-7192a8482007a2415e754726"
   },
   "issue-85-01": {
    "id": "issue-85-01",
@@ -4116,7 +4291,8 @@
    "sha256": "5a018a48273dbfd8b4fa563b11564ed2b9738b90e82d04af2adc47ca1b8dd5a6",
    "type": "scene",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-a66983ac8d2d8efc0aa6da5f"
   },
   "issue-86-01": {
    "id": "issue-86-01",
@@ -4141,7 +4317,8 @@
     "n": 4,
     "idx": 1
    },
-   "series": "issue:character:3949343:86"
+   "series": "issue:character:3949343:86",
+   "imageId": "img-576ac37132263355b7fcd5e4"
   },
   "issue-86-02": {
    "id": "issue-86-02",
@@ -4166,7 +4343,8 @@
     "n": 4,
     "idx": 2
    },
-   "series": "issue:character:3949343:86"
+   "series": "issue:character:3949343:86",
+   "imageId": "img-5f678496ee8453c3a27c2534"
   },
   "issue-86-03": {
    "id": "issue-86-03",
@@ -4191,7 +4369,8 @@
     "n": 4,
     "idx": 3
    },
-   "series": "issue:character:3949343:86"
+   "series": "issue:character:3949343:86",
+   "imageId": "img-55537e92d0c922038c815e8a"
   },
   "issue-86-04": {
    "id": "issue-86-04",
@@ -4216,7 +4395,8 @@
     "n": 4,
     "idx": 4
    },
-   "series": "issue:character:3949343:86"
+   "series": "issue:character:3949343:86",
+   "imageId": "img-febb1ef553d6f2919922b54b"
   },
   "issue-87-01": {
    "id": "issue-87-01",
@@ -4236,7 +4416,8 @@
    "sha256": "5f96d995954ef966288095aeacf96425f167d94b587186c233269c618eaec794",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-8e1da3f63683c1a29fe8e157"
   },
   "issue-89-01": {
    "id": "issue-89-01",
@@ -4256,7 +4437,8 @@
    "sha256": "bc93d400bfa76f95cd854c89da6230ff95ac98eeba89358b1ce6f8e894e0ac04",
    "type": "sheet",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-f601e4cd4074e10186c09526"
   },
   "issue-93-01": {
    "id": "issue-93-01",
@@ -4276,7 +4458,8 @@
    "sha256": "816ed501580f37b3abdd72d474f04d54153cf5309f23147b6aa1e765bafd301a",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-e18ca78ebcacc897dc913eb1"
   },
   "issue-94-01": {
    "id": "issue-94-01",
@@ -4296,7 +4479,8 @@
    "sha256": "a926e5366d008736fac38aab6ab940149744208f2d9d9f9d367a822153ef3713",
    "type": "sheet",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-948e196c38702f83eac629e2"
   },
   "issue-94-02": {
    "id": "issue-94-02",
@@ -4316,7 +4500,8 @@
    "sha256": "b1fe03b886d46ee39cdde1fe384cb83a978322b9e7162450a182d34efa73742f",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-c3af1eee88c36ce0f24545bc"
   },
   "issue-95-01": {
    "id": "issue-95-01",
@@ -4341,7 +4526,8 @@
     "n": 10,
     "idx": 1
    },
-   "series": "issue:character:稻草的鱼:95"
+   "series": "issue:character:稻草的鱼:95",
+   "imageId": "img-a3ba6fa4191f998446bdcd33"
   },
   "issue-95-02": {
    "id": "issue-95-02",
@@ -4366,7 +4552,8 @@
     "n": 10,
     "idx": 2
    },
-   "series": "issue:character:稻草的鱼:95"
+   "series": "issue:character:稻草的鱼:95",
+   "imageId": "img-1b655d2e92c4d83c0c460bce"
   },
   "issue-95-03": {
    "id": "issue-95-03",
@@ -4391,7 +4578,8 @@
     "n": 10,
     "idx": 3
    },
-   "series": "issue:character:稻草的鱼:95"
+   "series": "issue:character:稻草的鱼:95",
+   "imageId": "img-b8610d14a01636050b317c7f"
   },
   "issue-95-04": {
    "id": "issue-95-04",
@@ -4416,7 +4604,8 @@
     "n": 10,
     "idx": 4
    },
-   "series": "issue:character:稻草的鱼:95"
+   "series": "issue:character:稻草的鱼:95",
+   "imageId": "img-9d542a04f8cf081b7d1d9566"
   },
   "issue-95-05": {
    "id": "issue-95-05",
@@ -4441,7 +4630,8 @@
     "n": 10,
     "idx": 5
    },
-   "series": "issue:character:稻草的鱼:95"
+   "series": "issue:character:稻草的鱼:95",
+   "imageId": "img-8f8754afa91e77bf667b6b2d"
   },
   "issue-95-06": {
    "id": "issue-95-06",
@@ -4466,7 +4656,8 @@
     "n": 10,
     "idx": 6
    },
-   "series": "issue:character:稻草的鱼:95"
+   "series": "issue:character:稻草的鱼:95",
+   "imageId": "img-1b24b216cfd3bf9283a92793"
   },
   "issue-95-07": {
    "id": "issue-95-07",
@@ -4491,7 +4682,8 @@
     "n": 10,
     "idx": 7
    },
-   "series": "issue:character:稻草的鱼:95"
+   "series": "issue:character:稻草的鱼:95",
+   "imageId": "img-7ba454d95f290f2d3e446f4b"
   },
   "issue-95-08": {
    "id": "issue-95-08",
@@ -4516,7 +4708,8 @@
     "n": 10,
     "idx": 8
    },
-   "series": "issue:character:稻草的鱼:95"
+   "series": "issue:character:稻草的鱼:95",
+   "imageId": "img-2d1e28e411372336e7c0f1c3"
   },
   "issue-95-09": {
    "id": "issue-95-09",
@@ -4541,7 +4734,8 @@
     "n": 10,
     "idx": 9
    },
-   "series": "issue:character:稻草的鱼:95"
+   "series": "issue:character:稻草的鱼:95",
+   "imageId": "img-3a95bd31d7e5ac6caba3d628"
   },
   "issue-95-10": {
    "id": "issue-95-10",
@@ -4566,7 +4760,8 @@
     "n": 10,
     "idx": 10
    },
-   "series": "issue:character:稻草的鱼:95"
+   "series": "issue:character:稻草的鱼:95",
+   "imageId": "img-e2113e5e70024555324e5dc3"
   },
   "issue-96-01": {
    "id": "issue-96-01",
@@ -4586,7 +4781,8 @@
    "sha256": "24bc5660479008c60e8c571c57e7d2da683a4bfc07dbf816238f35d485675ee2",
    "type": "scene",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-3e83601f73be7c7f94dfc5c0"
   },
   "issue-98-01": {
    "id": "issue-98-01",
@@ -4606,7 +4802,8 @@
    "sha256": "db40626cb7b1bd506982ed70f3668b869845c24770b2330815ef81c6eb6c256f",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-b2dae9fb2b0380457ed56a77"
   },
   "issue-99-01": {
    "id": "issue-99-01",
@@ -4631,7 +4828,8 @@
     "n": 4,
     "idx": 1
    },
-   "series": "issue:character:枫羽:99"
+   "series": "issue:character:枫羽:99",
+   "imageId": "img-e602d7a1e16f4b07b7cafed3"
   },
   "issue-99-02": {
    "id": "issue-99-02",
@@ -4656,7 +4854,8 @@
     "n": 4,
     "idx": 2
    },
-   "series": "issue:character:枫羽:99"
+   "series": "issue:character:枫羽:99",
+   "imageId": "img-fcd7ab7a0bfe5a4f5b0b7be8"
   },
   "issue-99-03": {
    "id": "issue-99-03",
@@ -4681,7 +4880,8 @@
     "n": 4,
     "idx": 3
    },
-   "series": "issue:character:枫羽:99"
+   "series": "issue:character:枫羽:99",
+   "imageId": "img-145c301b506e4d9582dd0dac"
   },
   "issue-99-04": {
    "id": "issue-99-04",
@@ -4701,7 +4901,8 @@
    "sha256": "07e1572f7c3dc0755a17d68380a0e9aa57ca5fad3802ee603fb0acf64751253c",
    "type": "scene",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-954b787f39ca0be88e5f6dc3"
   },
   "issue-99-05": {
    "id": "issue-99-05",
@@ -4721,7 +4922,8 @@
    "sha256": "7a0ae024c526aebc06cc40ffeb4d899f6103c0885cb3e32e099992a8f6472c74",
    "type": "sheet",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-a4accf95e1d8010e400fdacf"
   },
   "issue-99-06": {
    "id": "issue-99-06",
@@ -4746,7 +4948,8 @@
     "n": 4,
     "idx": 4
    },
-   "series": "issue:character:枫羽:99"
+   "series": "issue:character:枫羽:99",
+   "imageId": "img-75cc0e321de34d4c6c464bd4"
   },
   "issue-99-07": {
    "id": "issue-99-07",
@@ -4766,7 +4969,8 @@
    "sha256": "8db926d65ec1c3672f92b6f9dfc0f24867c46ecd516b58d012d6458c7b3e4180",
    "type": "scene",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-1aa5909ba9c1ea4b093a625e"
   },
   "issue-100-01": {
    "id": "issue-100-01",
@@ -4786,7 +4990,8 @@
    "sha256": "0ba4522d6912d936f66a268db0799890523b07faf0b0dff9415492c745d12570",
    "type": "character",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-2bcea74bb888cd536d10aaa3"
   },
   "issue-102-01": {
    "id": "issue-102-01",
@@ -4806,7 +5011,544 @@
    "sha256": "e5485acfeaed6abb5df4931ae0c8a3588ae6ec07f59e2d37e0640185e206b4ac",
    "type": "sheet",
    "_series": {},
-   "series": ""
+   "series": "",
+   "imageId": "img-b05e127a6bf05fef1bc2747b"
+  },
+  "issue-111-02": {
+   "id": "issue-111-02",
+   "file": "community/issue-111-02.webp",
+   "title": "鲸鱼娘 · 推箱子（修正版）",
+   "author": "渡（DSH），账号 @ZSX-114514",
+   "source": "https://github.com/TreapGoGo/deepseek-whale-girl/issues/111#issuecomment-7101493700",
+   "issue": 111,
+   "issueUrl": "https://github.com/TreapGoGo/deepseek-whale-girl/issues/111",
+   "attachment": "https://raw.githubusercontent.com/ZSX-114514/dsh-artwork/main/du-tui-xiangzi-v2.jpg",
+   "license": "CC BY-NC-SA 4.0",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 1024,
+   "height": 1536,
+   "upstreamId": "issue-111-02",
+   "sha256": "73401e260b4beebd26be0ad3ffa0376a24b075df37d272dcfe7805e6802e319a",
+   "type": "character",
+   "series": "",
+   "_series": {},
+   "imageId": "img-7410db81e2cad8a51a83531c"
+  },
+  "issue-117-01": {
+   "id": "issue-117-01",
+   "file": "community/issue-117-01.webp",
+   "title": "蓝发鲸鱼娘日常插画 · 图书室抱书",
+   "author": "q2635029668-alt",
+   "source": "https://github.com/TreapGoGo/deepseek-whale-girl/issues/117",
+   "issue": 117,
+   "issueUrl": "https://github.com/TreapGoGo/deepseek-whale-girl/issues/117",
+   "attachment": "https://github.com/user-attachments/assets/c100cdb3-01d9-4ad7-aca0-407e40e2470f",
+   "license": "供社区分享参考（作者未注明独立许可协议）",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 1024,
+   "height": 1536,
+   "upstreamId": "issue-117-01",
+   "sha256": "1ac12d4260657ac0ef7a4d11e5bde83daaa8f24d1a0ce17b6ab3d6bff5193050",
+   "type": "character",
+   "series": "issue:character:q2635029668-alt:117",
+   "_series": {
+    "key": "issue:character:q2635029668-alt:117",
+    "title": "蓝发鲸鱼娘日常插画",
+    "n": 4,
+    "idx": 1
+   },
+   "imageId": "img-ee164db0cd7ea15fc89ee47c"
+  },
+  "issue-117-02": {
+   "id": "issue-117-02",
+   "file": "community/issue-117-02.webp",
+   "title": "蓝发鲸鱼娘日常插画 · 窗边早餐",
+   "author": "q2635029668-alt",
+   "source": "https://github.com/TreapGoGo/deepseek-whale-girl/issues/117",
+   "issue": 117,
+   "issueUrl": "https://github.com/TreapGoGo/deepseek-whale-girl/issues/117",
+   "attachment": "https://github.com/user-attachments/assets/2b69a6e7-1814-48f3-86f5-e66f536b635f",
+   "license": "供社区分享参考（作者未注明独立许可协议）",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 1024,
+   "height": 1536,
+   "upstreamId": "issue-117-02",
+   "sha256": "58ce5b8b9d5d4d35cbf9e647149cf75842455952e3722b041d0318376d9966e1",
+   "type": "character",
+   "series": "issue:character:q2635029668-alt:117",
+   "_series": {
+    "key": "issue:character:q2635029668-alt:117",
+    "title": "蓝发鲸鱼娘日常插画",
+    "n": 4,
+    "idx": 2
+   },
+   "imageId": "img-adf912ffa1c1f232c1fd9972"
+  },
+  "issue-117-03": {
+   "id": "issue-117-03",
+   "file": "community/issue-117-03.webp",
+   "title": "蓝发鲸鱼娘日常插画 · 雨天等雨",
+   "author": "q2635029668-alt",
+   "source": "https://github.com/TreapGoGo/deepseek-whale-girl/issues/117",
+   "issue": 117,
+   "issueUrl": "https://github.com/TreapGoGo/deepseek-whale-girl/issues/117",
+   "attachment": "https://github.com/user-attachments/assets/e9b60516-3e3b-47f1-b245-b75e8bec8112",
+   "license": "供社区分享参考（作者未注明独立许可协议）",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 1024,
+   "height": 1536,
+   "upstreamId": "issue-117-03",
+   "sha256": "c62a24864ba01b0c46e66a80bf4e57a1e59abc29048fa578c66797731a24bbc1",
+   "type": "character",
+   "series": "issue:character:q2635029668-alt:117",
+   "_series": {
+    "key": "issue:character:q2635029668-alt:117",
+    "title": "蓝发鲸鱼娘日常插画",
+    "n": 4,
+    "idx": 3
+   },
+   "imageId": "img-30dbb8ce531295acdffb4595"
+  },
+  "issue-117-04": {
+   "id": "issue-117-04",
+   "file": "community/issue-117-04.webp",
+   "title": "蓝发鲸鱼娘日常插画 · 整理书架",
+   "author": "q2635029668-alt",
+   "source": "https://github.com/TreapGoGo/deepseek-whale-girl/issues/117",
+   "issue": 117,
+   "issueUrl": "https://github.com/TreapGoGo/deepseek-whale-girl/issues/117",
+   "attachment": "https://github.com/user-attachments/assets/fc1a78e3-405e-4cd3-a3d8-729dc8d4d5ab",
+   "license": "供社区分享参考（作者未注明独立许可协议）",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 1024,
+   "height": 1536,
+   "upstreamId": "issue-117-04",
+   "sha256": "1a16f99c884243247fc003667078f2f78b0dc4d25b7bab024681cb06bacc88e3",
+   "type": "character",
+   "series": "issue:character:q2635029668-alt:117",
+   "_series": {
+    "key": "issue:character:q2635029668-alt:117",
+    "title": "蓝发鲸鱼娘日常插画",
+    "n": 4,
+    "idx": 4
+   },
+   "imageId": "img-861bb5d76c60f928a9726b8f"
+  },
+  "bili-b96a2f01b78d2012": {
+   "id": "bili-b96a2f01b78d2012",
+   "file": "community/bili-b96a2f01b78d2012.webp",
+   "title": "鲸鱼娘服装三视图 · 鲸鱼帽斗篷",
+   "author": "邦多利素世",
+   "source": "https://www.bilibili.com/opus/1255030216066072599",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://i0.hdslb.com/bfs/new_dyn/b96a2f01b78d2012c06566bafd0ae7563546863001143933.jpg",
+   "license": "作者允许非商业取用参考图",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 2560,
+   "height": 1429,
+   "upstreamId": "bili-b96a2f01b78d2012",
+   "sha256": "8143534830f05b4f33297c3be8039f3a5cb0ab412e1643076432268410e7006b",
+   "imageId": "img-546c34dbb45b920a5acc2f0e",
+   "type": "sheet",
+   "series": "stem:sheet:邦多利素世:鲸鱼娘服装三视图",
+   "_series": {
+    "key": "stem:sheet:邦多利素世:鲸鱼娘服装三视图",
+    "title": "鲸鱼娘服装三视图",
+    "n": 5,
+    "idx": 5
+   }
+  },
+  "bili-ab8570657802f3ef": {
+   "id": "bili-ab8570657802f3ef",
+   "file": "community/bili-ab8570657802f3ef.webp",
+   "title": "鲸鱼娘服装三视图 · 雪花耳罩",
+   "author": "邦多利素世",
+   "source": "https://www.bilibili.com/opus/1255030216066072599",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://i0.hdslb.com/bfs/new_dyn/ab8570657802f3ef5f991425225d7bdd3546863001143933.jpg",
+   "license": "作者允许非商业取用参考图",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 2560,
+   "height": 1429,
+   "upstreamId": "bili-ab8570657802f3ef",
+   "sha256": "04107b21fa1333912f239a4eebb3aac632b0f3a3657cde598658924aa889646d",
+   "imageId": "img-c63727599e4baef67fae6d3f",
+   "type": "sheet",
+   "series": "stem:sheet:邦多利素世:鲸鱼娘服装三视图",
+   "_series": {
+    "key": "stem:sheet:邦多利素世:鲸鱼娘服装三视图",
+    "title": "鲸鱼娘服装三视图",
+    "n": 5,
+    "idx": 4
+   }
+  },
+  "bili-3fb99d9806109d08": {
+   "id": "bili-3fb99d9806109d08",
+   "file": "community/bili-3fb99d9806109d08.webp",
+   "title": "鲸鱼娘服装三视图 · 毛领长外套",
+   "author": "邦多利素世",
+   "source": "https://www.bilibili.com/opus/1255030216066072599",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://i0.hdslb.com/bfs/new_dyn/3fb99d9806109d08e6402b4048e35b453546863001143933.jpg",
+   "license": "作者允许非商业取用参考图",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 2560,
+   "height": 1429,
+   "upstreamId": "bili-3fb99d9806109d08",
+   "sha256": "fca966b949e7dbcaa2f67a575d9101493c4e47ae3dae625e8dc692c3a23cb13f",
+   "imageId": "img-5c817d3e1817bbb941190280",
+   "type": "sheet",
+   "series": "stem:sheet:邦多利素世:鲸鱼娘服装三视图",
+   "_series": {
+    "key": "stem:sheet:邦多利素世:鲸鱼娘服装三视图",
+    "title": "鲸鱼娘服装三视图",
+    "n": 5,
+    "idx": 3
+   }
+  },
+  "bili-33f9396a5275677e": {
+   "id": "bili-33f9396a5275677e",
+   "file": "community/bili-33f9396a5275677e.webp",
+   "title": "鲸鱼娘服装三视图 · 冬日女仆裙",
+   "author": "邦多利素世",
+   "source": "https://www.bilibili.com/opus/1255030216066072599",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://i0.hdslb.com/bfs/new_dyn/33f9396a5275677ed32af35f36fbb4323546863001143933.png",
+   "license": "作者允许非商业取用参考图",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 2560,
+   "height": 1429,
+   "upstreamId": "bili-33f9396a5275677e",
+   "sha256": "de45c6b454a5d9d5b1f9336db683beab3524f16264ac7863b16179770e68fdc4",
+   "imageId": "img-6302b78a9b3304fc009f5673",
+   "type": "sheet",
+   "series": "stem:sheet:邦多利素世:鲸鱼娘服装三视图",
+   "_series": {
+    "key": "stem:sheet:邦多利素世:鲸鱼娘服装三视图",
+    "title": "鲸鱼娘服装三视图",
+    "n": 5,
+    "idx": 2
+   }
+  },
+  "bili-247ecc880d4146dd": {
+   "id": "bili-247ecc880d4146dd",
+   "file": "community/bili-247ecc880d4146dd.webp",
+   "title": "鲸鱼娘服装三视图 · 经典长裙",
+   "author": "邦多利素世",
+   "source": "https://www.bilibili.com/opus/1255030216066072599",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://i0.hdslb.com/bfs/new_dyn/247ecc880d4146ddb42d24bd12e7236b3546863001143933.jpg",
+   "license": "作者允许非商业取用参考图",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 1920,
+   "height": 1088,
+   "upstreamId": "bili-247ecc880d4146dd",
+   "sha256": "6e984440c462f5a0155226cbe5452f778ddec18637821eb408ddf0b69e1f06f6",
+   "imageId": "img-16ad43dd6393cf0a64675924",
+   "type": "sheet",
+   "series": "stem:sheet:邦多利素世:鲸鱼娘服装三视图",
+   "_series": {
+    "key": "stem:sheet:邦多利素世:鲸鱼娘服装三视图",
+    "title": "鲸鱼娘服装三视图",
+    "n": 5,
+    "idx": 1
+   }
+  },
+  "atelier-notebook": {
+   "id": "atelier-notebook",
+   "file": "community/atelier-notebook.webp",
+   "title": "深海女仆工坊 · 随身记事本",
+   "author": "Small-tailqwq",
+   "source": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/maid-atelier-maid-right-v7.webp",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/maid-atelier-maid-right-v7.webp",
+   "license": "CC BY-NC-SA 4.0",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 1077,
+   "height": 2048,
+   "upstreamId": "atelier-notebook",
+   "sha256": "be63c47b3439fad705af9f9860f2d455a224dfbda79d74b862b3804a50a0aa22",
+   "imageId": "img-94615bff69dee209159cebf8",
+   "type": "character",
+   "series": "stem:character:Small-tailqwq:深海女仆工坊",
+   "_series": {
+    "key": "stem:character:Small-tailqwq:深海女仆工坊",
+    "title": "深海女仆工坊",
+    "n": 3,
+    "idx": 3
+   }
+  },
+  "atelier-boot-error-left": {
+   "id": "atelier-boot-error-left",
+   "file": "community/atelier-boot-error-left.webp",
+   "title": "深海女仆工坊 · 托腮思考",
+   "author": "Small-tailqwq",
+   "source": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/boot-error/left.webp",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/boot-error/left.webp",
+   "license": "CC BY-NC-SA 4.0",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 627,
+   "height": 1254,
+   "upstreamId": "atelier-boot-error-left",
+   "sha256": "50fe7b9f422234cf61c2863c9a8810524c23d3633a9272d9c7ebac7c839aacde",
+   "imageId": "img-44c432a08d2846090d8b7923",
+   "type": "character",
+   "series": "stem:character:Small-tailqwq:深海女仆工坊",
+   "_series": {
+    "key": "stem:character:Small-tailqwq:深海女仆工坊",
+    "title": "深海女仆工坊",
+    "n": 3,
+    "idx": 1
+   }
+  },
+  "atelier-boot-error-right": {
+   "id": "atelier-boot-error-right",
+   "file": "community/atelier-boot-error-right.webp",
+   "title": "深海女仆工坊 · 抱本等候",
+   "author": "Small-tailqwq",
+   "source": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/boot-error/right.webp",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/boot-error/right.webp",
+   "license": "CC BY-NC-SA 4.0",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 627,
+   "height": 1254,
+   "upstreamId": "atelier-boot-error-right",
+   "sha256": "8b8c7792eb90c4bc627bf266cddc7518530d4b6a4a5e8612e266962770e25bb5",
+   "imageId": "img-54e5fda5f776fc47679265e9",
+   "type": "character",
+   "series": "stem:character:Small-tailqwq:深海女仆工坊",
+   "_series": {
+    "key": "stem:character:Small-tailqwq:深海女仆工坊",
+    "title": "深海女仆工坊",
+    "n": 3,
+    "idx": 2
+   }
+  },
+  "atelier-icons-source-delighted": {
+   "id": "atelier-icons-source-delighted",
+   "file": "community/atelier-icons-source-delighted.webp",
+   "title": "深海女仆工坊表情包 · 欣喜",
+   "author": "Small-tailqwq",
+   "source": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/icons/source/delighted.png",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/icons/source/delighted.png",
+   "license": "CC BY-NC-SA 4.0",
+   "handmade": false,
+   "creationType": "未说明",
+   "width": 1254,
+   "height": 1254,
+   "upstreamId": "atelier-icons-source-delighted",
+   "sha256": "b69c401d362657668e22ce619a1da8e9e5719bc623ad30b50be0a365a5ebdd81",
+   "imageId": "img-4c3bce3dddf2dcb0dc461cc4",
+   "type": "meme",
+   "series": "stem:meme:Small-tailqwq:深海女仆工坊表情包",
+   "_series": {
+    "key": "stem:meme:Small-tailqwq:深海女仆工坊表情包",
+    "title": "深海女仆工坊表情包",
+    "n": 3,
+    "idx": 1
+   }
+  },
+  "atelier-icons-source-determined": {
+   "id": "atelier-icons-source-determined",
+   "file": "community/atelier-icons-source-determined.webp",
+   "title": "深海女仆工坊表情包 · 坚定",
+   "author": "Small-tailqwq",
+   "source": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/icons/source/determined.png",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/icons/source/determined.png",
+   "license": "CC BY-NC-SA 4.0",
+   "handmade": false,
+   "creationType": "未说明",
+   "width": 912,
+   "height": 981,
+   "upstreamId": "atelier-icons-source-determined",
+   "sha256": "4c7d62da28df5728e2353f67ff35b40f0c87fff38c56539e84869ef0ca78921e",
+   "imageId": "img-a3128a07891738ebafdd5a22",
+   "type": "meme",
+   "series": "stem:meme:Small-tailqwq:深海女仆工坊表情包",
+   "_series": {
+    "key": "stem:meme:Small-tailqwq:深海女仆工坊表情包",
+    "title": "深海女仆工坊表情包",
+    "n": 3,
+    "idx": 2
+   }
+  },
+  "atelier-icons-source-sleepy": {
+   "id": "atelier-icons-source-sleepy",
+   "file": "community/atelier-icons-source-sleepy.webp",
+   "title": "深海女仆工坊表情包 · 困倦",
+   "author": "Small-tailqwq",
+   "source": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/icons/source/sleepy.png",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/85c472dd257d4f04035e98deb8221271b084c378/maid-atelier/assets/icons/source/sleepy.png",
+   "license": "CC BY-NC-SA 4.0",
+   "handmade": false,
+   "creationType": "未说明",
+   "width": 1254,
+   "height": 1254,
+   "upstreamId": "atelier-icons-source-sleepy",
+   "sha256": "6e550eea14a61caf8b1ad68768b3476b9df95bbf6f5b74fd9c1657bd0bd663bf",
+   "imageId": "img-fe95b537c6f2793417cdf6d9",
+   "type": "meme",
+   "series": "stem:meme:Small-tailqwq:深海女仆工坊表情包",
+   "_series": {
+    "key": "stem:meme:Small-tailqwq:深海女仆工坊表情包",
+    "title": "深海女仆工坊表情包",
+    "n": 3,
+    "idx": 3
+   }
+  },
+  "window-mini": {
+   "id": "window-mini",
+   "file": "community/window-mini.webp",
+   "title": "晴窗鲸语 · 探头头像",
+   "author": "suzuran3191027868-bot",
+   "source": "https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/mini.webp",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://raw.githubusercontent.com/suzuran3191027868-bot/dsh-whale-window/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/mini.webp",
+   "license": "CC BY-NC-SA 4.0",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 1254,
+   "height": 1254,
+   "upstreamId": "window-mini",
+   "sha256": "7dfa764b18eaef07a772821332cc522243ddf34845c49ebfe28dda7914ab695e",
+   "imageId": "img-d404de78d69c66b1edf9e0c2",
+   "type": "character",
+   "series": "",
+   "_series": {}
+  },
+  "window-dawn": {
+   "id": "window-dawn",
+   "file": "community/window-dawn.webp",
+   "title": "晴窗鲸语壁纸 · 晨曦",
+   "author": "suzuran3191027868-bot",
+   "source": "https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/dawn.webp",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://raw.githubusercontent.com/suzuran3191027868-bot/dsh-whale-window/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/dawn.webp",
+   "license": "CC BY-NC-SA 4.0",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 1536,
+   "height": 1024,
+   "upstreamId": "window-dawn",
+   "sha256": "a3e22aeea18310d829144441433f5905b0bfeaba015043d562ae7eaf7b5bf128",
+   "imageId": "img-0f31847b1d10bc5168ccd683",
+   "type": "scene",
+   "series": "stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸",
+   "_series": {
+    "key": "stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸",
+    "title": "晴窗鲸语壁纸",
+    "n": 4,
+    "idx": 1
+   }
+  },
+  "window-day": {
+   "id": "window-day",
+   "file": "community/window-day.webp",
+   "title": "晴窗鲸语壁纸 · 晴昼",
+   "author": "suzuran3191027868-bot",
+   "source": "https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/day.webp",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://raw.githubusercontent.com/suzuran3191027868-bot/dsh-whale-window/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/day.webp",
+   "license": "CC BY-NC-SA 4.0",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 1536,
+   "height": 1024,
+   "upstreamId": "window-day",
+   "sha256": "d5f51d2cd46bb74dabfda5d9236453f1c1e666f9e93f11716942ce130a94a4a9",
+   "imageId": "img-84178597f5be10c79f09fd40",
+   "type": "scene",
+   "series": "stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸",
+   "_series": {
+    "key": "stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸",
+    "title": "晴窗鲸语壁纸",
+    "n": 4,
+    "idx": 2
+   }
+  },
+  "window-sunset": {
+   "id": "window-sunset",
+   "file": "community/window-sunset.webp",
+   "title": "晴窗鲸语壁纸 · 黄昏",
+   "author": "suzuran3191027868-bot",
+   "source": "https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/sunset.webp",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://raw.githubusercontent.com/suzuran3191027868-bot/dsh-whale-window/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/sunset.webp",
+   "license": "CC BY-NC-SA 4.0",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 1536,
+   "height": 1024,
+   "upstreamId": "window-sunset",
+   "sha256": "373c2ab92611aeefa8da695a2e99e32a732f38ef5818f7b1f463c7d5c5f46006",
+   "imageId": "img-73ce12930f3a7a753d941363",
+   "type": "scene",
+   "series": "stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸",
+   "_series": {
+    "key": "stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸",
+    "title": "晴窗鲸语壁纸",
+    "n": 4,
+    "idx": 4
+   }
+  },
+  "window-night": {
+   "id": "window-night",
+   "file": "community/window-night.webp",
+   "title": "晴窗鲸语壁纸 · 星夜",
+   "author": "suzuran3191027868-bot",
+   "source": "https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/night.webp",
+   "issue": null,
+   "issueUrl": "",
+   "attachment": "https://raw.githubusercontent.com/suzuran3191027868-bot/dsh-whale-window/54de5d1fcfae7e8ee42b62e2cce9935bba64ca10/whale-window/art/night.webp",
+   "license": "CC BY-NC-SA 4.0",
+   "handmade": false,
+   "creationType": "AI 生成",
+   "width": 1536,
+   "height": 1024,
+   "upstreamId": "window-night",
+   "sha256": "0a538e54ad5cb4f7f9033068120f5f37ddb31ede2561692a8e0570860438f0ea",
+   "imageId": "img-af5ae2ab5685f928ac85237e",
+   "type": "scene",
+   "series": "stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸",
+   "_series": {
+    "key": "stem:scene:suzuran3191027868-bot:晴窗鲸语壁纸",
+    "title": "晴窗鲸语壁纸",
+    "n": 4,
+    "idx": 3
+   }
   }
  }
 }

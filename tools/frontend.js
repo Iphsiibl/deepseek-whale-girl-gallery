@@ -22,30 +22,6 @@
     }
   });
 
-  // 实际下载量（Resource Timing）—— 仅作展示，不影响布局
-  function updateLive() {
-    try {
-      var res = performance.getEntriesByType("resource");
-      var bytes = 0, images = 0;
-      res.forEach(function (r) {
-        if (/\.webp$/i.test(r.name)) { bytes += r.transferSize || r.encodedBodySize || 0; images++; }
-      });
-      setStat(
-        "stat-live",
-        bytes > 0 ? " · 本次已加载 " + (bytes / 1024).toFixed(0) + " KB / " + images + " 张展示图" : ""
-      );
-    } catch (e) { /* Resource Timing 不可用时静默跳过 */ }
-  }
-
-  // load 事件时懒加载的图片往往还没开始下载，Resource Timing 里一张图都没有。
-  // 用 PerformanceObserver 盯着资源完成事件，才能实时反映"已加载多少"。
-  function watchDownloads() {
-    try {
-      var po = new PerformanceObserver(function () { updateLive(); });
-      po.observe({ type: "resource", buffered: true });
-    } catch (e) { /* 浏览器不支持则退回 load 时的单次采样 */ }
-  }
-
   /* ---------------------------------------------------------- 主题 */
 
   var THEME_KEY = "dsg-theme";
@@ -86,87 +62,45 @@
   /* ---------------------------------------------------------- 瀑布流布局 */
 
   /* 行高 1px、row-gap 0，竖直间距靠 span 多留的行数制造 */
-  var ROW_GAP_PX = 18;
-  var MAX_WRAP = 1320;
-
-  /* 列宽完全由 CSS 变量算出来：脚本读 --grid-min / --grid-gap / --grid-cols /
-     --wrap-pad，样式表读同一组变量，两边永远对得上。
-     旧实现用 getBoundingClientRect() 量每张卡片说明区的高度，一页要量几百次，
-     是首屏卡顿的主因；而且给离屏内容加 content-visibility:auto 之后，
-     被跳过的子树根本没有盒子，量不出来 —— 改成纯算术，零 DOM 读取。 */
-  function layoutMetrics() {
-    var cs = window.getComputedStyle(doc.documentElement);
-    function num(name, fallback) {
-      var v = parseFloat(cs.getPropertyValue(name));
-      return isNaN(v) ? fallback : v;
-    }
-    var min = num("--grid-min", 250);
-    var gap = num("--grid-gap", 18);
-    var pad = num("--wrap-pad", 48);
-    var colsVar = (cs.getPropertyValue("--grid-cols") || "auto").trim();
-    var width = Math.min(MAX_WRAP, doc.documentElement.clientWidth) - pad;
-    if (!(width > 0)) width = Math.min(MAX_WRAP, doc.documentElement.clientWidth) || 320;
-    var cols;
-    if (colsVar !== "auto") {
-      cols = parseInt(colsVar, 10) || 1;
-    } else {
-      cols = Math.max(1, Math.floor((width + gap) / (min + gap)));
-    }
-    var colW = (width - gap * (cols - 1)) / cols;
-    return { colW: colW, cols: cols };
-  }
-
-  /* 说明区高度是固定值（--cap-h），卡片占位就能直接算出来：
-     图片高 = 内容宽 / 宽高比；卡片 = 1px 上边框 + 图片 + 1px 图片下边框
-     + 说明区 + 1px 下边框；行跨度再留 ROW_GAP_PX 作为视觉间距。 */
-  function layoutAll(force) {
-    var m = layoutMetrics();
-    var colW = m.colW;
-    if (!(colW > 0)) return;
-    var contentW = colW - 2;              // 卡片左右各 1px 边框
-    if (contentW <= 0) contentW = colW;
-
-    // --- 读：所有网格的说明区高度（固定值，一次读完） ---
-    var metas = [];
-    for (var g = 0; g < grids.length; g++) {
-      var grid = grids[g];
-      var capH = parseFloat(window.getComputedStyle(grid).getPropertyValue("--cap-h"));
-      if (isNaN(capH) || capH <= 0) capH = 161;
-      metas.push([grid, capH]);
-    }
-
-    // --- 写：aspect-ratio 与跨行数 ---
-    for (var g2 = 0; g2 < metas.length; g2++) {
-      var grid2 = metas[g2][0];
-      var capH2 = metas[g2][1];
-      grid2.classList.add("masonry");
-      var cards = grid2.children;
-      for (var i = 0; i < cards.length; i++) {
-        var card = cards[i];
-        if (card.style.display === "none") continue;   // 被筛选隐藏的卡片不参与瀑布流
+  /* 同一帧先读所有网格尺寸再写卡片跨度。系列内有额外边距，需按实际宽度计算。 */
+  var layoutFrame = 0;
+  function layoutAll() {
+    layoutFrame = 0;
+    var metrics = grids.concat(myGrids).map(function (grid) {
+      if (grid.closest("#p-sheets, #p-wallpaper")) return null;
+      var width = grid.getBoundingClientRect().width;
+      if (!width) return null;
+      var css = getComputedStyle(grid);
+      var gap = parseFloat(css.columnGap);
+      var min = parseFloat(css.getPropertyValue("--grid-min"));
+      var cols = parseInt(css.getPropertyValue("--grid-cols"), 10) ||
+        Math.max(1, Math.floor((width + gap) / (min + gap)));
+      return { grid: grid, width: (width - gap * (cols - 1)) / cols - 2,
+        gap: gap, cap: parseFloat(css.getPropertyValue("--cap-h")) };
+    });
+    metrics.forEach(function (m) {
+      if (!m) return;
+      m.grid.classList.add("masonry");
+      Array.prototype.forEach.call(m.grid.children, function (card) {
+        if (card.style.display === "none") return;
         var img = card.querySelector("img");
-        if (!img) continue;
-        var w = parseInt(img.getAttribute("width"), 10) || 0;
-        var h = parseInt(img.getAttribute("height"), 10) || 0;
-        if (!w || !h) continue;
+        if (!img) return;
+        var w = +img.getAttribute("width"), h = +img.getAttribute("height");
+        if (!w || !h) return;
         img.style.aspectRatio = w + " / " + h;
-        var shotH = contentW / (w / h);
-        card.style.gridRowEnd = "span " + (Math.ceil(shotH + capH2 + 3) + ROW_GAP_PX);
-      }
-    }
+        card.style.gridRowEnd = "span " + (Math.ceil(m.width * h / w + m.cap + 3) + m.gap);
+      });
+    });
   }
-
-  /* 合并同一帧内的多次重排请求 */
-  function schedule() {
-    if (window.requestAnimationFrame) requestAnimationFrame(function () { layoutAll(false); });
-    else layoutAll(false);
+  function relayout() {
+    if (!layoutFrame) layoutFrame = requestAnimationFrame(layoutAll);
   }
 
   var resizeTimer = null;
   window.addEventListener("resize", function () {
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      layoutAll(true);
+      relayout();
       // 灯箱开着的话，按新视口重新适配图片尺寸
       if (lb.classList.contains("on") && lbImg.naturalWidth) {
         baseW = baseH = 0;
@@ -175,22 +109,6 @@
       }
     }, 120);
   });
-
-  // 字体加载完成会改变 caption 高度，需要重排
-  if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) {
-    doc.fonts.ready.then(schedule);
-  }
-  window.addEventListener("load", function () {
-    schedule();
-    updateLive();
-  });
-  watchDownloads();
-  var liveTimer = null;
-  window.addEventListener("scroll", function () {
-    if (liveTimer) clearTimeout(liveTimer);
-    liveTimer = setTimeout(updateLive, 400);
-  }, { passive: true });
-  schedule();
 
   /* ---------------------------------------------------------- 视图 / 筛选（v2 · 契约 page-ux-redesign） */
   /* 页面级筛选：来源 / 类型 / 平铺三种浏览方式 + 类型 + 创作方式 + 作者 + 搜索。
@@ -226,7 +144,7 @@
   var fstate = { mode: "source", type: initialUrlState.type, author: initialUrlState.author, q: queryText.toLowerCase() };
   var searchInput = null, resultStatus = null, searchEditStarted = false;
   var myGrids = [];
-  var totop, seriesToggle, lastQ = "";
+  var totop, seriesToggle;
 
   function syncUrl(replace) {
     var url = new URL(window.location.href);
@@ -274,7 +192,12 @@
     h.appendChild(el2("i", "dot")).setAttribute("data-t", t);
     h.appendChild(doc.createTextNode(TYPE_LABEL[t]));
     h.appendChild(el2("span", "n", ""));
-    sec.appendChild(h); typeView.appendChild(sec);
+    sec.appendChild(h);
+    var wall = el2("div", "solo-wall");
+    wall.appendChild(el2("div", "solo-h", "其他创作者"));
+    wall.appendChild(el2("div", "grid grid-solo"));
+    sec.appendChild(wall);
+    typeView.appendChild(sec);
   });
 
   /* 搬家记录：单元 → 家。还原时按记录顺序 append，次序不变 */
@@ -294,9 +217,13 @@
     }
   }
 
-  var staticRowsBuilt = false;
+  var staticRowsBuilt = false, staticRows = new Map();
   function buildStaticRows() {
-    if (staticRowsBuilt) return; staticRowsBuilt = true;
+    if (staticRowsBuilt) {
+      staticRows.forEach(function (grid, card) { grid.appendChild(card); });
+      return;
+    }
+    staticRowsBuilt = true;
     var groups = {};
     allCards.forEach(function (c) {
       if (c.closest("#p-gallery")) return;   /* 社区卡片随作者栏整栏搬 */
@@ -312,12 +239,16 @@
       h.appendChild(el2("b", null, a)); h.appendChild(el2("span", "n", cards2.length + " 件"));
       row.appendChild(h);
       var g = el2("div", "grid grid-author"); row.appendChild(g); myGrids.push(g);
-      cards2.forEach(function (c) { g.appendChild(c); });
+      cards2.forEach(function (c) { staticRows.set(c, g); g.appendChild(c); });
       sec.appendChild(row);
     });
   }
   function enterType() {
     buildStaticRows();
+    $all("#view-author .solo-wall .card").forEach(function (card) {
+      var group = doc.getElementById("t-" + card.dataset.type);
+      if (group) group.querySelector(".grid-solo").appendChild(card);
+    });
     /* 作者栏可能在类型分组里，也可能在末尾「作者未知」块里 —— 一律按 data-type 归位 */
     $all("#view-author .author-row").forEach(function (row) {
       var dst = doc.getElementById("t-" + row.getAttribute("data-type"));
@@ -378,6 +309,12 @@
     flatShelf.style.display = anyVisible(flatShelf) ? "" : "none";
 
     var filtering = !!(fstate.type || fstate.author || fstate.q);
+    doc.getElementById("recent").hidden = filtering || fstate.mode !== "source";
+    feedback.hidden = !filtering;
+    feedbackText.textContent = [fstate.author, TYPE_LABEL[fstate.type], shown + " 张作品"].filter(Boolean).join(" · ");
+    $all("[data-author-click]").forEach(function (by) {
+      by.setAttribute("aria-pressed", String(by.dataset.authorClick === fstate.author));
+    });
     body.classList.toggle("show-type", fstate.mode === "flat" || !!fstate.q);
     body.classList.toggle("show-src", fstate.mode !== "source");
     if (emptyState) emptyState.hidden = !(filtering && shown === 0);
@@ -385,15 +322,16 @@
       ? (shown ? "找到 " + shown + " 张符合条件的图片" : "没有找到符合条件的图片")
       : "显示全部 " + shown + " 张图片";
     relayout();
+    spy();
     if (scroll) {
       if (fstate.mode === "source" && !filtering) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "auto" });
       } else {
         var t = null;
         if (fstate.mode === "type") t = $all("#type-view .atype").filter(function (s) { return s.style.display !== "none"; })[0] || null;
         else if (fstate.mode === "source") t = $all("section.part").filter(function (s) { return s.style.display !== "none"; })[0] || null;
         if (!t) t = $all("details.series, .author-row, .solo-wall, #flat-view .card").filter(function (u) { return u.style.display !== "none" && u.offsetParent; })[0] || null;
-        if (t) t.scrollIntoView({ block: "start", behavior: "smooth" });
+        if (t) t.scrollIntoView({ block: "start", behavior: "auto" });
       }
     }
   }
@@ -422,41 +360,20 @@
     });
   }
 
-  /* ---------------- 自己的瀑布流（类型视图 / 平铺视图的新网格） ---------------- */
-  function layoutMine(list) {
-    var m = layoutMetrics(), colW = m.colW; if (!(colW > 0)) return;
-    var contentW = Math.max(colW - 2, 1);
-    list.forEach(function (grid) {
-      if (!grid.isConnected || !grid.offsetWidth) return;
-      grid.classList.add("masonry");
-      var capH = parseFloat(window.getComputedStyle(grid).getPropertyValue("--cap-h"));
-      if (isNaN(capH) || capH <= 0) capH = 87;
-      var cs = Array.prototype.slice.call(grid.children);
-      cs.forEach(function (k) { if (k.classList.contains("series")) k.style.gridRowEnd = "span 1"; });
-      cs.forEach(function (k) {
-        if (k.style.display === "none") return;
-        if (k.classList.contains("series")) { k.style.gridRowEnd = "span " + (Math.ceil(k.getBoundingClientRect().height) + ROW_GAP_PX); return; }
-        var img = k.querySelector("img"); if (!img) return;
-        var w = parseInt(img.getAttribute("width"), 10) || 0, h = parseInt(img.getAttribute("height"), 10) || 0; if (!w || !h) return;
-        img.style.aspectRatio = w + " / " + h;
-        k.style.gridRowEnd = "span " + (Math.ceil(contentW / (w / h) + capH + 3) + ROW_GAP_PX);
-      });
-    });
-  }
-  function relayout() {
-    window.dispatchEvent(new Event("resize"));            /* 复用原 resize → layoutAll(true) */
-    requestAnimationFrame(function () { layoutMine(myGrids); });
-  }
-
-  /* ---------------- 吸顶栏：筛选区（分区胶囊行已按用户要求移除） ---------------- */
+  /* 吸顶筛选栏 */
   var jump2 = doc.querySelector(".jump");
-  jump2.innerHTML = "";   /* 拆掉静态兜底胶囊（无 JS 时不运行到这里，兜底仍在） */
   function spy() {
     totop.classList.toggle("on", window.scrollY > window.innerHeight * 0.8);
     doc.documentElement.style.scrollPaddingTop = (jump2.offsetHeight + 10) + "px";
   }
 
   var pbar = el2("div", "pbar"); pbar.id = "pbar"; jump2.appendChild(pbar);
+  var feedback = el2("div", "filter-feedback");
+  var feedbackText = el2("span");
+  var clearButton = el2("button", null, "清除筛选 ×");
+  feedback.appendChild(feedbackText);
+  feedback.appendChild(clearButton);
+  feedback.hidden = true;
   function grp(label) { var g = el2("div", "grp"); if (label) g.appendChild(el2("span", "lbl", label)); return g; }
   function chip(group, kind, value, label, count, dotType) {
     var b = el2("button", "fchip"); b.type = "button"; b.setAttribute("data-kind", kind); b.setAttribute("data-value", value);
@@ -471,7 +388,7 @@
     /* 作者筛选行已删（用户定）：筛选条只有一行。
        作者仍可筛——点卡片上的署名即筛选（再点一次取消）。 */
     var prow1 = el2("div", "prow main");
-    pbar.appendChild(prow1);
+    pbar.appendChild(prow1); pbar.appendChild(feedback);
     var gMode = grp(); prow1.appendChild(gMode);
     var seg = el2("div", "fseg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "浏览方式");
     [["source", "按来源"], ["type", "按类型"], ["flat", "全部平铺"]].forEach(function (o) {
@@ -514,13 +431,13 @@
     inp.addEventListener("input", function () {
       queryText = inp.value.trim(); fstate.q = queryText.toLowerCase();
       syncUrl(searchEditStarted); searchEditStarted = true;
-      apply(!!fstate.q, true);
+      apply(!!fstate.q, true); syncSeriesToggle();
     });
     inp.addEventListener("blur", function () { searchEditStarted = false; });
   })();
 
   totop = el2("button", "totop", "↑ 顶部"); totop.type = "button"; totop.setAttribute("aria-label", "回到顶部");
-  totop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  totop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "auto" }); });
   body.appendChild(totop);
 
   /* 卡片上的作者名 / 类型标签点击即筛选 */
@@ -538,17 +455,35 @@
       setFilter("type", fstate.type === t ? "" : t);
     }
   });
-  if (emptyState) {
-    doc.getElementById("empty-clear").addEventListener("click", function () {
-      fstate.type = fstate.author = fstate.ct = fstate.q = ""; queryText = "";
-      if (searchInput) searchInput.value = "";
-      syncChips(); apply(true, true); syncUrl(false);
-    });
+  function clearFilters() {
+    fstate.type = fstate.author = fstate.q = queryText = "";
+    searchInput.value = "";
+    searchEditStarted = false;
+    syncChips(); apply(true, true); syncSeriesToggle(); syncUrl(false);
   }
+  clearButton.addEventListener("click", clearFilters);
+  if (emptyState) doc.getElementById("empty-clear").addEventListener("click", clearFilters);
+
+  $all("[data-author-click]").forEach(function (by) {
+    by.tabIndex = 0;
+    by.setAttribute("role", "button");
+    by.addEventListener("keydown", function (event) {
+      if (event.key === " " || event.key === "Enter") { event.preventDefault(); by.click(); }
+    });
+  });
+  $all(".sections a").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (fstate.mode === "source" && !fstate.type && !fstate.author && !fstate.q) return;
+      fstate.type = fstate.author = fstate.q = queryText = searchInput.value = "";
+      setMode("source", { scroll: false });
+    });
+  });
+
   /* 系列开合后重排内部网格 */
   $all("details.series").forEach(function (d) {
     d.addEventListener("toggle", function () {
-      var g = d.querySelector(".series-grid"); if (g) layoutMine([g]);
+      if (d.open) relayout();
       syncSeriesToggle();
     });
   });
@@ -558,18 +493,12 @@
     if (spyTimer) clearTimeout(spyTimer);
     spyTimer = setTimeout(spy, 90);
   }, { passive: true });
-  var rt2 = null;
-  window.addEventListener("resize", function () {
-    if (rt2) clearTimeout(rt2);
-    rt2 = setTimeout(function () { layoutMine(myGrids); spy(); }, 160);
-  });
+  if (window.ResizeObserver) new ResizeObserver(spy).observe(jump2);
+  else window.addEventListener("resize", spy);
   setMode(requestedMode, { history: false, scroll: false, announce: false });
   window.addEventListener("popstate", restoreUrlState);
-  window.addEventListener("load", function () { setTimeout(function () { layoutMine(myGrids); spy(); }, 250); });
 
   /* ---------------------------------------------------------- 灯箱 */
-  /* ---------------------------------------------------------- 灯箱 */
-
   var lb = doc.getElementById("lightbox");
   var lbImg = doc.getElementById("lb-img");
   var lbStage = doc.getElementById("lb-stage");
@@ -591,14 +520,18 @@
   function fitSize() {
     var nw = lbImg.naturalWidth || 1;
     var nh = lbImg.naturalHeight || 1;
-    var maxW = Math.max(200, lbStage.clientWidth - 152);
-    var maxH = Math.max(160, lbStage.clientHeight - 196);
+    var infoHeight = lb.querySelector(".lb-info").offsetHeight;
+    lbStage.style.paddingBottom = (infoHeight + 10) + "px";
+    var padding = getComputedStyle(lbStage);
+    var maxW = lbStage.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight);
+    var maxH = Math.max(60, lbStage.clientHeight - parseFloat(padding.paddingTop) - parseFloat(padding.paddingBottom));
     var s = Math.min(maxW / nw, maxH / nh, 1);
     baseW = nw * s;
     baseH = nh * s;
   }
 
   function applyZoom() {
+    lbImg.style.touchAction = actual || zoom > 1 ? "pan-x pan-y" : "pan-y";
     // 1:1 模式：按原始像素尺寸显示（不缩放到窗口），靠舞台滚动查看局部
     if (actual) {
       var nw = lbImg.naturalWidth;
@@ -671,6 +604,7 @@
     var orig = shot.getAttribute("data-orig") || "";
 
     lbImg.setAttribute("alt", title);
+    lbImg.style.touchAction = "pan-y";
     zoom = 1;
     baseW = baseH = 0;
     actual = false;
@@ -687,7 +621,16 @@
     var issueUrl = shot.getAttribute("data-issue") || "";
     var srcText = shot.getAttribute("data-source") || "";
     var lic = shot.getAttribute("data-license") || "";
-    lbMeta.title = [srcText, lic ? "许可：" + lic : ""].filter(Boolean).join("　");
+    if (lic) lbMeta.textContent += " · " + lic;
+    var sourceLink = doc.getElementById("lb-source");
+    if (!sourceLink) {
+      sourceLink = el2("a", null, "原始出处 ↗");
+      sourceLink.id = "lb-source";
+      sourceLink.target = "_blank"; sourceLink.rel = "noreferrer";
+      doc.getElementById("lb-issue").after(sourceLink);
+    }
+    sourceLink.hidden = !/^https?:\/\//i.test(srcText) || srcText === issueUrl;
+    if (!sourceLink.hidden) sourceLink.href = srcText;
     var issueLink = doc.getElementById("lb-issue");
     if (issueLink) {
       if (issueUrl) {
@@ -706,6 +649,8 @@
     }
 
     lb.classList.add("on");
+    syncLightboxExtra();
+    lbStage.scrollTo(0, 0);
     doc.body.style.overflow = "hidden";
     // 焦点移进对话框，否则 Tab 会遍历整页（实测要 60+ 次才够到关闭按钮）
     doc.getElementById("lb-close").focus();
@@ -735,12 +680,31 @@
     show(next);
   }
 
-  shots.forEach(function (shot, index) {
+  /* 按用户当前看到的顺序翻图，近期入口单独循环。 */
+  function openGallery(event, target, list) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (!target || list.indexOf(target) < 0) return;
+    event.preventDefault();
+    lastFocused = event.currentTarget;
+    shots = list;
+    show(shots.indexOf(target));
+  }
+  shots.forEach(function (shot) {
     shot.addEventListener("click", function (event) {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-      event.preventDefault();
-      lastFocused = shot;
-      show(index);
+      if (event.target.closest(".type-pill")) return;
+      openGallery(event, shot, $all(".shot").filter(function (node) {
+        return node.closest(".card").style.display !== "none" && !node.closest("details:not([open]), [hidden]");
+      }));
+    });
+  });
+  var recentLinks = $all(".recent-link");
+  var recentShots = recentLinks.map(function (link) {
+    var card = doc.getElementById(link.hash.slice(1));
+    return card && card.querySelector(".shot");
+  });
+  recentLinks.forEach(function (link, index) {
+    link.addEventListener("click", function (event) {
+      openGallery(event, recentShots[index], recentShots.filter(Boolean));
     });
   });
 
@@ -772,7 +736,8 @@
   // 触摸左右滑动切换
   var touchX = null, touchY = null;
   lb.addEventListener("touchstart", function (event) {
-    if (event.touches.length !== 1) return;
+    touchX = touchY = null;
+    if (event.touches.length !== 1 || actual || zoom > 1 || !lbStage.contains(event.target)) return;
     touchX = event.touches[0].clientX;
     touchY = event.touches[0].clientY;
   }, { passive: true });
@@ -793,14 +758,10 @@
   var lbSeriesLine = doc.getElementById("lb-series");
   var lbFilm = doc.getElementById("lb-film");
   var lbDl = doc.getElementById("lb-dl");
-  var lbCountEl = doc.getElementById("lb-count");
-
   function isCommunityCard(card) { return fileOf(card).indexOf("community/") === 0; }
 
   function syncLightboxExtra() {
-    var m = /^\s*(\d+)\s*\/\s*(\d+)/.exec(lbCountEl.textContent || "");
-    if (!m) return;
-    var idx = +m[1] - 1;
+    var idx = current;
     var shot = shots[idx];
     if (!shot) return;
     var card = shot.closest(".card");
@@ -817,8 +778,8 @@
       lbSeriesLine.textContent = "系列 · " + st + " · 第 " + card.getAttribute("data-series-idx") + " / " + card.getAttribute("data-series-n") + " 张";
       lbSeriesLine.hidden = false;
     } else lbSeriesLine.hidden = true;
-    /* 社区卡片的 data-desc 是创作方式原始值，统一成归一化标签 */
-    if (card && isCommunityCard(card) && lbDesc) lbDesc.textContent = CT_LABEL[ct] || lbDesc.textContent;
+    /* 创作方式已在徽标展示。 */
+    if (card && isCommunityCard(card) && lbDesc) lbDesc.textContent = "";
     var orig = shot.getAttribute("data-orig") || "", full = shot.getAttribute("data-full") || "";
     lbDl.href = orig || full || "#";
     lbDl.hidden = !(orig || full);
@@ -832,6 +793,7 @@
           var i2 = shots.indexOf(s2);
           if (i2 < 0) return;
           var b = doc.createElement("button"); b.type = "button";
+          b.setAttribute("aria-label", s2.dataset.title);
           if (i2 === idx) b.classList.add("on");
           var im = s2.querySelector("img");
           if (im) { var c2 = im.cloneNode(false); c2.setAttribute("alt", ""); b.appendChild(c2); }
@@ -844,8 +806,6 @@
       }
     } else lbFilm.hidden = true;
   }
-  new MutationObserver(syncLightboxExtra).observe(doc.getElementById("lb-title"), { childList: true, characterData: true, subtree: true });
-
   /* 双指缩放：缩放后舞台可滚动平移；单指左右滑动仍是切换 */
   var pinch = null;
   lb.addEventListener("touchmove", function (event) {

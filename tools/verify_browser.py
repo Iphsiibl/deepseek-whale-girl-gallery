@@ -2,7 +2,7 @@
 """浏览器端验证：用真实 Chromium 打开画廊，检查功能、性能与视觉。
 
 跑法：
-    python tools/verify_browser.py            # 输出报告 + 截图到 /tmp/gallery-shots
+    python tools/verify_browser.py            # 输出报告 + 截图到 .shots
     python tools/verify_browser.py --no-js    # 额外验证禁用 JS 时页面仍可读
 """
 
@@ -26,7 +26,7 @@ configure_stdio()
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = REPO_ROOT / "docs"
-SHOTS = Path("/tmp/gallery-shots")
+SHOTS = REPO_ROOT / ".shots"
 
 # 让系统分配空闲端口：写死端口会和本地管理台（8765）撞车，
 # Windows 上 SO_REUSEADDR 允许两个进程绑同一个端口，谁先被连上全看运气。
@@ -114,6 +114,28 @@ def run(no_js: bool, port: int) -> int:
             notes.append(f"窄屏搜索入口可见（{mobile_search['width']:.0f}px 宽）")
         page.set_viewport_size({"width": 1440, "height": 1000})
 
+        # 近期入口必须复用社区作品，灯箱保留逐图署名与出处。
+        recent = page.locator(".recent-link")
+        if recent.count():
+            recent.first.click()
+            page.wait_for_selector("#lightbox.on")
+            linked = page.evaluate(
+                """() => {
+                    const link = document.querySelector('.recent-link');
+                    const shot = document.getElementById(link.hash.slice(1)).querySelector('.shot');
+                    return document.querySelector('#lb-orig').getAttribute('href') === shot.dataset.orig
+                        && document.querySelector('#lb-meta').textContent.includes(shot.dataset.author)
+                        && (!shot.dataset.issue || document.querySelector('#lb-issue').href === shot.dataset.issue)
+                        && document.querySelector('#lb-count').textContent ===
+                           '1 / ' + document.querySelectorAll('.recent-link').length;
+                }"""
+            )
+            if not linked:
+                problems.append("近期收录灯箱与原卡片、作者、投稿链接或翻页数量不一致")
+            page.keyboard.press("Escape")
+            if not recent.first.evaluate("e => e === document.activeElement"):
+                problems.append("关闭近期收录灯箱后，焦点未回到入口")
+
         # ---------------------------------------------------- URL 状态初始化与前进/后退恢复
         target = page.locator('.card[data-type="meme"]').first
         target_author = target.get_attribute("data-author") or ""
@@ -185,10 +207,12 @@ def run(no_js: bool, port: int) -> int:
             notes.append("URL 可分享并恢复视图/类型/作者/搜索与 hash，浏览器前进后退正常")
 
         # 逐屏下滑触发全部懒加载（图片一多，滚到底一次并不能加载完）
-        for _ in range(60):
-            page.evaluate("() => window.scrollBy(0, window.innerHeight * 0.9)")
+        for _ in range(page.locator(".card").count() + 1):
+            if page.evaluate("() => window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1"):
+                break
+            page.evaluate("() => window.scrollBy({top: innerHeight * 0.9, behavior: 'instant'})")
             page.wait_for_timeout(120)
-        page.evaluate("() => window.scrollTo(0, 0)")
+        page.evaluate("() => window.scrollTo({top: 0, behavior: 'instant'})")
         page.wait_for_timeout(600)
         # 等图片真的加载完（慢跑器上固定等待不够），最多 40s；超时则由下面的统计指出差额
         try:
@@ -532,6 +556,7 @@ def run(no_js: bool, port: int) -> int:
                 seg('type').click();
                 const typeView = {
                     hidden: document.getElementById('type-view').hidden,
+                    cards: document.querySelectorAll('#type-view .card').length,
                     heads: document.querySelectorAll('#type-view .atype').length,
                     authorRows: document.querySelectorAll('#type-view .author-row').length,
                 };
@@ -558,6 +583,8 @@ def run(no_js: bool, port: int) -> int:
                     problems.append(f"类型筛选 {work_type} 筛出 0 张")
             if view_check["typeView"]["hidden"] or view_check["typeView"]["heads"] != 4:
                 problems.append("类型视图容器或类型组数量不对")
+            if view_check["typeView"]["cards"] != view_check["total"]:
+                problems.append(f"类型视图丢失作品，只有 {view_check['typeView']['cards']}/{view_check['total']} 张")
             if not view_check["back"]["galleryShown"]:
                 problems.append("切回来源视图后社区分区仍隐藏")
             notes.append(
@@ -629,7 +656,7 @@ def run(no_js: bool, port: int) -> int:
         if not has_series:
             problems.append("页面上没有任何系列卡（details.series）")
         else:
-            # 先确认「默认收起」，再展开第一个系列去测灯箱
+            # 确认系列默认展开，并检查第一张系列卡的灯箱
             v2_state = page.evaluate(
                 """() => {
                     const series = [...document.querySelectorAll('details.series')];
@@ -646,7 +673,7 @@ def run(no_js: bool, port: int) -> int:
                 " s.open = true;                           /* 展开后才能点到里面的卡片 */"
                 " s.querySelector('.card .shot').click(); }"
             )
-            # 灯箱同步由 MutationObserver 驱动，等徽标出现而不是死等固定毫秒
+            # 等灯箱徽标就绪
             page.wait_for_function(
                 "() => { const b = document.getElementById('lb-badges');"
                 " return b && !b.hidden && b.children.length >= 3; }",
@@ -834,8 +861,8 @@ def run(no_js: bool, port: int) -> int:
             pbar_hidden = p3.locator(".pbar").is_hidden()
             p3.screenshot(path=str(SHOTS / "no-js.png"), full_page=False)
             ctx3.close()
-            if visible < 224:
-                problems.append(f"禁用 JS 后页面里只剩 {visible} 张图（预期 224）")
+            if visible != stats["total"]:
+                problems.append(f"禁用 JS 后页面里只剩 {visible} 张图（预期 {stats['total']}）")
             else:
                 notes.append(
                     f"禁用 JS 时页面里仍有 {visible} 张图片（系列默认展开，可用原生 details 收起；截图 no-js.png）"

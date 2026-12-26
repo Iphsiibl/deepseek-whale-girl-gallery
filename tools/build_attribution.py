@@ -64,6 +64,8 @@ def main() -> int:
             f"[#{issue}]({work['issueUrl']})" if work.get("issueUrl") else (f"#{issue}" if issue else "—")
         )
         source = esc(work.get("source") or "—")
+        if not issue and source.startswith("https://"):
+            source = f"[原始出处]({source})"
         creation = esc(work.get("creationType") or "—")
         license_ = esc(work.get("license") or "")
         handmade = "手作" if work.get("handmade") else "AI/未标注"
@@ -77,10 +79,15 @@ def main() -> int:
         [
             BEGIN_MARK,
             "",
-            f"共 {len(rows)} 件，来自 [鲸鱼娘开源资产库 · 社区画廊]"
-            "(https://github.com/TreapGoGo/deepseek-whale-girl)（作品各自授权，"
-            "上游明确声明「收录不把图片变成 MIT 素材」）。",
-            "上游未标注作者的作品如实记为「作者未知（上游未标注）」，不做推测。",
+            f"共 {len(rows)} 件，收录自[鲸鱼娘开源资产库](https://github.com/TreapGoGo/deepseek-whale-girl)、哔哩哔哩与各创作者的 GitHub 项目。作品逐件授权，未标注的作者不做推测。",
+            "",
+            "角色原作「溟月」来自[上善无形](https://www.pixiv.net/users/62155430)，女仆鲸鱼娘由 [ZipZipPipe](https://www.pixiv.net/users/18604994) 再设计。以下来源另有说明。",
+            "",
+            "- [邦多利素世](https://www.bilibili.com/opus/1255030216066072599) 发布的 AI 服装参考图供非商业取用，单张标题按画面整理。",
+            "- [深海女仆工坊](https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/NOTICE)由 Small-tailqwq 在上述设计上再创作，含 AI 重绘与抠图的启动页立绘及表情原图。",
+            "- [晴窗鲸语](https://github.com/suzuran3191027868-bot/dsh-whale-window/blob/main/whale-window/NOTICE.md)由 suzuran3191027868-bot 发布，参考 Small-tailqwq 的深海女仆工坊和 sunmy0619 的[晴空之室](https://github.com/sunmy0619/codex-sunroom-theme)，以 AI 改绘为海边捧饭的四时窗景与头像。",
+            "",
+            "上述新增图片由画廊等比缩放、转为 WebP 并生成多档展示图。两个 GitHub 主题的美术作品沿用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。",
             "",
             "| 文件 | 作品 | 作者 | 投稿 | 创作类型 | 来源 / 许可 |",
             "| --- | --- | --- | --- | --- | --- |",

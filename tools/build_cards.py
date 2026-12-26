@@ -31,8 +31,10 @@ from pathlib import Path
 
 try:
     from _console import configure_stdio
+    from work_identity import image_id
 except ModuleNotFoundError:  # supports `python -m tools.<script>` too
     from tools._console import configure_stdio
+    from tools.work_identity import image_id
 
 configure_stdio()
 
@@ -213,6 +215,10 @@ def build_card(work: dict, item: dict, author: str, work_type: str, solo: int = 
     color = author_color(author)
     ct = ct_of(work)
     src_label = f"社区 #{issue}" if isinstance(issue, int) else "社区投稿"
+    if not issue and source.startswith("https://www.bilibili.com/"):
+        src_label = "哔哩哔哩"
+    elif not issue and source.startswith("https://github.com/"):
+        src_label = "GitHub"
 
     alt = f"{title}（作者：{author}）" if author != UNKNOWN_AUTHOR else title
 
@@ -463,13 +469,10 @@ def render_author_view(cards: dict, stats: list[dict], by_src: dict) -> str:
 
 def render_section(cards: dict, stats: list[dict], by_src: dict) -> str:
     total = len(stats)
-    authors = len({s["author"] for s in stats})
+    authors = len({s["author"] for s in stats if not is_unknown_author(s["author"])})
     return f"""{BEGIN_MARK}
-    <h2>五、社区二创<span class="count">{total} 张</span></h2>
-    <p class="note">来自<a href="https://github.com/TreapGoGo/deepseek-whale-girl" target="_blank" rel="noreferrer">鲸鱼娘开源资产库</a>的社区画廊，
-      共 {total} 件、{authors} 位创作者，逐图署名与出处见每张卡片。同一投稿的多张图折叠为系列卡，
-      可按类型、作者筛选，也可用搜索框找标题；上游未标注作者的作品与各只投过 1 件的创作者，
-      统一列在本分区末尾。想投稿见<a href="https://github.com/TreapGoGo/deepseek-whale-girl/issues" target="_blank" rel="noreferrer">资产库 Issues ↗</a>。</p>
+    <h2>社区二创<span class="count">{total} 张</span></h2>
+    <p class="note">收录自哔哩哔哩和 GitHub 社区，共 {authors} 位署名创作者。点击作者名筛选，打开图片查看出处和许可。</p>
     <div class="gallery-views" id="view-author">
 {render_author_view(cards, stats, by_src)}
     </div>
@@ -500,6 +503,10 @@ def main() -> int:
     series_map = compute_series_map(works)
     changed = False
     for wid, work in works.items():
+        key = image_id(work)
+        if work.get("imageId") != key:
+            work["imageId"] = key
+            changed = True
         computed = classify_work(work)
         if work.get("type") != computed:
             if "type" in work:
@@ -510,9 +517,15 @@ def main() -> int:
         if "series" not in work:
             work["series"] = s["key"] if s else ""
             changed = True
-        work["_series"] = s or {}
+        # 元数据保留原系列键，页面分组时才加 manual: 前缀。
+        work["_series"] = {**s, "key": work["series"]} if s else {}
     if changed:
+        if args.check:
+            sys.exit("::error::图片 ID 或分类未同步，请运行 python tools/build_cards.py")
         META_PATH.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+        series_map = compute_series_map(works)
+    for wid, work in works.items():
+        work["_series"] = series_map.get(wid, {})
 
     cards, stats = build_cards(works, manifest)
     by_src = {item["src"]: item for item in manifest["items"]}
