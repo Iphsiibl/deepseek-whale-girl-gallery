@@ -1,0 +1,20 @@
+name: 署名更正或撤图 / Credits or removal
+description: 报告作者、来源、许可错误，或申请移除作品。
+title: "[作品反馈] "
+body:
+  - type: markdown
+    attributes:
+      value: 这里是公开页面，请勿提交身份证明、私人联系方式或其他敏感信息。
+  - type: input
+    id: work
+    attributes:
+      label: 作品标题或链接 / Artwork title or link
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: 希望如何处理 / Requested change
+      description: 请说明需要更正或移除的内容。如果有公开原帖或许可说明，可以一并贴出。
+    validations:
+      required: true

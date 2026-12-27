@@ -260,7 +260,8 @@ def counts(data: dict, community_count: int) -> dict[str, int]:
     return result
 
 
-def update_stats(document: str, data: dict, manifest: dict[str, dict], community_count: int) -> tuple[str, list[str]]:
+def update_stats(document: str, data: dict, manifest: dict[str, dict], community_count: int,
+                 *, check: bool = False) -> tuple[str, list[str]]:
     """同步页面顶部的总图数，以及 README 统计表里的数字。"""
     changes: list[str] = []
     tally = counts(data, community_count)
@@ -278,7 +279,11 @@ def update_stats(document: str, data: dict, manifest: dict[str, dict], community
     # README 统计表
     readme_path = REPO_ROOT / "README.md"
     if readme_path.exists():
-        readme = readme_path.read_text(encoding="utf-8")
+        original = readme_path.read_text(encoding="utf-8")
+        readme = re.sub(r"<!-- gallery-count -->\d+<!-- /gallery-count -->",
+                        f"<!-- gallery-count -->{total}<!-- /gallery-count -->", original)
+        if readme != original:
+            changes.append(f"README 首页作品数更新为 {total}")
         orig_bytes = sum(item.get("origBytes", 0) for item in manifest.values())
 
         for label, key in README_ROWS.items():
@@ -306,7 +311,7 @@ def update_stats(document: str, data: dict, manifest: dict[str, dict], community
         readme = re.sub(r"原图 [\d.]+ MB", f"原图 {new_mb}", readme)
         if mb_match and f"{mb_match.group(1)} MB" != new_mb:
             changes.append(f"README 原图体积 {mb_match.group(1)} MB → {new_mb}")   # 之前这处不入账，--check 验不到
-        if readme != readme_path.read_text(encoding="utf-8"):
+        if not check and readme != original:
             readme_path.write_text(readme, encoding="utf-8")
 
     return document, changes
@@ -401,7 +406,7 @@ def main() -> int:
         new_document, section_changes = apply_sections(new_document, data, manifest)
         changes += section_changes
         new_document, stat_changes = update_stats(
-            new_document, data, manifest, len(works)
+            new_document, data, manifest, len(works), check=args.check
         )
         changes += stat_changes
     except KeyError as exc:

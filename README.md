@@ -1,40 +1,61 @@
-# DeepSeek 鲸鱼娘 · 角色图集
+<h1 align="center">DeepSeek 鲸鱼娘 · 大肥鱼画廊</h1>
 
-![DeepSeek 鲸鱼娘 · 角色图集](banner.jpg)
+<p align="center">
+  <strong>收录 <!-- gallery-count -->325<!-- /gallery-count --> 张鲸鱼娘作品，从第一张角色设定到一整天的窗边光影。</strong><br>
+  <a href="https://iphsiibl.github.io/deepseek-whale-girl-gallery/"><strong>在线逛画廊 ↗</strong></a> ·
+  <a href="https://github.com/Iphsiibl/deepseek-whale-girl-gallery/archive/refs/heads/main.zip">下载离线版</a> ·
+  <a href="https://github.com/Iphsiibl/deepseek-whale-girl-gallery/issues/new?template=artwork.yml">投稿</a> ·
+  <a href="ATTRIBUTION.md">逐图署名</a> ·
+  <a href="README.en.md">English</a>
+</p>
 
-封面由 AI 参考[社区角色设定](docs/sheets/02-mature-character-sheet.png)重新绘制。角色原作「溟月」来自上善无形，女仆装设计来自 ZipZipPipe，沿用 [CC BY-NC-SA 4.0](LICENSE)。
+<a href="https://iphsiibl.github.io/deepseek-whale-girl-gallery/"><img src="banner.jpg" width="100%" alt="打开 DeepSeek 鲸鱼娘画廊，蓝发女仆与鲸鱼在海面下相遇"></a>
 
-「吃白饭的蓝色大肥鱼」，DeepSeek 的拟人形象。这个仓库把社区作品收在一处：设定图、立绘、换装参考、二创、壁纸，每张都标了作者和出处。
+<p align="center">
+  <a href="https://github.com/Iphsiibl/deepseek-whale-girl-gallery/actions/workflows/verify.yml"><img alt="画廊校验" src="https://github.com/Iphsiibl/deepseek-whale-girl-gallery/actions/workflows/verify.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Iphsiibl/deepseek-whale-girl-gallery/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/Iphsiibl/deepseek-whale-girl-gallery?style=flat&amp;color=287ab8"></a>
+  <a href="https://github.com/Iphsiibl/deepseek-whale-girl-gallery/issues/new?template=artwork.yml"><img alt="欢迎投稿" src="https://img.shields.io/badge/fan_art-submissions_open-087e87"></a>
+</p>
 
-- 在线看：https://iphsiibl.github.io/deepseek-whale-girl-gallery/
-- 本地看：下载这个仓库，打开 `docs/index.html`，断网也能翻。页面不请求任何外部服务，缩略图按屏幕宽度选档，原图点开才下载。
+## 从这三张开始
 
-## 页面上能做什么
+| 古风佩剑 · 服装细节 | Q 版桌宠 · 表情设定 | 晴窗鲸语 · 黄昏 |
+| :---: | :---: | :---: |
+| [![古风佩剑三视图](docs/thumbs/xiaoweigen-hanfu-sword-design-sheet-480w.webp)](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?q=%E5%8F%A4%E9%A3%8E%E4%BD%A9%E5%89%91%E4%B8%89%E8%A7%86%E5%9B%BE#w-xiaoweigen-hanfu-sword-design-sheet) | [![桌宠设定图](docs/thumbs/yunyue-character-standard-480w.webp)](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?q=%E6%A1%8C%E5%AE%A0%E8%AE%BE%E5%AE%9A%E5%9B%BE#w-yunyue-character-standard) | [![晴窗鲸语壁纸](docs/thumbs/window-sunset-480w.webp)](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?q=%E6%99%B4%E7%AA%97%E9%B2%B8%E8%AF%AD%E5%A3%81%E7%BA%B8#w-window-sunset) |
+| [xiaoweigen](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?author=xiaoweigen#p-gallery) | [YunYueSama](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?author=YunYueSama#p-gallery) | [suzuran3191027868-bot](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?author=suzuran3191027868-bot#p-gallery) |
 
-- 首页展示近期收录，顶部可以跳到设定图、萌娘百科、换装参考、壁纸和社区二创
-- 点卡片上的作者名，只看这个人交的图，再点一次取消
-- 搜索框按标题、作者或系列找图
-- 点开大图能按 1:1 看原始像素，能左右翻页
-- 每张图能下载原图，也能跳到投稿出处
-- 右上角切深色和浅色，浏览器会记住选择
-- 关掉 JavaScript 也能完整浏览
+点图查看作品，点作者看同一人的其他创作。想找特定用途的图，可以直接看[表情包](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=meme)、[立绘与插画](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=character)、[设定与参考](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=sheet)或[壁纸与场景](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=scene)。
 
-## 这个形象从哪来
+## 逛画廊
 
-2025 年 6 月，B 站 UP主「上善无形」创作的角色「溟月」，确立了蓝渐变发、呆毛、鲸鳍、鲸尾这些特征。
+| 分区 | 张数 | 入口 |
+| --- | ---: | --- |
+| 角色设定图 | 2 | [比较 Q 版和成熟比例](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#p-sheets) |
+| 萌娘百科收录图 | 6 | [看不同画师笔下的鲸鱼娘](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#p-moegirl) |
+| 换装三视图 | 7 | [查看服装的正面、侧面和背面](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#p-refs) |
+| 场景壁纸 | 3 | [挑一张夜景桌面](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#p-wallpaper) |
+| 社区二创全集 | 307 | [按作者与系列浏览](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#p-gallery) |
+| **合计** | **325** | [最近收录](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#recent) |
 
-2026 年 4 月，B 站 UP主「ZipZipPipe」用 GPT Image 2 融入 DeepSeek 的元素，换上深蓝白女仆装，女仆鲸鱼娘成型。
+- **找图**　搜索作者、标题或系列。试试[古风](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?q=%E5%8F%A4%E9%A3%8E)或[3D 设定图](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?q=3D)。
+- **看细节**　打开大图后切换到 1:1，左右翻图。作者、出处和许可跟随作品显示。
+- **离线看**　[下载 ZIP](https://github.com/Iphsiibl/deepseek-whale-girl-gallery/archive/refs/heads/main.zip) 后完整解压，用浏览器打开 `docs/index.html`。图片都在本地，关掉 JavaScript 也能浏览。
 
-这个形象不是深度求索官方发布的。最早那张立绘是用竞品模型画的。
+## 投稿与分享
 
-## 这些图能拿来做什么
+- [提交作品或推荐原帖](https://github.com/Iphsiibl/deepseek-whale-girl-gallery/issues/new?template=artwork.yml)时，请附作者署名、原始链接和使用说明。也可以去[上游资产库](https://github.com/TreapGoGo/deepseek-whale-girl/issues)投稿。
+- 作者或权利人可以[更正署名或申请撤图](https://github.com/Iphsiibl/deepseek-whale-girl-gallery/issues/new?template=credits.yml)。公开 Issue 里不需要填写私人联系方式。
+- 喜欢这套图集，欢迎点 **Star** 收藏。想分享给同好，可以复制下面这行放到 README 或帖子里。
 
-- 设定图和三视图当垫图，画同角色的新图时保持一致
-- 换装三视图当 img2img 或 ControlNet 的参考
-- 表情包和梗图当聊天素材
-- 壁纸直接当桌面和手机背景
+```markdown
+[DeepSeek 鲸鱼娘画廊 · 设定图、立绘、表情与壁纸，附作者及出处](https://iphsiibl.github.io/deepseek-whale-girl-gallery/)
+```
 
-要商用、要当训练素材，或者想按别的协议发布，先看下一节的许可。
+## 角色与封面
+
+社区叫她「吃白饭的蓝色大肥鱼」。原型是[上善无形](https://space.bilibili.com/4456176)于 2025 年 6 月创作的「溟月」。2026 年 4 月，[ZipZipPipe](https://www.pixiv.net/artworks/148186519) 在这个形象上加入 DeepSeek 元素和蓝白女仆装。画廊是非官方同人整理。
+
+封面由 AI 参考[社区角色设定](docs/sheets/02-mature-character-sheet.png)重新绘制，沿用 [CC BY-NC-SA 4.0](LICENSE)。
 
 ## 许可与署名
 
@@ -45,12 +66,6 @@
 - 上游没标作者的作品，如实记成「作者未知」，不推测。
 - 角色形象源自「溟月」，协议是 CC BY-NC-SA 4.0：署名、禁止商用、衍生作品按同样协议开放。
 - 这个仓库是社区同人整理，和深度求索公司没有隶属或背书关系。
-
-## 投稿与撤图
-
-想给画廊加图，去[资产库的 Issues](https://github.com/TreapGoGo/deepseek-whale-girl/issues) 投稿，署上自己的名字和出处。
-
-如果你是相关权利人，想让某张图下架，在这个仓库提 issue 就行。
 
 ## 主要来源
 

@@ -1,0 +1,37 @@
+name: 投稿或推荐作品 / Suggest artwork
+description: 分享自己的鲸鱼娘作品，或推荐有明确出处的原帖。
+title: "[投稿] "
+body:
+  - type: input
+    id: artwork
+    attributes:
+      label: 作品名 / Title
+      placeholder: 多张图可填写系列名
+    validations:
+      required: true
+  - type: input
+    id: artist
+    attributes:
+      label: 作者署名 / Artist credit
+      description: 请填写原作者希望展示的名字，未知可写“待核实”。
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 原始出处 / Source
+      description: 请贴作者的原帖或原仓库链接。首次发布自己的作品时可在此上传，推荐他人作品时请只贴链接。
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: 使用说明 / Terms of use
+      description: 请注明作者的许可、转载说明或授权链接。若不清楚，请写“待核实”。投稿不改变作品原有许可。
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 创作方式与补充信息 / Notes
+      description: 可说明手绘、AI 辅助、3D 渲染等创作方式，以及参考作品和希望保留的署名。
