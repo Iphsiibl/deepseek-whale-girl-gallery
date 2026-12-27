@@ -207,6 +207,8 @@
     content-visibility:auto;
     contain-intrinsic-size:auto 360px;
   }
+  /* 跳至页尾时按实际高度定位，避免离屏占位高度使锚点提前停下。 */
+  html:has(#license:target) :is(.author-row,.solo-wall){content-visibility:visible}
 
   /* ---------- 灯箱 ---------- */
   .lightbox{position:fixed;inset:0;z-index:50;display:none;
@@ -245,7 +247,6 @@
   /* ---------- 页脚 ---------- */
   footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);
          color:var(--muted);font-size:13px}
-  footer p{margin:6px 0}
   footer a{color:var(--accent);text-decoration:none}
   footer a:hover{text-decoration:underline}
   code{background:var(--surface-3);padding:1px 6px;border-radius:5px;font-size:12.5px}
@@ -254,7 +255,7 @@
   a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
   /* ---------- v2 · 系列分组 / 类型视图 / 页面级筛选（契约：page-ux-redesign） ---------- */
-  footer .lic{margin:0 0 16px}
+  footer .lic{margin:0}
 
   /* 署名卡墙（其他创作者）：固定方格 + 紧凑行距。
      用 !important 压住任何写进卡片的内联 grid-row-end / aspect-ratio：

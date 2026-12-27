@@ -17,15 +17,6 @@
   <a href="https://github.com/Iphsiibl/deepseek-whale-girl-gallery/issues/new?template=artwork.yml"><img alt="欢迎投稿" src="https://img.shields.io/badge/fan_art-submissions_open-087e87"></a>
 </p>
 
-## 从这三张开始
-
-| 古风佩剑 · 服装细节 | Q 版桌宠 · 表情设定 | 晴窗鲸语 · 黄昏 |
-| :---: | :---: | :---: |
-| [![古风佩剑三视图](docs/thumbs/xiaoweigen-hanfu-sword-design-sheet-480w.webp)](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#art=w-xiaoweigen-hanfu-sword-design-sheet) | [![桌宠设定图](docs/thumbs/yunyue-character-standard-480w.webp)](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#art=w-yunyue-character-standard) | [![晴窗鲸语壁纸](docs/thumbs/window-sunset-480w.webp)](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#art=w-window-sunset) |
-| [xiaoweigen](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?author=xiaoweigen#p-gallery) | [YunYueSama](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?author=YunYueSama#p-gallery) | [suzuran3191027868-bot](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?author=suzuran3191027868-bot#p-gallery) |
-
-点图打开大图，点作者看同一人的其他创作。想找特定用途的图，可以直接看[表情包](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=meme)、[立绘与插画](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=character)、[设定与参考](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=sheet)或[壁纸与场景](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=scene)。
-
 ## 逛画廊
 
 | 分区 | 张数 | 入口 |
