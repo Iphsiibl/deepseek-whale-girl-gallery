@@ -497,7 +497,6 @@
   if (window.ResizeObserver) new ResizeObserver(spy).observe(jump2);
   else window.addEventListener("resize", spy);
   setMode(requestedMode, { history: false, scroll: false, announce: false });
-  window.addEventListener("popstate", restoreUrlState);
 
   /* ---------------------------------------------------------- 灯箱 */
   var lb = doc.getElementById("lightbox");
@@ -515,6 +514,32 @@
   var baseH = 0;
   var actual = false;   // 是否 1:1 显示原始像素
   var lastFocused = null;
+  var shareButton = el2("button", "lb-btn lb-share", "复制链接");
+  shareButton.type = "button";
+  shareButton.id = "lb-share";
+  shareButton.setAttribute("aria-live", "polite");
+  doc.getElementById("lb-actual").after(shareButton);
+
+  // 社区卡片使用稳定 ID，静态分区使用原图相对路径。只解析已入库的作品。
+  function artHash(shot) {
+    return "#art=" + encodeURIComponent(shot.closest(".card").id || shot.dataset.orig);
+  }
+  var artByHash = new Map(shots.map(function (shot) { return [artHash(shot), shot]; }));
+  var shareTimer;
+  shareButton.addEventListener("click", async function () {
+    var shot = shots[current];
+    var link = new URL(doc.querySelector('link[rel="canonical"]').href);
+    link.hash = artHash(shot);
+    try {
+      await navigator.clipboard.writeText(link.href);
+      if (shots[current] !== shot) return;
+      shareButton.textContent = "已复制";
+      clearTimeout(shareTimer);
+      shareTimer = setTimeout(function () { shareButton.textContent = "复制链接"; }, 1800);
+    } catch (error) {
+      window.prompt("复制这件作品的画廊链接", link.href);
+    }
+  });
 
   /* 缩放用 width/height 而不是 transform：transform 只是视觉变换，
      不会撑开布局盒，缩放后超出视口的部分就永远滚不到。 */
@@ -597,6 +622,10 @@
     current = index;
     zoom = 1;
     var shot = shots[index];
+    shareButton.textContent = "复制链接";
+    if (window.location.hash !== artHash(shot)) {
+      window.history.replaceState(window.history.state, "", artHash(shot));
+    }
     var full = shot.getAttribute("data-full") || "";
     var title = shot.getAttribute("data-title") || "";
     var desc = shot.getAttribute("data-desc") || "";
@@ -663,7 +692,7 @@
     });
   }
 
-  function hide() {
+  function closeLightbox() {
     lb.classList.remove("on");
     doc.body.style.overflow = "";
     lbImg.removeAttribute("src");
@@ -671,6 +700,14 @@
     lbImg.style.height = "";
     current = -1;
     if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  function hide() {
+    if (current < 0) return;
+    var pushed = window.history.state && window.history.state.galleryOverlay;
+    closeLightbox();
+    if (pushed) window.history.back();
+    else window.history.replaceState(null, "", window.location.href.split("#")[0]);
   }
 
   function step(delta) {
@@ -682,20 +719,25 @@
   }
 
   /* 按用户当前看到的顺序翻图，近期入口单独循环。 */
+  function visibleShots() {
+    return $all(".shot").filter(function (node) {
+      return node.closest(".card").style.display !== "none" && !node.closest("details:not([open]), [hidden]");
+    });
+  }
   function openGallery(event, target, list) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     if (!target || list.indexOf(target) < 0) return;
     event.preventDefault();
     lastFocused = event.currentTarget;
     shots = list;
+    // 一次看图只占一个历史记录，翻页更新当前链接。
+    window.history.pushState({galleryOverlay: true, recent: lastFocused.classList.contains("recent-link")}, "", artHash(target));
     show(shots.indexOf(target));
   }
   shots.forEach(function (shot) {
     shot.addEventListener("click", function (event) {
       if (event.target.closest(".type-pill")) return;
-      openGallery(event, shot, $all(".shot").filter(function (node) {
-        return node.closest(".card").style.display !== "none" && !node.closest("details:not([open]), [hidden]");
-      }));
+      openGallery(event, shot, visibleShots());
     });
   });
   var recentLinks = $all(".recent-link");
@@ -823,4 +865,23 @@
     }
   }, { passive: false });
   lb.addEventListener("touchend", function () { pinch = null; }, { passive: true });
+
+  function openLinkedArt() {
+    var shot = artByHash.get(window.location.hash);
+    if (!shot) return false;
+    var recent = window.history.state && window.history.state.recent && recentShots.indexOf(shot) >= 0;
+    var series = shot.closest("details.series");
+    if (!recent && series) series.open = true;
+    shots = recent ? recentShots.filter(Boolean) : visibleShots();
+    if (shots.indexOf(shot) < 0) shots = [shot];
+    lastFocused = recent ? recentLinks[recentShots.indexOf(shot)] : shot;
+    show(shots.indexOf(shot));
+    return true;
+  }
+  window.addEventListener("popstate", function () {
+    if (openLinkedArt()) return;
+    if (current >= 0) closeLightbox();
+    else restoreUrlState();
+  });
+  openLinkedArt();
 })();

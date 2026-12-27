@@ -109,6 +109,8 @@ def run(no_js: bool, port: int) -> int:
             notes.append("搜索/浏览控件具备无障碍名称与状态，首屏仅首图为 high priority")
 
         page.set_viewport_size({"width": 390, "height": 844})
+        if page.locator(".sections").evaluate("nav => nav.scrollWidth > nav.clientWidth"):
+            problems.append("手机分区导航超出屏幕")
         mobile_search = page.evaluate(
             """() => {
                 const input = document.querySelector('.search input');
@@ -188,6 +190,27 @@ def run(no_js: bool, port: int) -> int:
                 or initial_state["hash"] != "#p-gallery" or initial_state["count"] == 0
                 or not initial_state["allMatch"]):
             problems.append(f"URL 筛选状态未正确恢复：{initial_state}")
+        # 从筛选结果打开大图，分享不应携带搜索词，后退仍留在原结果。
+        state_page.locator("#flat-view .shot:visible").first.click()
+        state_page.wait_for_selector("#lightbox.on")
+        art_hash = state_page.evaluate("location.hash")
+        if not art_hash.startswith("#art="):
+            problems.append("打开作品后缺少可分享的作品链接")
+        else:
+            original = state_page.locator("#lb-orig").get_attribute("href")
+            state_page.go_back()
+            if state_page.locator("#lightbox").is_visible() or state_page.url != state_url:
+                problems.append("从大图后退没有恢复筛选地址")
+            state_page.go_forward()
+            if not state_page.locator("#lightbox").is_visible() or state_page.locator("#lb-orig").get_attribute("href") != original:
+                problems.append("浏览器前进未恢复对应作品")
+            state_page.go_back()
+            shared = context.new_page()
+            shared.goto(f"http://127.0.0.1:{port}/index.html{art_hash}", wait_until="domcontentloaded")
+            shared.wait_for_selector("#lightbox.on")
+            if shared.locator("#lb-orig").get_attribute("href") != original:
+                problems.append("直达链接打开的作品不一致")
+            shared.close()
         state_page.locator('#ftoggle').click()
         if state_page.locator('#ftoggle').get_attribute("aria-expanded") != "true":
             problems.append("窄屏筛选展开按钮未同步 aria-expanded")
@@ -824,12 +847,13 @@ def run(no_js: bool, port: int) -> int:
                 const natW = img.naturalWidth;
                 const shownW = Math.round(img.getBoundingClientRect().width);
                 const stage = document.getElementById('lb-stage');
+                const leftReachable = img.getBoundingClientRect().left + stage.scrollLeft >= -1;
                 stage.scrollTop = stage.scrollHeight;
                 const scrollable = stage.scrollHeight > stage.clientHeight && stage.scrollTop > 0;
                 document.getElementById('lb-actual').click();
                 await new Promise(r => setTimeout(r, 600));
                 document.getElementById('lb-close').click();
-                return {skip: false, before, orig, src, thumbW, natW, shownW, scrollable};
+                return {skip: false, before, orig, src, thumbW, natW, shownW, scrollable, leftReachable};
             }"""
         )
         if actual_check.get("skip"):
@@ -847,6 +871,8 @@ def run(no_js: bool, port: int) -> int:
                 problems.append(
                     f"1:1 没有按原始像素显示：显示宽 {actual_check['shownW']} < 原始宽 {actual_check['natW']}"
                 )
+            if not actual_check["leftReachable"]:
+                problems.append("1:1 下大图左侧无法滚动到达")
             if not actual_check["scrollable"]:
                 problems.append("1:1 下舞台不可滚动，看不到原图局部")
             else:

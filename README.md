@@ -21,10 +21,10 @@
 
 | 古风佩剑 · 服装细节 | Q 版桌宠 · 表情设定 | 晴窗鲸语 · 黄昏 |
 | :---: | :---: | :---: |
-| [![古风佩剑三视图](docs/thumbs/xiaoweigen-hanfu-sword-design-sheet-480w.webp)](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?q=%E5%8F%A4%E9%A3%8E%E4%BD%A9%E5%89%91%E4%B8%89%E8%A7%86%E5%9B%BE#w-xiaoweigen-hanfu-sword-design-sheet) | [![桌宠设定图](docs/thumbs/yunyue-character-standard-480w.webp)](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?q=%E6%A1%8C%E5%AE%A0%E8%AE%BE%E5%AE%9A%E5%9B%BE#w-yunyue-character-standard) | [![晴窗鲸语壁纸](docs/thumbs/window-sunset-480w.webp)](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?q=%E6%99%B4%E7%AA%97%E9%B2%B8%E8%AF%AD%E5%A3%81%E7%BA%B8#w-window-sunset) |
+| [![古风佩剑三视图](docs/thumbs/xiaoweigen-hanfu-sword-design-sheet-480w.webp)](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#art=w-xiaoweigen-hanfu-sword-design-sheet) | [![桌宠设定图](docs/thumbs/yunyue-character-standard-480w.webp)](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#art=w-yunyue-character-standard) | [![晴窗鲸语壁纸](docs/thumbs/window-sunset-480w.webp)](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#art=w-window-sunset) |
 | [xiaoweigen](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?author=xiaoweigen#p-gallery) | [YunYueSama](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?author=YunYueSama#p-gallery) | [suzuran3191027868-bot](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?author=suzuran3191027868-bot#p-gallery) |
 
-点图查看作品，点作者看同一人的其他创作。想找特定用途的图，可以直接看[表情包](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=meme)、[立绘与插画](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=character)、[设定与参考](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=sheet)或[壁纸与场景](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=scene)。
+点图打开大图，点作者看同一人的其他创作。想找特定用途的图，可以直接看[表情包](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=meme)、[立绘与插画](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=character)、[设定与参考](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=sheet)或[壁纸与场景](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?type=scene)。
 
 ## 逛画廊
 
@@ -38,7 +38,7 @@
 | **合计** | **325** | [最近收录](https://iphsiibl.github.io/deepseek-whale-girl-gallery/#recent) |
 
 - **找图**　搜索作者、标题或系列。试试[古风](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?q=%E5%8F%A4%E9%A3%8E)或[3D 设定图](https://iphsiibl.github.io/deepseek-whale-girl-gallery/?q=3D)。
-- **看细节**　打开大图后切换到 1:1，左右翻图。作者、出处和许可跟随作品显示。
+- **看细节**　打开大图后切换到 1:1，左右翻图。点「复制链接」即可分享当前作品和署名。
 - **离线看**　[下载 ZIP](https://github.com/Iphsiibl/deepseek-whale-girl-gallery/archive/refs/heads/main.zip) 后完整解压，用浏览器打开 `docs/index.html`。图片都在本地，关掉 JavaScript 也能浏览。
 
 ## 投稿与分享

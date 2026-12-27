@@ -141,19 +141,18 @@
   .sections a:focus-visible,.recent-link:focus-visible,.shot:focus-visible{outline-offset:-3px}
   #recent{margin-top:22px}
   .recent-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--grid-gap);margin-top:15px}
-  .recent-link{position:relative;aspect-ratio:1/1.04;overflow:hidden;border-radius:15px;background:var(--shot-bg)}
-  .recent-link img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;
-    transition:transform .35s var(--ease)}
-  .recent-link[data-type="scene"] img{object-position:70% center}
-  .recent-link span{position:absolute;inset:auto 0 0;padding:44px 14px 12px;color:white;
-    background:linear-gradient(transparent,rgba(3,16,41,.88))}
+  .recent-link{display:grid;grid-template-rows:minmax(0,1fr) auto;aspect-ratio:1/1.1;overflow:hidden;
+    border-radius:15px;border:1px solid var(--line);text-decoration:none;color:var(--strong);
+    background:radial-gradient(ellipse at 50% 30%,var(--on),transparent 80%),var(--shot-bg)}
+  .recent-link img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;padding:6px}
+  .recent-link span{min-width:0;padding:9px 13px;background:var(--surface-2);border-top:1px solid var(--line)}
   .recent-link b,.recent-link small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .recent-link b{font-size:15px}
-  .recent-link small{font-size:12px;color:#e0eeff}
+  .recent-link small{font-size:12px;color:var(--muted)}
   .source-list{color:var(--muted);font-size:13px;margin:10px 0}
   .source-list summary{cursor:pointer;width:fit-content;padding:4px 0}
   .source-list a{display:block;width:fit-content;padding:5px 0;text-underline-offset:3px}
-  @media (hover:hover){.recent-link:hover img{transform:scale(1.05)}}
+  @media (hover:hover){.recent-link:hover{border-color:var(--accent-line);color:var(--accent)}}
 
   /* ---------- 许可 ---------- */
   .lic{background:var(--lic-bg);border:1px solid var(--lic-line);
@@ -237,7 +236,8 @@
   .lightbox{position:fixed;inset:0;z-index:50;display:none;
     background:var(--overlay);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .lightbox[open],.lightbox.on{display:block}
-  .lb-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  /* 图像的自动外边距负责居中，超出视口时从左上角开始滚动。 */
+  .lb-stage{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-start;
     padding:64px 76px 132px;overflow:auto}
   .lb-img{margin:auto;flex:none;max-width:none;max-height:none;border-radius:8px;
     box-shadow:var(--shadow-strong);touch-action:pan-y}
@@ -249,6 +249,7 @@
   .lb-btn.on{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold)}
   .lb-close{top:16px;right:16px;font-size:24px}
   .lb-actual{top:16px;right:70px;font-size:13px;font-weight:600;letter-spacing:.5px}
+  .lb-share{top:16px;right:124px;width:auto;border-radius:24px;font-size:13px;padding:0 15px}
   .lb-prev{left:14px;top:50%;transform:translateY(-50%)}
   .lb-next{right:14px;top:50%;transform:translateY(-50%)}
   .lb-info{max-height:42%;overflow:auto;position:absolute;left:0;right:0;bottom:0;padding:16px 24px 20px;
@@ -465,7 +466,7 @@
     .sections a{font-size:13px;padding:8px 10px}
     .recent-grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
     .recent-link{flex:0 0 42vw;scroll-snap-align:start;aspect-ratio:3/4}
-    .recent-link span{padding:36px 10px 10px}
+    .recent-link span{padding:8px 10px}
     .recent-link b{font-size:14px}
     .recent-link small{font-size:11px}
     .lb-hint{display:none}
@@ -490,6 +491,8 @@
     .fseg button,.pbar .tbtn{padding:6px 4px;font-size:11px}
   }
   @media (max-width:560px){
+    .sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+    .sections a{padding:9px 2px}
     :root{--grid-cols:2; --grid-gap:10px; --cap-h:64px; --nav-solid:rgba(10,20,40,.96)}
     html[data-theme="light"]{--nav-solid:rgba(233,240,249,.96)}
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -8863,7 +8866,6 @@
   if (window.ResizeObserver) new ResizeObserver(spy).observe(jump2);
   else window.addEventListener("resize", spy);
   setMode(requestedMode, { history: false, scroll: false, announce: false });
-  window.addEventListener("popstate", restoreUrlState);
 
   /* ---------------------------------------------------------- 灯箱 */
   var lb = doc.getElementById("lightbox");
@@ -8881,6 +8883,32 @@
   var baseH = 0;
   var actual = false;   // 是否 1:1 显示原始像素
   var lastFocused = null;
+  var shareButton = el2("button", "lb-btn lb-share", "复制链接");
+  shareButton.type = "button";
+  shareButton.id = "lb-share";
+  shareButton.setAttribute("aria-live", "polite");
+  doc.getElementById("lb-actual").after(shareButton);
+
+  // 社区卡片使用稳定 ID，静态分区使用原图相对路径。只解析已入库的作品。
+  function artHash(shot) {
+    return "#art=" + encodeURIComponent(shot.closest(".card").id || shot.dataset.orig);
+  }
+  var artByHash = new Map(shots.map(function (shot) { return [artHash(shot), shot]; }));
+  var shareTimer;
+  shareButton.addEventListener("click", async function () {
+    var shot = shots[current];
+    var link = new URL(doc.querySelector('link[rel="canonical"]').href);
+    link.hash = artHash(shot);
+    try {
+      await navigator.clipboard.writeText(link.href);
+      if (shots[current] !== shot) return;
+      shareButton.textContent = "已复制";
+      clearTimeout(shareTimer);
+      shareTimer = setTimeout(function () { shareButton.textContent = "复制链接"; }, 1800);
+    } catch (error) {
+      window.prompt("复制这件作品的画廊链接", link.href);
+    }
+  });
 
   /* 缩放用 width/height 而不是 transform：transform 只是视觉变换，
      不会撑开布局盒，缩放后超出视口的部分就永远滚不到。 */
@@ -8963,6 +8991,10 @@
     current = index;
     zoom = 1;
     var shot = shots[index];
+    shareButton.textContent = "复制链接";
+    if (window.location.hash !== artHash(shot)) {
+      window.history.replaceState(window.history.state, "", artHash(shot));
+    }
     var full = shot.getAttribute("data-full") || "";
     var title = shot.getAttribute("data-title") || "";
     var desc = shot.getAttribute("data-desc") || "";
@@ -9029,7 +9061,7 @@
     });
   }
 
-  function hide() {
+  function closeLightbox() {
     lb.classList.remove("on");
     doc.body.style.overflow = "";
     lbImg.removeAttribute("src");
@@ -9037,6 +9069,14 @@
     lbImg.style.height = "";
     current = -1;
     if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  function hide() {
+    if (current < 0) return;
+    var pushed = window.history.state && window.history.state.galleryOverlay;
+    closeLightbox();
+    if (pushed) window.history.back();
+    else window.history.replaceState(null, "", window.location.href.split("#")[0]);
   }
 
   function step(delta) {
@@ -9048,20 +9088,25 @@
   }
 
   /* 按用户当前看到的顺序翻图，近期入口单独循环。 */
+  function visibleShots() {
+    return $all(".shot").filter(function (node) {
+      return node.closest(".card").style.display !== "none" && !node.closest("details:not([open]), [hidden]");
+    });
+  }
   function openGallery(event, target, list) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     if (!target || list.indexOf(target) < 0) return;
     event.preventDefault();
     lastFocused = event.currentTarget;
     shots = list;
+    // 一次看图只占一个历史记录，翻页更新当前链接。
+    window.history.pushState({galleryOverlay: true, recent: lastFocused.classList.contains("recent-link")}, "", artHash(target));
     show(shots.indexOf(target));
   }
   shots.forEach(function (shot) {
     shot.addEventListener("click", function (event) {
       if (event.target.closest(".type-pill")) return;
-      openGallery(event, shot, $all(".shot").filter(function (node) {
-        return node.closest(".card").style.display !== "none" && !node.closest("details:not([open]), [hidden]");
-      }));
+      openGallery(event, shot, visibleShots());
     });
   });
   var recentLinks = $all(".recent-link");
@@ -9189,6 +9234,25 @@
     }
   }, { passive: false });
   lb.addEventListener("touchend", function () { pinch = null; }, { passive: true });
+
+  function openLinkedArt() {
+    var shot = artByHash.get(window.location.hash);
+    if (!shot) return false;
+    var recent = window.history.state && window.history.state.recent && recentShots.indexOf(shot) >= 0;
+    var series = shot.closest("details.series");
+    if (!recent && series) series.open = true;
+    shots = recent ? recentShots.filter(Boolean) : visibleShots();
+    if (shots.indexOf(shot) < 0) shots = [shot];
+    lastFocused = recent ? recentLinks[recentShots.indexOf(shot)] : shot;
+    show(shots.indexOf(shot));
+    return true;
+  }
+  window.addEventListener("popstate", function () {
+    if (openLinkedArt()) return;
+    if (current >= 0) closeLightbox();
+    else restoreUrlState();
+  });
+  openLinkedArt();
 })();
 </script>
 </body>
